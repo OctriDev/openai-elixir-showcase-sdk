@@ -80,7 +80,8 @@ defmodule OctridevOpenai.Internal.Transport do
       {:error,
        %{
          error
-         | advice: "The request carried no credential. Set :api_key_auth or :admin_api_key_auth, or OPENAI_API_KEY or OPENAI_ADMIN_KEY in the environment."
+         | advice:
+             "The request carried no credential. Set :api_key_auth or :admin_api_key_auth, or OPENAI_API_KEY or OPENAI_ADMIN_KEY in the environment."
        }}
     else
       _signed_or_elsewhere -> {:error, error}
