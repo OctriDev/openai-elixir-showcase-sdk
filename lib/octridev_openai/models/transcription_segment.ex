@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.TranscriptionSegment do
   @moduledoc """
-  The transcription segment object of the API.
-
   ## Fields
 
     * `:id` - Unique identifier of the segment.

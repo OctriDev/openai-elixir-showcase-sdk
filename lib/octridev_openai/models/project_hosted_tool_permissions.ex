@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ProjectHostedToolPermissions do
-  @moduledoc """
-  Represents hosted tool permissions for a project.
-
-  ## Fields
-
-    * `:file_search`
-    * `:web_search`
-    * `:image_generation`
-    * `:mcp`
-    * `:code_interpreter`
-  """
+  @moduledoc "Represents hosted tool permissions for a project."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.HostedToolPermission

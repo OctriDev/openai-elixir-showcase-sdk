@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeletedSkillResource do
-  @moduledoc """
-  The deleted skill resource object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:deleted`
-    * `:id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"skill.deleted" | String.t(),
+          object: :"skill.deleted",
           deleted: boolean(),
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted, :id]
+  @enforce_keys [:deleted, :id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, :id, additional_properties: %{}]
+  defstruct [:deleted, :id, object: :"skill.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +21,7 @@ defmodule OctridevOpenai.Models.DeletedSkillResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"skill.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"skill.deleted"]}, default: :"skill.deleted", required: true],
       deleted: [type: :boolean, required: true],
       id: [type: :string, required: true]
     ]

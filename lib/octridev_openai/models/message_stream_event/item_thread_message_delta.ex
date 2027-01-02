@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.MessageStreamEvent.ItemThreadMessageDelta do
   Occurs when parts of a
   [Message](https://developers.openai.com/api/docs/assistants/migration) are
   being streamed.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

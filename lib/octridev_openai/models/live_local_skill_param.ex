@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveLocalSkillParam do
   @moduledoc """
-  The live local skill param object of the API.
-
   ## Fields
 
     * `:name` - The name of the skill.

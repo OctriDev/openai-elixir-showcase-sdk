@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateResponse.Audio.Input do
   @moduledoc """
-  The input object of the API.
-
   ## Fields
 
     * `:format`

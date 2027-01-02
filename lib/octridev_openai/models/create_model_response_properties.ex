@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateModelResponseProperties do
   @moduledoc """
-  The create model response properties object of the API.
-
   ## Fields
 
     * `:metadata`
@@ -23,11 +21,9 @@ defmodule OctridevOpenai.Models.CreateModelResponseProperties do
     * `:safety_identifier`
     * `:prompt_cache_key`
     * `:prompt_cache_retention` - Deprecated.
-    * `:prompt_cache_options`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.PromptCacheOptionsParam
 
   @type t :: %__MODULE__{
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given,
@@ -37,8 +33,7 @@ defmodule OctridevOpenai.Models.CreateModelResponseProperties do
           user: String.t() | nil | :not_given,
           safety_identifier: String.t() | nil | :not_given,
           prompt_cache_key: String.t() | nil | :not_given,
-          prompt_cache_retention: :in_memory | :"24h" | String.t() | nil | :not_given,
-          prompt_cache_options: PromptCacheOptionsParam.t() | nil
+          prompt_cache_retention: :in_memory | :"24h" | String.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
@@ -50,13 +45,11 @@ defmodule OctridevOpenai.Models.CreateModelResponseProperties do
           optional(:user) => String.t() | nil,
           optional(:safety_identifier) => String.t() | nil,
           optional(:prompt_cache_key) => String.t() | nil,
-          optional(:prompt_cache_retention) => :in_memory | :"24h" | String.t() | nil,
-          optional(:prompt_cache_options) => PromptCacheOptionsParam.t() | PromptCacheOptionsParam.params()
+          optional(:prompt_cache_retention) => :in_memory | :"24h" | String.t() | nil
         }
 
   defstruct [
     :top_logprobs,
-    :prompt_cache_options,
     metadata: :not_given,
     temperature: :not_given,
     top_p: :not_given,
@@ -79,8 +72,7 @@ defmodule OctridevOpenai.Models.CreateModelResponseProperties do
       user: [type: {:nullable, :string}],
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       prompt_cache_key: [type: {:nullable, :string}],
-      prompt_cache_retention: [type: {:nullable, {:enum, :open, [:in_memory, :"24h"]}}],
-      prompt_cache_options: [type: PromptCacheOptionsParam]
+      prompt_cache_retention: [type: {:nullable, {:enum, :open, [:in_memory, :"24h"]}}]
     ]
   end
 

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaModeration do
-  @moduledoc """
-  Moderation results or errors for the response input and output.
-
-  ## Fields
-
-    * `:input`
-    * `:output`
-  """
+  @moduledoc "Moderation results or errors for the response input and output."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{BetaModerationInput, BetaModerationOutput}

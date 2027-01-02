@@ -3,13 +3,11 @@
 
 defmodule OctridevOpenai.Models.DecisionRequest do
   @moduledoc """
-  The decision request object of the API.
-
   ## Fields
 
     * `:model` - The model to use. Only `gpt-6-luna` is supported.
     * `:input`
-    * `:questions` - Ask 1–200 questions about the input. Each question can be a predicate,
+    * `:questions` - Ask 1–400 questions about the input. Each question can be a predicate,
       choice, or score. Answers come back in the same order.
     * `:safety_identifier` - Opaque caller-provided end-user identifier, scoped by the verified org.
       Match Responses' limit; this is never the authenticated user identity.
@@ -68,7 +66,7 @@ defmodule OctridevOpenai.Models.DecisionRequest do
     [
       model: [type: :string, required: true, max_length: 1_048_576],
       input: [type: DecisionInput, required: true],
-      questions: [type: {:list, QuestionParam}, required: true, min_items: 1, max_items: 200],
+      questions: [type: {:list, QuestionParam}, required: true, min_items: 1, max_items: 400],
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       prompt_cache_key: [type: {:nullable, :string}, max_length: 64],
       prompt_cache_options: [type: {:nullable, PromptCacheOptions}]

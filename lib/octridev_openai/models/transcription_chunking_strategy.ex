@@ -15,11 +15,11 @@ defmodule OctridevOpenai.Models.TranscriptionChunkingStrategy do
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.VadConfig
 
-  @type t :: :auto | String.t() | VadConfig.t() | term()
+  @type t :: :auto | VadConfig.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [{:enum, :open, [:auto]}, VadConfig], []}
+    {:union, [{:enum, :strict, [:auto]}, VadConfig], []}
   end
 end

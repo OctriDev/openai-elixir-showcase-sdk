@@ -20,7 +20,6 @@ defmodule OctridevOpenai.Models.ToolSearchOutputTool do
     FunctionShellToolParam,
     FunctionTool,
     ImageGenTool,
-    LocalShellToolParam,
     MCPTool,
     ProgrammaticToolCallingParam,
     ToolSearchOutputNamespaceToolParam,
@@ -39,7 +38,6 @@ defmodule OctridevOpenai.Models.ToolSearchOutputTool do
           | CodeInterpreterTool.t()
           | ProgrammaticToolCallingParam.t()
           | ImageGenTool.t()
-          | LocalShellToolParam.t()
           | FunctionShellToolParam.t()
           | CustomToolParam.t()
           | ToolSearchOutputNamespaceToolParam.t()
@@ -62,7 +60,6 @@ defmodule OctridevOpenai.Models.ToolSearchOutputTool do
        CodeInterpreterTool,
        ProgrammaticToolCallingParam,
        ImageGenTool,
-       LocalShellToolParam,
        FunctionShellToolParam,
        CustomToolParam,
        ToolSearchOutputNamespaceToolParam,
@@ -83,7 +80,6 @@ defmodule OctridevOpenai.Models.ToolSearchOutputTool do
          "code_interpreter" => CodeInterpreterTool,
          "programmatic_tool_calling" => ProgrammaticToolCallingParam,
          "image_generation" => ImageGenTool,
-         "local_shell" => LocalShellToolParam,
          "shell" => FunctionShellToolParam,
          "custom" => CustomToolParam,
          "namespace" => ToolSearchOutputNamespaceToolParam,

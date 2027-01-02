@@ -10,8 +10,7 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource do
     * `:type` - The type of run data source. Always `responses`.
     * `:input_messages`
     * `:sampling_params`
-    * `:model` - The name of the model to use for generating completions (e.g.
-      "o3-mini").
+    * `:model` - The model to use to sample outputs with the Responses API.
     * `:source`
   """
 
@@ -26,15 +25,6 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource do
           model: String.t() | nil,
           source: CreateEvalResponsesRunDataSourceSource.t(),
           additional_properties: %{optional(String.t()) => term()}
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:type) => :responses,
-          optional(:input_messages) => CreateEvalResponsesRunDataSourceInputMessages.t(),
-          optional(:sampling_params) => SamplingParams.t() | SamplingParams.params(),
-          optional(:model) => String.t(),
-          required(:source) => CreateEvalResponsesRunDataSourceSource.t()
         }
 
   @enforce_keys [:source]

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DeleteCertificateResponse do
   @moduledoc """
-  The delete certificate response object of the API.
-
   ## Fields
 
     * `:object` - The object type, must be `certificate.deleted`.
@@ -14,14 +12,14 @@ defmodule OctridevOpenai.Models.DeleteCertificateResponse do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"certificate.deleted" | String.t(),
+          object: :"certificate.deleted",
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id]
+  @enforce_keys [:id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, additional_properties: %{}]
+  defstruct [:id, object: :"certificate.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +27,7 @@ defmodule OctridevOpenai.Models.DeleteCertificateResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"certificate.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"certificate.deleted"]}, default: :"certificate.deleted", required: true],
       id: [type: :string, required: true]
     ]
   end

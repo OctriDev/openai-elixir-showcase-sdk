@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificImageGenParam do
   @moduledoc """
-  The live specific image gen param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `image_generation`.

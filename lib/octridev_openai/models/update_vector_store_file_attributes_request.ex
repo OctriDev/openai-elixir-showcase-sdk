@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.UpdateVectorStoreFileAttributesRequest do
-  @moduledoc """
-  The update vector store file attributes request object of the API.
-
-  ## Fields
-
-    * `:attributes`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

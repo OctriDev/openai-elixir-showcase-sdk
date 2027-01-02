@@ -7,6 +7,9 @@ defmodule OctridevOpenai.Models.TurnResource do
 
   ## Fields
 
+    * `:prompt_cache_options` - Prompt cache lifetime selected when this turn started, including an
+      inherited session TTL. Null when the turn used the model default or no
+      TTL was recorded.
     * `:id` - The ID of the turn.
     * `:object` - The object type. Always `agent.session.turn`.
     * `:session_id` - The ID of the session that owns the turn.
@@ -19,14 +22,23 @@ defmodule OctridevOpenai.Models.TurnResource do
     * `:started_at` - The Unix timestamp, in seconds, when the turn started.
     * `:completed_at` - The Unix timestamp, in seconds, when the turn reached a terminal state.
     * `:error` - A customer-safe error. Non-null only for a failed turn.
-    * `:usage` - Best-effort token usage for the turn, or null if unknown. Recorded usage
-      may change.
+    * `:usage` - Best-effort token usage for the turn, or null if unknown. A root turn
+      includes usage from subagent turns attributed to it. A subagent turn
+      reports its own usage. Recorded usage may change.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{SessionTurnErrorResource, TokenUsageResource, TurnObjectResource, TurnStatusResource}
+
+  alias OctridevOpenai.Models.{
+    PromptCacheOptionsResource,
+    SessionTurnErrorResource,
+    TokenUsageResource,
+    TurnObjectResource,
+    TurnStatusResource
+  }
 
   @type t :: %__MODULE__{
+          prompt_cache_options: PromptCacheOptionsResource.t() | nil,
           id: String.t(),
           object: TurnObjectResource.t(),
           session_id: String.t(),
@@ -43,7 +55,6 @@ defmodule OctridevOpenai.Models.TurnResource do
 
   @enforce_keys [
     :id,
-    :object,
     :session_id,
     :agent_id,
     :subagent_id,
@@ -56,8 +67,8 @@ defmodule OctridevOpenai.Models.TurnResource do
   ]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :prompt_cache_options,
     :id,
-    :object,
     :session_id,
     :agent_id,
     :subagent_id,
@@ -67,6 +78,7 @@ defmodule OctridevOpenai.Models.TurnResource do
     :completed_at,
     :error,
     :usage,
+    object: :"agent.session.turn",
     additional_properties: %{}
   ]
 
@@ -76,8 +88,9 @@ defmodule OctridevOpenai.Models.TurnResource do
 
   defp fields do
     [
+      prompt_cache_options: [type: {:nullable, PromptCacheOptionsResource}],
       id: [type: :string, required: true],
-      object: [type: TurnObjectResource, required: true],
+      object: [type: TurnObjectResource, default: :"agent.session.turn", required: true],
       session_id: [type: :string, required: true],
       agent_id: [type: :string, required: true],
       subagent_id: [type: {:nullable, :string}, required: true],

@@ -15,14 +15,14 @@ defmodule OctridevOpenai.Models.ChatCompletionResponseMessage.AnnotationsItem do
   alias OctridevOpenai.Models.ChatCompletionResponseMessage.AnnotationsItem.UrlCitation
 
   @type t :: %__MODULE__{
-          type: :url_citation | String.t(),
+          type: :url_citation,
           url_citation: UrlCitation.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :url_citation]
+  @enforce_keys [:url_citation]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :url_citation, additional_properties: %{}]
+  defstruct [:url_citation, type: :url_citation, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +30,7 @@ defmodule OctridevOpenai.Models.ChatCompletionResponseMessage.AnnotationsItem do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:url_citation]}, required: true],
+      type: [type: {:enum, :strict, [:url_citation]}, default: :url_citation, required: true],
       url_citation: [type: UrlCitation, required: true]
     ]
   end

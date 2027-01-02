@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateResponse do
   @moduledoc """
-  The create response object of the API.
-
   ## Fields
 
     * `:metadata`
@@ -23,24 +21,38 @@ defmodule OctridevOpenai.Models.CreateResponse do
     * `:safety_identifier`
     * `:prompt_cache_key`
     * `:prompt_cache_retention` - Deprecated.
-    * `:prompt_cache_options`
     * `:previous_response_id`
-    * `:model` - Model ID used to generate the response, like `gpt-6-astra`. OpenAI
+    * `:model` - Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
-      compare available models.
+      compare available models. For
+      [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use
+      an explicit model ID approved for your project. Set
+      `access_programs.cyber` to match your approved access.
     * `:background`
     * `:max_tool_calls`
     * `:text`
     * `:tools`
     * `:tool_choice`
-    * `:prompt`
+    * `:prompt` - Deprecated. You can no longer use a saved prompt to create a response.
+      If the API returns HTTP 400 with `error.code` set to
+      `saved_prompts_deprecated` and `error.param` set to `prompt`, [move the
+      prompt into your
+      application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
+    * `:background_options` - Options for background execution on HTTP requests. The `2h` and `8h`
+      completion windows require `background: true`, Standard processing, and
+      `stream: false` or omitted.
     * `:access_programs`
+    * `:storage_routing`
+    * `:image`
+    * `:prompt_cache_options`
     * `:service_tier`
     * `:truncation` - Deprecated.
     * `:reasoning`
-    * `:input`
     * `:include` - Specify additional output data to include in the model response.
       Currently supported values are: - `web_search_call.action.sources`:
       Include the sources of the web search tool call. -
@@ -65,14 +77,17 @@ defmodule OctridevOpenai.Models.CreateResponse do
     * `:conversation`
     * `:context_management` - Context management configuration for this request.
     * `:max_output_tokens`
+    * `:input`
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     AccessProgramsParam,
+    BackgroundOptionsParam,
     ContextManagementParam,
     ConversationParam,
+    ImageOptionsParam,
     IncludeEnum,
     InputParam,
     ModelIdsResponses,
@@ -83,8 +98,9 @@ defmodule OctridevOpenai.Models.CreateResponse do
     ResponseStreamOptions,
     ResponseTextParam,
     ServiceTierResponses,
-    Tool,
-    ToolChoiceParam
+    StorageRoutingParam,
+    ToolChoiceParam,
+    ToolRequest
   }
 
   @type t :: %__MODULE__{
@@ -96,20 +112,22 @@ defmodule OctridevOpenai.Models.CreateResponse do
           safety_identifier: String.t() | nil | :not_given,
           prompt_cache_key: String.t() | nil | :not_given,
           prompt_cache_retention: :in_memory | :"24h" | String.t() | nil | :not_given,
-          prompt_cache_options: ResponsePromptCacheOptionsParam.t() | nil,
           previous_response_id: String.t() | nil | :not_given,
           model: ModelIdsResponses.t() | nil,
           background: boolean() | nil | :not_given,
           max_tool_calls: integer() | nil | :not_given,
           text: ResponseTextParam.t() | nil,
-          tools: [Tool.t()] | nil,
+          tools: [ToolRequest.t()] | nil,
           tool_choice: ToolChoiceParam.t() | nil,
           prompt: Prompt.t() | nil | :not_given,
+          background_options: BackgroundOptionsParam.t() | nil,
           access_programs: AccessProgramsParam.t() | nil,
+          storage_routing: StorageRoutingParam.t() | nil | :not_given,
+          image: ImageOptionsParam.t() | nil,
+          prompt_cache_options: ResponsePromptCacheOptionsParam.t() | nil,
           service_tier: ServiceTierResponses.t() | nil | :not_given,
           truncation: :auto | :disabled | String.t() | nil | :not_given,
           reasoning: Reasoning.t() | nil | :not_given,
-          input: InputParam.t() | nil,
           include: [IncludeEnum.t()] | nil | :not_given,
           parallel_tool_calls: boolean() | nil | :not_given,
           store: boolean() | nil | :not_given,
@@ -119,7 +137,8 @@ defmodule OctridevOpenai.Models.CreateResponse do
           stream_options: ResponseStreamOptions.t() | nil | :not_given,
           conversation: ConversationParam.t() | nil | :not_given,
           context_management: [ContextManagementParam.t()] | nil | :not_given,
-          max_output_tokens: integer() | nil | :not_given
+          max_output_tokens: integer() | nil | :not_given,
+          input: InputParam.t() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
@@ -132,21 +151,23 @@ defmodule OctridevOpenai.Models.CreateResponse do
           optional(:safety_identifier) => String.t() | nil,
           optional(:prompt_cache_key) => String.t() | nil,
           optional(:prompt_cache_retention) => :in_memory | :"24h" | String.t() | nil,
-          optional(:prompt_cache_options) =>
-            ResponsePromptCacheOptionsParam.t() | ResponsePromptCacheOptionsParam.params(),
           optional(:previous_response_id) => String.t() | nil,
           optional(:model) => ModelIdsResponses.t(),
           optional(:background) => boolean() | nil,
           optional(:max_tool_calls) => integer() | nil,
           optional(:text) => ResponseTextParam.t() | ResponseTextParam.params(),
-          optional(:tools) => [Tool.t()],
+          optional(:tools) => [ToolRequest.t()],
           optional(:tool_choice) => ToolChoiceParam.t(),
           optional(:prompt) => Prompt.t() | Prompt.params() | nil,
+          optional(:background_options) => BackgroundOptionsParam.t() | BackgroundOptionsParam.params(),
           optional(:access_programs) => AccessProgramsParam.t() | AccessProgramsParam.params(),
+          optional(:storage_routing) => StorageRoutingParam.t() | StorageRoutingParam.params() | nil,
+          optional(:image) => ImageOptionsParam.t() | ImageOptionsParam.params(),
+          optional(:prompt_cache_options) =>
+            ResponsePromptCacheOptionsParam.t() | ResponsePromptCacheOptionsParam.params(),
           optional(:service_tier) => ServiceTierResponses.t() | nil,
           optional(:truncation) => :auto | :disabled | String.t() | nil,
           optional(:reasoning) => Reasoning.t() | Reasoning.params() | nil,
-          optional(:input) => InputParam.t(),
           optional(:include) => [IncludeEnum.t()] | nil,
           optional(:parallel_tool_calls) => boolean() | nil,
           optional(:store) => boolean() | nil,
@@ -156,17 +177,20 @@ defmodule OctridevOpenai.Models.CreateResponse do
           optional(:stream_options) => ResponseStreamOptions.t() | ResponseStreamOptions.params() | nil,
           optional(:conversation) => ConversationParam.t() | nil,
           optional(:context_management) => [ContextManagementParam.t() | ContextManagementParam.params()] | nil,
-          optional(:max_output_tokens) => integer() | nil
+          optional(:max_output_tokens) => integer() | nil,
+          optional(:input) => InputParam.t()
         }
 
   defstruct [
     :top_logprobs,
-    :prompt_cache_options,
     :model,
     :text,
     :tools,
     :tool_choice,
+    :background_options,
     :access_programs,
+    :image,
+    :prompt_cache_options,
     :input,
     metadata: :not_given,
     temperature: :not_given,
@@ -179,6 +203,7 @@ defmodule OctridevOpenai.Models.CreateResponse do
     background: :not_given,
     max_tool_calls: :not_given,
     prompt: :not_given,
+    storage_routing: :not_given,
     service_tier: :not_given,
     truncation: :not_given,
     reasoning: :not_given,
@@ -208,20 +233,22 @@ defmodule OctridevOpenai.Models.CreateResponse do
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       prompt_cache_key: [type: {:nullable, :string}],
       prompt_cache_retention: [type: {:nullable, {:enum, :open, [:in_memory, :"24h"]}}],
-      prompt_cache_options: [type: ResponsePromptCacheOptionsParam],
       previous_response_id: [type: {:nullable, :string}],
       model: [type: ModelIdsResponses],
       background: [type: {:nullable, :boolean}],
       max_tool_calls: [type: {:nullable, :integer}],
       text: [type: ResponseTextParam],
-      tools: [type: {:list, Tool}],
+      tools: [type: {:list, ToolRequest}],
       tool_choice: [type: ToolChoiceParam],
       prompt: [type: {:nullable, Prompt}],
+      background_options: [type: BackgroundOptionsParam],
       access_programs: [type: AccessProgramsParam],
+      storage_routing: [type: {:nullable, StorageRoutingParam}],
+      image: [type: ImageOptionsParam],
+      prompt_cache_options: [type: ResponsePromptCacheOptionsParam],
       service_tier: [type: {:nullable, ServiceTierResponses}],
       truncation: [type: {:nullable, {:enum, :open, [:auto, :disabled]}}],
       reasoning: [type: {:nullable, Reasoning}],
-      input: [type: InputParam],
       include: [type: {:nullable, {:list, IncludeEnum}}],
       parallel_tool_calls: [type: {:nullable, :boolean}],
       store: [type: {:nullable, :boolean}],
@@ -231,7 +258,8 @@ defmodule OctridevOpenai.Models.CreateResponse do
       stream_options: [type: {:nullable, ResponseStreamOptions}],
       conversation: [type: {:nullable, ConversationParam}],
       context_management: [type: {:nullable, {:list, ContextManagementParam}}, min_items: 1],
-      max_output_tokens: [type: {:nullable, :integer}, min: 16]
+      max_output_tokens: [type: {:nullable, :integer}, min: 16],
+      input: [type: InputParam]
     ]
   end
 

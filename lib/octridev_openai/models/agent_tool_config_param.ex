@@ -11,9 +11,12 @@ defmodule OctridevOpenai.Models.AgentToolConfigParam do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AgentToolConfigParamAutomations,
     AgentToolConfigParamComputerUse,
     AgentToolConfigParamFunction,
+    AgentToolConfigParamHistory,
     AgentToolConfigParamMcp,
+    AgentToolConfigParamMemory,
     AgentToolConfigParamProgrammaticToolCalling,
     AgentToolConfigParamToolSearch,
     AgentToolConfigParamWebSearch
@@ -26,6 +29,9 @@ defmodule OctridevOpenai.Models.AgentToolConfigParam do
           | AgentToolConfigParamMcp.t()
           | AgentToolConfigParamWebSearch.t()
           | AgentToolConfigParamComputerUse.t()
+          | AgentToolConfigParamAutomations.t()
+          | AgentToolConfigParamMemory.t()
+          | AgentToolConfigParamHistory.t()
           | map()
 
   @doc false
@@ -38,7 +44,10 @@ defmodule OctridevOpenai.Models.AgentToolConfigParam do
        AgentToolConfigParamProgrammaticToolCalling,
        AgentToolConfigParamMcp,
        AgentToolConfigParamWebSearch,
-       AgentToolConfigParamComputerUse
+       AgentToolConfigParamComputerUse,
+       AgentToolConfigParamAutomations,
+       AgentToolConfigParamMemory,
+       AgentToolConfigParamHistory
      ],
      [
        tag: "type",
@@ -48,7 +57,10 @@ defmodule OctridevOpenai.Models.AgentToolConfigParam do
          "programmatic_tool_calling" => AgentToolConfigParamProgrammaticToolCalling,
          "mcp" => AgentToolConfigParamMcp,
          "web_search" => AgentToolConfigParamWebSearch,
-         "computer_use" => AgentToolConfigParamComputerUse
+         "computer_use" => AgentToolConfigParamComputerUse,
+         "automations" => AgentToolConfigParamAutomations,
+         "memory" => AgentToolConfigParamMemory,
+         "history" => AgentToolConfigParamHistory
        },
        open: true
      ]}

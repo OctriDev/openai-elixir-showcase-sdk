@@ -16,7 +16,7 @@ defmodule OctridevOpenai.Models.ComputerScreenshotImage do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :computer_screenshot | String.t(),
+          type: :computer_screenshot,
           image_url: String.t() | nil,
           file_id: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -24,14 +24,13 @@ defmodule OctridevOpenai.Models.ComputerScreenshotImage do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :computer_screenshot | String.t(),
+          optional(:type) => :computer_screenshot,
           optional(:image_url) => String.t(),
           optional(:file_id) => String.t()
         }
 
-  @enforce_keys [:type]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :image_url, :file_id, additional_properties: %{}]
+  defstruct [:image_url, :file_id, type: :computer_screenshot, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +38,7 @@ defmodule OctridevOpenai.Models.ComputerScreenshotImage do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:computer_screenshot]}, required: true],
+      type: [type: {:enum, :strict, [:computer_screenshot]}, default: :computer_screenshot, required: true],
       image_url: [type: :string, format: :uri],
       file_id: [type: :string]
     ]

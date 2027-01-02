@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.UrlAnnotationSource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :url | String.t(),
+          type: :url,
           url: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :url]
+  @enforce_keys [:url]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :url, additional_properties: %{}]
+  defstruct [:url, type: :url, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.UrlAnnotationSource do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:url]}, required: true],
+      type: [type: {:enum, :strict, [:url]}, default: :url, required: true],
       url: [type: :string, required: true, format: :uri]
     ]
   end

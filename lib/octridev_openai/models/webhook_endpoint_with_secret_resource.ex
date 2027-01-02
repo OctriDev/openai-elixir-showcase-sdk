@@ -3,20 +3,18 @@
 
 defmodule OctridevOpenai.Models.WebhookEndpointWithSecretResource do
   @moduledoc """
-  The webhook endpoint with secret resource object of the API.
-
   ## Fields
 
     * `:id` - The unique ID of the webhook endpoint.
     * `:object` - The object type, which is always webhook_endpoint.
     * `:created_at` - The Unix timestamp when the endpoint was created.
-    * `:updated_at` - The Unix timestamp of the last endpoint configuration or signing-secret
-      change. Initialized at creation; tests and unchanged updates do not
-      advance it.
     * `:name` - The human-readable name of the endpoint.
     * `:url` - The HTTPS URL that receives webhook deliveries.
     * `:event_types` - The event types that trigger deliveries to this endpoint.
     * `:signing_secret_hint`
+    * `:updated_at` - The Unix timestamp of the last endpoint configuration or signing-secret
+      change. Initialized at creation; tests and unchanged updates do not
+      advance it.
     * `:signing_secret` - The endpoint's signing secret. This is returned only when the endpoint
       is created or the secret is rotated.
   """
@@ -25,29 +23,29 @@ defmodule OctridevOpenai.Models.WebhookEndpointWithSecretResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :webhook_endpoint | String.t(),
+          object: :webhook_endpoint,
           created_at: integer(),
-          updated_at: integer() | nil,
           name: String.t(),
           url: String.t(),
           event_types: [String.t()],
           signing_secret_hint: String.t() | nil,
+          updated_at: integer() | nil,
           signing_secret: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :name, :url, :event_types, :signing_secret_hint, :signing_secret]
+  @enforce_keys [:id, :created_at, :name, :url, :event_types, :signing_secret_hint, :signing_secret]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
-    :updated_at,
     :name,
     :url,
     :event_types,
     :signing_secret_hint,
+    :updated_at,
     :signing_secret,
+    object: :webhook_endpoint,
     additional_properties: %{}
   ]
 
@@ -58,13 +56,13 @@ defmodule OctridevOpenai.Models.WebhookEndpointWithSecretResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:webhook_endpoint]}, required: true],
+      object: [type: {:enum, :strict, [:webhook_endpoint]}, default: :webhook_endpoint, required: true],
       created_at: [type: :integer, required: true],
-      updated_at: [type: :integer],
       name: [type: :string, required: true],
       url: [type: :string, required: true],
       event_types: [type: {:list, :string}, required: true],
       signing_secret_hint: [type: {:nullable, :string}, required: true],
+      updated_at: [type: :integer],
       signing_secret: [type: :string, required: true]
     ]
   end

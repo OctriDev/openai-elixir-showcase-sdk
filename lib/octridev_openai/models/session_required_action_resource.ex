@@ -13,11 +13,13 @@ defmodule OctridevOpenai.Models.SessionRequiredActionResource do
   alias OctridevOpenai.Models.{
     SessionRequiredActionResourceComputerUseApprovalRequest,
     SessionRequiredActionResourceEnvironmentConnection,
-    SessionRequiredActionResourceFunctionCall
+    SessionRequiredActionResourceFunctionCall,
+    SessionRequiredActionResourceMcpApprovalRequest
   }
 
   @type t ::
-          SessionRequiredActionResourceComputerUseApprovalRequest.t()
+          SessionRequiredActionResourceMcpApprovalRequest.t()
+          | SessionRequiredActionResourceComputerUseApprovalRequest.t()
           | SessionRequiredActionResourceFunctionCall.t()
           | SessionRequiredActionResourceEnvironmentConnection.t()
           | map()
@@ -27,6 +29,7 @@ defmodule OctridevOpenai.Models.SessionRequiredActionResource do
   def __codec__ do
     {:union,
      [
+       SessionRequiredActionResourceMcpApprovalRequest,
        SessionRequiredActionResourceComputerUseApprovalRequest,
        SessionRequiredActionResourceFunctionCall,
        SessionRequiredActionResourceEnvironmentConnection
@@ -34,6 +37,7 @@ defmodule OctridevOpenai.Models.SessionRequiredActionResource do
      [
        tag: "type",
        mapping: %{
+         "mcp_approval_request" => SessionRequiredActionResourceMcpApprovalRequest,
          "computer_use_approval_request" => SessionRequiredActionResourceComputerUseApprovalRequest,
          "function_call" => SessionRequiredActionResourceFunctionCall,
          "environment_connection" => SessionRequiredActionResourceEnvironmentConnection

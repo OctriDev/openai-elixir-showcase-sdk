@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.EvalRun.PerModelUsageItem do
   @moduledoc """
-  The per model usage item object of the API.
-
   ## Fields
 
     * `:model_name` - The name of the model.

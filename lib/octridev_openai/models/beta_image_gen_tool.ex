@@ -9,34 +9,39 @@ defmodule OctridevOpenai.Models.BetaImageGenTool do
 
     * `:type` - The type of the image generation tool. Always `image_generation`.
     * `:model`
-    * `:quality` - The quality of the generated image. The GPT image models support `low`,
-      `medium`, and `high`. `gpt-image-2.5-sunburst` and
-      `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also
-      support `xhigh` and `max`. Default: `auto`.
-    * `:size` - The size of the generated images. For `gpt-image-2`,
-      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and
-      `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as
-      `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must
-      both be divisible by 16 and the requested aspect ratio must be between
-      1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the
-      maximum supported resolution is `3840x2160`. The requested size must
-      also satisfy the model's current pixel and edge limits. The standard
-      sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT
-      image models; `auto` is supported for models that allow automatic
-      sizing.
-    * `:output_format` - The output format of the generated image. One of `png`, `webp`, or
-      `jpeg`. Default: `png`.
+    * `:complexity` - Computation spent planning the image, independently of rendering
+      quality. Overrides the outer response's `reasoning.effort` for image
+      generation. When omitted, inherits a supported outer reasoning effort or
+      uses the image model's configured default. For SVG output, controls the
+      reference image, not the SVG author's reasoning.
+    * `:quality` - Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
+    * `:size` - Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`
+      or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT`
+      sizes such as `1536x864`. The deprecated `gpt-image-2` and
+      `gpt-image-2-2026-04-21` models support custom sizes until their
+      scheduled shutdown on February 10, 2027. Both edges must be multiples of
+      16 and at most 3840 pixels. The aspect ratio must be between 1:3 and
+      3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+      resolutions above `2560x1440` are experimental.
+    * `:output_format` - The output format of the generated image. One of `png`, `webp`, `jpeg`,
+      `gif`, or `svg`. Default: `png`. GIF and SVG output require a model that
+      supports the selected format. GIF output does not support partial image
+      streaming (`partial_images` greater than `0`), `input_image_mask`, or
+      custom `output_compression`. Responses lifecycle events can still be
+      streamed for GIF output.
+    * `:frame_count` - Number of GIF frames. Requires `output_format` to be `gif`. Default: 9.
+    * `:frame_duration_ms` - Duration of each GIF frame in milliseconds, rounded to 10 ms. Requires
+      `output_format` to be `gif`. Default: 200.
+    * `:svg` - SVG author model settings. Requires `output_format` to be `svg`. When
+      SVG model selection is enabled, omitting this object uses the outer
+      response model. Otherwise, the default SVG author is used and explicit
+      model overrides are unavailable.
     * `:output_compression` - Compression level for the output image. Default: 100.
     * `:moderation` - Moderation level for the generated image. Default: `auto`.
-    * `:background` - Set the background of the generated image. One of `transparent`,
-      `opaque`, or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-      including their `2026-09-08` snapshots, support `opaque` and
-      `transparent` backgrounds. Transparent backgrounds are available for
-      supported GPT Image models. For `gpt-image-2` and
-      `gpt-image-2-2026-04-21`, this support is in preview. When using
-      `transparent`, set the output format to `png` or `webp`. Default:
-      `auto`.
+    * `:background` - Choose `auto` (default), `opaque` or `transparent`. For transparent
+      backgrounds, use a supported model such as GPT Image 2.6 Sunburst or
+      Flare and set `output_format` to `png` or `webp`.
     * `:input_fidelity`
     * `:input_image_mask` - Optional mask for inpainting. Contains `image_url` (string, optional)
       and `file_id` (string, optional).
@@ -47,15 +52,19 @@ defmodule OctridevOpenai.Models.BetaImageGenTool do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaImageGenActionEnum, BetaInputFidelity}
+  alias OctridevOpenai.Models.{BetaImageGenActionEnum, BetaInputFidelity, BetaSvgParam}
   alias OctridevOpenai.Models.BetaImageGenTool.InputImageMask
 
   @type t :: %__MODULE__{
           type: :image_generation,
           model: String.t() | nil,
+          complexity: :low | :medium | :high | String.t() | nil,
           quality: :low | :medium | :high | :xhigh | :max | :auto | String.t() | nil,
           size: String.t() | nil,
-          output_format: :png | :webp | :jpeg | String.t() | nil,
+          output_format: :png | :webp | :jpeg | :gif | :svg | String.t() | nil,
+          frame_count: integer() | nil,
+          frame_duration_ms: integer() | nil,
+          svg: BetaSvgParam.t() | nil,
           output_compression: integer() | nil,
           moderation: :auto | :low | String.t() | nil,
           background: :transparent | :opaque | :auto | String.t() | nil,
@@ -70,9 +79,13 @@ defmodule OctridevOpenai.Models.BetaImageGenTool do
   @type params :: %{
           optional(:type) => :image_generation,
           optional(:model) => String.t(),
+          optional(:complexity) => :low | :medium | :high | String.t(),
           optional(:quality) => :low | :medium | :high | :xhigh | :max | :auto | String.t(),
           optional(:size) => String.t(),
-          optional(:output_format) => :png | :webp | :jpeg | String.t(),
+          optional(:output_format) => :png | :webp | :jpeg | :gif | :svg | String.t(),
+          optional(:frame_count) => integer(),
+          optional(:frame_duration_ms) => integer(),
+          optional(:svg) => BetaSvgParam.t() | BetaSvgParam.params(),
           optional(:output_compression) => integer(),
           optional(:moderation) => :auto | :low | String.t(),
           optional(:background) => :transparent | :opaque | :auto | String.t(),
@@ -85,9 +98,13 @@ defmodule OctridevOpenai.Models.BetaImageGenTool do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :model,
+    :complexity,
     :quality,
     :size,
     :output_format,
+    :frame_count,
+    :frame_duration_ms,
+    :svg,
     :output_compression,
     :moderation,
     :background,
@@ -107,9 +124,13 @@ defmodule OctridevOpenai.Models.BetaImageGenTool do
     [
       type: [type: {:enum, :strict, [:image_generation]}, default: :image_generation, required: true],
       model: [type: :string],
+      complexity: [type: {:enum, :open, [:low, :medium, :high]}],
       quality: [type: {:enum, :open, [:low, :medium, :high, :xhigh, :max, :auto]}],
       size: [type: :string],
-      output_format: [type: {:enum, :open, [:png, :webp, :jpeg]}],
+      output_format: [type: {:enum, :open, [:png, :webp, :jpeg, :gif, :svg]}],
+      frame_count: [type: :integer, min: 2, max: 16],
+      frame_duration_ms: [type: :integer, min: 20, max: 2000],
+      svg: [type: BetaSvgParam],
       output_compression: [type: :integer, min: 0, max: 100],
       moderation: [type: {:enum, :open, [:auto, :low]}],
       background: [type: {:enum, :open, [:transparent, :opaque, :auto]}],

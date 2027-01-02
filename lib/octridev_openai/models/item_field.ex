@@ -27,8 +27,6 @@ defmodule OctridevOpenai.Models.ItemField do
     FunctionToolCall,
     FunctionToolCallOutput,
     ImageGenToolCall,
-    LocalShellToolCall,
-    LocalShellToolCallOutput,
     MCPApprovalRequest,
     MCPApprovalResponseResource,
     MCPListTools,
@@ -37,6 +35,7 @@ defmodule OctridevOpenai.Models.ItemField do
     Program,
     ProgramOutput,
     ReasoningItem,
+    ResponseConfigurationUpdate,
     ToolSearchCall,
     ToolSearchOutput,
     WebSearchToolCall
@@ -59,8 +58,6 @@ defmodule OctridevOpenai.Models.ItemField do
           | ReasoningItem.t()
           | CompactionBody.t()
           | CodeInterpreterToolCall.t()
-          | LocalShellToolCall.t()
-          | LocalShellToolCallOutput.t()
           | FunctionShellCall.t()
           | FunctionShellCallOutput.t()
           | ApplyPatchToolCall.t()
@@ -71,6 +68,7 @@ defmodule OctridevOpenai.Models.ItemField do
           | MCPToolCall.t()
           | CustomToolCall.t()
           | CustomToolCallOutput.t()
+          | ResponseConfigurationUpdate.t()
           | map()
 
   @doc false
@@ -94,8 +92,6 @@ defmodule OctridevOpenai.Models.ItemField do
        ReasoningItem,
        CompactionBody,
        CodeInterpreterToolCall,
-       LocalShellToolCall,
-       LocalShellToolCallOutput,
        FunctionShellCall,
        FunctionShellCallOutput,
        ApplyPatchToolCall,
@@ -105,7 +101,8 @@ defmodule OctridevOpenai.Models.ItemField do
        MCPApprovalResponseResource,
        MCPToolCall,
        CustomToolCall,
-       CustomToolCallOutput
+       CustomToolCallOutput,
+       ResponseConfigurationUpdate
      ],
      [
        tag: "type",
@@ -126,8 +123,6 @@ defmodule OctridevOpenai.Models.ItemField do
          "reasoning" => ReasoningItem,
          "compaction" => CompactionBody,
          "code_interpreter_call" => CodeInterpreterToolCall,
-         "local_shell_call" => LocalShellToolCall,
-         "local_shell_call_output" => LocalShellToolCallOutput,
          "shell_call" => FunctionShellCall,
          "shell_call_output" => FunctionShellCallOutput,
          "apply_patch_call" => ApplyPatchToolCall,
@@ -137,7 +132,8 @@ defmodule OctridevOpenai.Models.ItemField do
          "mcp_approval_response" => MCPApprovalResponseResource,
          "mcp_call" => MCPToolCall,
          "custom_tool_call" => CustomToolCall,
-         "custom_tool_call_output" => CustomToolCallOutput
+         "custom_tool_call_output" => CustomToolCallOutput,
+         "configuration_update" => ResponseConfigurationUpdate
        },
        open: true
      ]}

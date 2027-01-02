@@ -7,6 +7,7 @@ defmodule OctridevOpenai.Models.ImagesResponse do
 
   ## Fields
 
+    * `:model`
     * `:safety_identifier` - The effective safety identifier used for safety monitoring and abuse
       detection. This is the non-empty `safety_identifier` from the request,
       or the deprecated `user` value when `safety_identifier` is omitted,
@@ -15,32 +16,35 @@ defmodule OctridevOpenai.Models.ImagesResponse do
     * `:data` - The list of generated images.
     * `:background` - The background parameter used for the image generation. Either
       `transparent` or `opaque`.
-    * `:output_format` - The output format of the image generation. Either `png`, `webp`, or
-      `jpeg`.
+    * `:output_format` - The output format of the generated or edited image.
     * `:size` - The image dimensions as a `WIDTHxHEIGHT` string, for example `1536x864`.
     * `:quality` - The quality of the image generated. One of `low`, `medium`, `high`,
       `xhigh`, or `max`.
     * `:usage`
+    * `:svg_usage` - Token usage for SVG authoring, separate from image rendering usage.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{Image, ImageGenUsage}
+  alias OctridevOpenai.Models.{Image, ImageGenUsage, ImagesApiOutputFormat, SvgUsage}
 
   @type t :: %__MODULE__{
+          model: String.t() | nil,
           safety_identifier: String.t() | nil,
           created: integer(),
           data: [Image.t()] | nil,
           background: :transparent | :opaque | String.t() | nil,
-          output_format: :png | :webp | :jpeg | String.t() | nil,
+          output_format: ImagesApiOutputFormat.t() | nil,
           size: String.t() | nil,
           quality: :low | :medium | :high | :xhigh | :max | String.t() | nil,
           usage: ImageGenUsage.t() | nil,
+          svg_usage: SvgUsage.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:created]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :model,
     :safety_identifier,
     :created,
     :data,
@@ -49,6 +53,7 @@ defmodule OctridevOpenai.Models.ImagesResponse do
     :size,
     :quality,
     :usage,
+    :svg_usage,
     additional_properties: %{}
   ]
 
@@ -58,14 +63,16 @@ defmodule OctridevOpenai.Models.ImagesResponse do
 
   defp fields do
     [
+      model: [type: :string],
       safety_identifier: [type: {:nullable, :string}],
       created: [type: :integer, required: true],
       data: [type: {:list, Image}],
       background: [type: {:enum, :open, [:transparent, :opaque]}],
-      output_format: [type: {:enum, :open, [:png, :webp, :jpeg]}],
+      output_format: [type: ImagesApiOutputFormat],
       size: [type: :string],
       quality: [type: {:enum, :open, [:low, :medium, :high, :xhigh, :max]}],
-      usage: [type: ImageGenUsage]
+      usage: [type: ImageGenUsage],
+      svg_usage: [type: SvgUsage]
     ]
   end
 

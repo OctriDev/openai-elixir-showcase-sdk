@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ResponseUsageResource do
-  @moduledoc """
-  The response usage resource object of the API.
-
-  ## Fields
-
-    * `:input_tokens`
-    * `:input_tokens_details`
-    * `:output_tokens`
-    * `:output_tokens_details`
-    * `:total_tokens`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{InputTokensDetailsResource, OutputTokensDetailsResource}
 

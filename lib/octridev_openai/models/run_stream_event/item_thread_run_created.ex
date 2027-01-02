@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunCreated do
   @moduledoc """
   Occurs when a new
   [run](https://developers.openai.com/api/docs/assistants/migration) is created.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

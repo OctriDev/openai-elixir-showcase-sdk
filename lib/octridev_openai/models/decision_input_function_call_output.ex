@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputFunctionCallOutput do
-  @moduledoc """
-  The decision input function call output object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:call_id`
-    * `:output`
-    * `:status`
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{DecisionInputToolOutputContent, FunctionCallStatusParam}
 

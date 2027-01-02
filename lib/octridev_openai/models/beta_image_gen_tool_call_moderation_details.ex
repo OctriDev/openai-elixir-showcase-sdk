@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaImageGenToolCallModerationDetails do
   @moduledoc """
-  The beta image gen tool call moderation details object of the API.
-
   ## Fields
 
     * `:moderation_stage` - The stage where moderation blocked the image generation call.

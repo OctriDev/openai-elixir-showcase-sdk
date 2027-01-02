@@ -11,12 +11,12 @@ defmodule OctridevOpenai.Models.ServiceTierParam do
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :auto | :default | :flex | :priority | :fast | String.t()
+  @type t :: :auto | :default | :flex | :priority | :fast | :ultrafast | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:auto, :default, :flex, :priority, :fast]
+    [:auto, :default, :flex, :priority, :fast, :ultrafast]
   end
 
   @doc false

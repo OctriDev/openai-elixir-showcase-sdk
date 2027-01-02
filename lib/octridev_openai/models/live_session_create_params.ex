@@ -9,7 +9,12 @@ defmodule OctridevOpenai.Models.LiveSessionCreateParams do
   ## Fields
 
     * `:model`
+    * `:safety_identifier`
     * `:instructions`
+    * `:speech_eagerness` - How readily the model starts speaking during a pause. Defaults to
+      `medium`. With `low`, the model gives the caller more time to continue
+      speaking. With `high`, the model may reply sooner or interrupt a caller
+      who pauses to think. Immutable after startup.
     * `:input` - Ordered text-only history supplied before startup. Supports developer,
       user, and assistant messages with one text part each; at most 128
       messages and a configured rendered-token limit (8,192 by default).
@@ -28,25 +33,39 @@ defmodule OctridevOpenai.Models.LiveSessionCreateParams do
 
   alias OctridevOpenai.Models.{
     LiveClientConfigParam,
-    LiveDecisionTriggerInputParam2,
+    LiveDecisionTriggerInputParam,
     LiveInitialItem,
     LiveInitialSessionAudioParam,
-    LiveSessionCreateParamsDelegation
+    LiveSessionCreateParamsDelegation,
+    LiveSpeechEagerness
   }
 
   @type t :: %__MODULE__{
           model: String.t(),
+          safety_identifier: String.t() | nil,
           instructions: String.t() | nil,
+          speech_eagerness: LiveSpeechEagerness.t() | nil,
           input: [LiveInitialItem.t()] | nil,
           audio: LiveInitialSessionAudioParam.t() | nil,
           delegation: LiveSessionCreateParamsDelegation.t() | nil,
-          triggers: [LiveDecisionTriggerInputParam2.t()] | nil,
+          triggers: [LiveDecisionTriggerInputParam.t()] | nil,
           store: boolean() | nil,
           client: LiveClientConfigParam.t() | nil
         }
 
   @enforce_keys [:model]
-  defstruct [:model, :instructions, :input, :audio, :delegation, :triggers, :store, :client]
+  defstruct [
+    :model,
+    :safety_identifier,
+    :instructions,
+    :speech_eagerness,
+    :input,
+    :audio,
+    :delegation,
+    :triggers,
+    :store,
+    :client
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -55,11 +74,13 @@ defmodule OctridevOpenai.Models.LiveSessionCreateParams do
   defp fields do
     [
       model: [type: :string, required: true, min_length: 1],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
       instructions: [type: {:nullable, :string}],
+      speech_eagerness: [type: LiveSpeechEagerness],
       input: [type: {:list, LiveInitialItem}, max_items: 128],
       audio: [type: LiveInitialSessionAudioParam],
       delegation: [type: {:nullable, LiveSessionCreateParamsDelegation}],
-      triggers: [type: {:list, LiveDecisionTriggerInputParam2}, max_items: 2],
+      triggers: [type: {:list, LiveDecisionTriggerInputParam}, max_items: 2],
       store: [type: :boolean],
       client: [type: LiveClientConfigParam]
     ]

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.TranscriptionWord do
   @moduledoc """
-  The transcription word object of the API.
-
   ## Fields
 
     * `:word` - The text content of the word.

@@ -7,6 +7,7 @@ defmodule OctridevOpenai.Models.ImageEditCompletedEvent do
 
   ## Fields
 
+    * `:model`
     * `:safety_identifier` - The effective safety identifier used for safety monitoring and abuse
       detection. This is the non-empty `safety_identifier` from the request,
       or the deprecated `user` value when `safety_identifier` is omitted,
@@ -26,6 +27,7 @@ defmodule OctridevOpenai.Models.ImageEditCompletedEvent do
   alias OctridevOpenai.Models.ImagesUsage
 
   @type t :: %__MODULE__{
+          model: String.t() | nil,
           safety_identifier: String.t() | nil,
           type: :"image_edit.completed",
           b64_json: String.t(),
@@ -41,6 +43,7 @@ defmodule OctridevOpenai.Models.ImageEditCompletedEvent do
   @enforce_keys [:b64_json, :created_at, :size, :quality, :background, :output_format, :usage]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :model,
     :safety_identifier,
     :b64_json,
     :created_at,
@@ -59,6 +62,7 @@ defmodule OctridevOpenai.Models.ImageEditCompletedEvent do
 
   defp fields do
     [
+      model: [type: :string],
       safety_identifier: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:"image_edit.completed"]}, default: :"image_edit.completed", required: true],
       b64_json: [type: :string, required: true],

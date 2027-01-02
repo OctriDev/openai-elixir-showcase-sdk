@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FunctionToolParam do
   @moduledoc """
-  The function tool param object of the API.
-
   ## Fields
 
     * `:name`

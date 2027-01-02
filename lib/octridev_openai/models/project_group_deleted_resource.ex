@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.ProjectGroupDeletedResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"project.group.deleted" | String.t(),
+          object: :"project.group.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted]
+  @enforce_keys [:deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, additional_properties: %{}]
+  defstruct [:deleted, object: :"project.group.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.ProjectGroupDeletedResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"project.group.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"project.group.deleted"]}, default: :"project.group.deleted", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

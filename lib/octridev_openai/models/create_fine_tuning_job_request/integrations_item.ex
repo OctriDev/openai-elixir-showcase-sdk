@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateFineTuningJobRequest.IntegrationsItem do
   @moduledoc """
-  The integrations item object of the API.
-
   ## Fields
 
     * `:type` - The type of integration to enable. Currently, only "wandb" (Weights and
@@ -19,13 +17,13 @@ defmodule OctridevOpenai.Models.CreateFineTuningJobRequest.IntegrationsItem do
   alias OctridevOpenai.Models.CreateFineTuningJobRequest.IntegrationsItem.Wandb
 
   @type t :: %__MODULE__{
-          type: :wandb | String.t(),
+          type: :wandb,
           wandb: Wandb.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :wandb | String.t(),
+          required(:type) => :wandb,
           required(:wandb) => Wandb.t() | Wandb.params()
         }
 
@@ -38,7 +36,7 @@ defmodule OctridevOpenai.Models.CreateFineTuningJobRequest.IntegrationsItem do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:wandb]}, required: true],
+      type: [type: {:enum, :strict, [:wandb]}, required: true],
       wandb: [type: Wandb, required: true]
     ]
   end

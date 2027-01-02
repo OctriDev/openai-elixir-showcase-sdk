@@ -3,13 +3,17 @@
 
 defmodule OctridevOpenai.Models.VoiceResource do
   @moduledoc """
-  A custom voice that can be used for audio output.
+  A custom voice that can be used for audio output. Voices created from text
+  prompts are supported only in Live.
 
   ## Fields
 
     * `:object` - The object type, which is always `audio.voice`.
     * `:id` - The voice identifier, which can be referenced in API endpoints.
     * `:type` - How the voice was created.
+    * `:prompt` - The original text prompt used to create the voice. Present for
+      prompt-generated voices with a stored prompt; omitted for audio-sample
+      voices and older voices without a stored prompt.
     * `:name` - The name of the voice.
     * `:created_at` - The Unix timestamp (in seconds) for when the voice was created.
   """
@@ -17,17 +21,18 @@ defmodule OctridevOpenai.Models.VoiceResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"audio.voice" | String.t(),
+          object: :"audio.voice",
           id: String.t(),
-          type: :audio_sample | String.t(),
+          type: :audio_sample | :prompt | String.t(),
+          prompt: String.t() | nil,
           name: String.t(),
           created_at: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :type, :name, :created_at]
+  @enforce_keys [:id, :type, :name, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :type, :name, :created_at, additional_properties: %{}]
+  defstruct [:id, :type, :prompt, :name, :created_at, object: :"audio.voice", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,9 +40,10 @@ defmodule OctridevOpenai.Models.VoiceResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"audio.voice"]}, required: true],
+      object: [type: {:enum, :strict, [:"audio.voice"]}, default: :"audio.voice", required: true],
       id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:audio_sample]}, required: true],
+      type: [type: {:enum, :open, [:audio_sample, :prompt]}, required: true],
+      prompt: [type: :string],
       name: [type: :string, required: true],
       created_at: [type: :integer, required: true]
     ]

@@ -46,7 +46,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponse do
 
   @type t :: %__MODULE__{
           id: String.t() | nil,
-          object: :"realtime.response" | String.t() | nil,
+          object: :"realtime.response" | nil,
           status: :completed | :cancelled | :failed | :incomplete | :in_progress | String.t() | nil,
           status_details: StatusDetails.t() | nil,
           output: [RealtimeConversationItem.t()] | nil,
@@ -57,12 +57,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponse do
           modalities: [:text | :audio | String.t()] | nil,
           output_audio_format: :pcm16 | :g711_ulaw | :g711_alaw | String.t() | nil,
           temperature: number() | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil
+          max_output_tokens: integer() | :inf | term() | nil
         }
 
   defstruct [
     :id,
-    :object,
     :status,
     :status_details,
     :output,
@@ -73,7 +72,8 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponse do
     :modalities,
     :output_audio_format,
     :temperature,
-    :max_output_tokens
+    :max_output_tokens,
+    object: :"realtime.response"
   ]
 
   @doc false
@@ -83,7 +83,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponse do
   defp fields do
     [
       id: [type: :string],
-      object: [type: {:enum, :open, [:"realtime.response"]}],
+      object: [type: {:enum, :strict, [:"realtime.response"]}, default: :"realtime.response"],
       status: [type: {:enum, :open, [:completed, :cancelled, :failed, :incomplete, :in_progress]}],
       status_details: [type: StatusDetails],
       output: [type: {:list, RealtimeConversationItem}],
@@ -94,7 +94,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponse do
       modalities: [type: {:list, {:enum, :open, [:text, :audio]}}],
       output_audio_format: [type: {:enum, :open, [:pcm16, :g711_ulaw, :g711_alaw]}],
       temperature: [type: :number],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}]
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}]
     ]
   end
 

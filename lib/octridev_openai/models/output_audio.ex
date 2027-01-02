@@ -15,13 +15,13 @@ defmodule OctridevOpenai.Models.OutputAudio do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :output_audio | String.t(),
+          type: :output_audio,
           data: String.t(),
           transcript: String.t()
         }
 
-  @enforce_keys [:type, :data, :transcript]
-  defstruct [:type, :data, :transcript]
+  @enforce_keys [:data, :transcript]
+  defstruct [:data, :transcript, type: :output_audio]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.OutputAudio do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:output_audio]}, required: true],
+      type: [type: {:enum, :strict, [:output_audio]}, default: :output_audio, required: true],
       data: [type: :string, required: true],
       transcript: [type: :string, required: true]
     ]

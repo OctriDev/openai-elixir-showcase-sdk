@@ -14,6 +14,7 @@ defmodule OctridevOpenai.Models.DecisionsUsageResult do
       customers subscribed to Scale Tier, this includes Scale Tier tokens.
     * `:input_cached_tokens`
     * `:input_cache_write_tokens`
+    * `:input_cache_write_30m_tokens`
     * `:input_cache_write_12h_tokens`
     * `:input_uncached_tokens`
     * `:output_tokens` - The aggregated number of output tokens used across text, audio, and
@@ -42,10 +43,11 @@ defmodule OctridevOpenai.Models.DecisionsUsageResult do
 
   @type t :: %__MODULE__{
           api_source: DecisionsUsageApiSource.t() | nil,
-          object: :"organization.usage.decisions.result" | String.t(),
+          object: :"organization.usage.decisions.result",
           input_tokens: integer(),
           input_cached_tokens: integer() | nil,
           input_cache_write_tokens: integer() | nil,
+          input_cache_write_30m_tokens: integer() | nil,
           input_cache_write_12h_tokens: integer() | nil,
           input_uncached_tokens: integer() | nil,
           output_tokens: integer(),
@@ -68,14 +70,14 @@ defmodule OctridevOpenai.Models.DecisionsUsageResult do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :input_tokens, :output_tokens, :num_model_requests]
+  @enforce_keys [:input_tokens, :output_tokens, :num_model_requests]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :api_source,
-    :object,
     :input_tokens,
     :input_cached_tokens,
     :input_cache_write_tokens,
+    :input_cache_write_30m_tokens,
     :input_cache_write_12h_tokens,
     :input_uncached_tokens,
     :output_tokens,
@@ -95,6 +97,7 @@ defmodule OctridevOpenai.Models.DecisionsUsageResult do
     :model,
     :batch,
     :service_tier,
+    object: :"organization.usage.decisions.result",
     additional_properties: %{}
   ]
 
@@ -105,10 +108,15 @@ defmodule OctridevOpenai.Models.DecisionsUsageResult do
   defp fields do
     [
       api_source: [type: {:nullable, DecisionsUsageApiSource}],
-      object: [type: {:enum, :open, [:"organization.usage.decisions.result"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.usage.decisions.result"]},
+        default: :"organization.usage.decisions.result",
+        required: true
+      ],
       input_tokens: [type: :integer, required: true],
       input_cached_tokens: [type: {:nullable, :integer}],
       input_cache_write_tokens: [type: {:nullable, :integer}],
+      input_cache_write_30m_tokens: [type: {:nullable, :integer}],
       input_cache_write_12h_tokens: [type: {:nullable, :integer}],
       input_uncached_tokens: [type: {:nullable, :integer}],
       output_tokens: [type: :integer, required: true],

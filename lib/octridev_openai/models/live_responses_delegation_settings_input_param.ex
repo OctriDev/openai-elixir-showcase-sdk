@@ -18,6 +18,9 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationSettingsInputParam do
       delegated by the Live model.
     * `:tool_choice`
     * `:parallel_tool_calls`
+    * `:include_input_audio` - Whether to include audio from the most recent user turn alongside the
+      transcript in each delegated request. Requires a Responses model that
+      supports audio input. Set only at session creation. Defaults to false.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -32,41 +35,29 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationSettingsInputParam do
 
   @type t :: %__MODULE__{
           model: String.t(),
-          instructions: String.t() | nil | :not_given,
-          max_output_tokens: integer() | nil | :not_given,
-          service_tier: LiveResponsesServiceTier.t() | nil | :not_given,
-          reasoning: LiveDelegationReasoningInputParam.t() | nil | :not_given,
-          text: LiveDelegationTextInputParam.t() | nil | :not_given,
+          instructions: String.t() | nil,
+          max_output_tokens: integer() | nil,
+          service_tier: LiveResponsesServiceTier.t() | nil,
+          reasoning: LiveDelegationReasoningInputParam.t() | nil,
+          text: LiveDelegationTextInputParam.t() | nil,
           tools: [LiveResponsesDelegationSettingsInputParamToolsItem.t()] | nil,
           tool_choice: LiveResponsesDelegationSettingsInputParamToolChoice.t() | nil,
-          parallel_tool_calls: boolean() | nil | :not_given
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          required(:model) => String.t(),
-          optional(:instructions) => String.t() | nil,
-          optional(:max_output_tokens) => integer() | nil,
-          optional(:service_tier) => LiveResponsesServiceTier.t() | nil,
-          optional(:reasoning) =>
-            LiveDelegationReasoningInputParam.t() | LiveDelegationReasoningInputParam.params() | nil,
-          optional(:text) => LiveDelegationTextInputParam.t() | LiveDelegationTextInputParam.params() | nil,
-          optional(:tools) => [LiveResponsesDelegationSettingsInputParamToolsItem.t()],
-          optional(:tool_choice) => LiveResponsesDelegationSettingsInputParamToolChoice.t(),
-          optional(:parallel_tool_calls) => boolean() | nil
+          parallel_tool_calls: boolean() | nil,
+          include_input_audio: boolean() | nil
         }
 
   @enforce_keys [:model]
   defstruct [
     :model,
+    :instructions,
+    :max_output_tokens,
+    :service_tier,
+    :reasoning,
+    :text,
     :tools,
     :tool_choice,
-    instructions: :not_given,
-    max_output_tokens: :not_given,
-    service_tier: :not_given,
-    reasoning: :not_given,
-    text: :not_given,
-    parallel_tool_calls: :not_given
+    :parallel_tool_calls,
+    :include_input_audio
   ]
 
   @doc false
@@ -83,7 +74,8 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationSettingsInputParam do
       text: [type: {:nullable, LiveDelegationTextInputParam}],
       tools: [type: {:list, LiveResponsesDelegationSettingsInputParamToolsItem}],
       tool_choice: [type: LiveResponsesDelegationSettingsInputParamToolChoice],
-      parallel_tool_calls: [type: {:nullable, :boolean}]
+      parallel_tool_calls: [type: {:nullable, :boolean}],
+      include_input_audio: [type: :boolean]
     ]
   end
 

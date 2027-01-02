@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionRequestMessageContentPartAudio.InputAudio do
   @moduledoc """
-  The input audio object of the API.
-
   ## Fields
 
     * `:data` - Base64 encoded audio data.

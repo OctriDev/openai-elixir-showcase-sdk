@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.InputTokensDetailsResource do
-  @moduledoc """
-  The input tokens details resource object of the API.
-
-  ## Fields
-
-    * `:cached_tokens`
-    * `:cache_write_tokens`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -2,17 +2,14 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ExternalStorageResponseProvider do
-  @moduledoc """
-  The external storage response provider object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     AwsExternalStorageProviderResponse,
     AzureExternalStorageProviderResponse,
+    CustomEndpointProviderResponse,
     GcpExternalStorageProviderResponse,
     OciExternalStorageProviderResponse
   }
@@ -22,6 +19,7 @@ defmodule OctridevOpenai.Models.ExternalStorageResponseProvider do
           | AzureExternalStorageProviderResponse.t()
           | GcpExternalStorageProviderResponse.t()
           | OciExternalStorageProviderResponse.t()
+          | CustomEndpointProviderResponse.t()
           | map()
 
   @doc false
@@ -32,7 +30,8 @@ defmodule OctridevOpenai.Models.ExternalStorageResponseProvider do
        AwsExternalStorageProviderResponse,
        AzureExternalStorageProviderResponse,
        GcpExternalStorageProviderResponse,
-       OciExternalStorageProviderResponse
+       OciExternalStorageProviderResponse,
+       CustomEndpointProviderResponse
      ],
      [
        tag: "type",
@@ -40,7 +39,8 @@ defmodule OctridevOpenai.Models.ExternalStorageResponseProvider do
          "aws" => AwsExternalStorageProviderResponse,
          "azure" => AzureExternalStorageProviderResponse,
          "gcp" => GcpExternalStorageProviderResponse,
-         "oci" => OciExternalStorageProviderResponse
+         "oci" => OciExternalStorageProviderResponse,
+         "custom_endpoint" => CustomEndpointProviderResponse
        },
        open: true
      ]}

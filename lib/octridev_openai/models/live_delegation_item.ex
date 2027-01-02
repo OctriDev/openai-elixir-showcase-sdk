@@ -15,19 +15,22 @@ defmodule OctridevOpenai.Models.LiveDelegationItem do
       `decisions`.
     * `:response_id` - The ID of the Responses API response associated with a Responses
       delegation. Omitted for client delegations.
+    * `:video_frame_count` - Number of camera frames sent in session.delegation.video.delta events
+      for this client delegation. Omitted when there are no frames.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           id: String.t(),
-          type: :delegation | String.t(),
-          target: :client | String.t() | :responses | :decisions | term(),
-          response_id: String.t() | nil
+          type: :delegation,
+          target: :client | :responses | :decisions | term(),
+          response_id: String.t() | nil,
+          video_frame_count: integer() | nil
         }
 
-  @enforce_keys [:id, :type, :target]
-  defstruct [:id, :type, :target, :response_id]
+  @enforce_keys [:id, :target]
+  defstruct [:id, :target, :response_id, :video_frame_count, type: :delegation]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,12 +39,14 @@ defmodule OctridevOpenai.Models.LiveDelegationItem do
   defp fields do
     [
       id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:delegation]}, required: true],
+      type: [type: {:enum, :strict, [:delegation]}, default: :delegation, required: true],
       target: [
-        type: {:union, [{:enum, :open, [:client]}, {:enum, :open, [:responses]}, {:enum, :open, [:decisions]}], []},
+        type:
+          {:union, [{:enum, :strict, [:client]}, {:enum, :strict, [:responses]}, {:enum, :strict, [:decisions]}], []},
         required: true
       ],
-      response_id: [type: :string]
+      response_id: [type: :string],
+      video_frame_count: [type: :integer]
     ]
   end
 

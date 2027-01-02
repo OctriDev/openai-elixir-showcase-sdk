@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audio do
-  @moduledoc """
-  Configuration for input and output audio.
-
-  ## Fields
-
-    * `:input`
-  """
+  @moduledoc "Configuration for input and output audio."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input

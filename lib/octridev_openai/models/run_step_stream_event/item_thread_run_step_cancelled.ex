@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStepStreamEvent.ItemThreadRunStepCancelled do
   Occurs when a [run
   step](https://developers.openai.com/api/docs/assistants/migration) is
   cancelled.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

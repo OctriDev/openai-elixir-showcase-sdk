@@ -16,6 +16,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
     LiveDecisionItemCreated,
     LiveDecisionItemDeleted,
     LiveDelegationCreated,
+    LiveDelegationVideoDelta,
     LiveErrorEvent,
     LiveInfoEvent,
     LiveInputAudioAppend,
@@ -29,13 +30,15 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
     LiveOutputTranscriptDelta,
     LiveResponseEvent,
     LiveSessionClosed,
+    LiveSessionPaused,
+    LiveSessionResumed,
     LiveSessionStarted,
     LiveSessionUpdated,
     LiveSessionUsageUpdated,
     LiveThinkingAppended,
     LiveTransportAnswered,
     LiveTransportDTMFReceived,
-    LiveTransportDTMFSend,
+    LiveTransportDTMFSent,
     LiveTransportFailed,
     LiveTransportRinging
   }
@@ -43,6 +46,8 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
   @type t ::
           LiveSessionStarted.t()
           | LiveSessionUpdated.t()
+          | LiveSessionResumed.t()
+          | LiveSessionPaused.t()
           | LiveInputAudioMuted.t()
           | LiveInputAudioUnmuted.t()
           | LiveOutputAudioFixturePlaying.t()
@@ -55,6 +60,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
           | LiveInputTranscriptDelta.t()
           | LiveOutputTranscriptDelta.t()
           | LiveDelegationCreated.t()
+          | LiveDelegationVideoDelta.t()
           | LiveDecisionEvent.t()
           | LiveDecisionItemCreated.t()
           | LiveDecisionItemDeleted.t()
@@ -64,7 +70,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
           | LiveErrorEvent.t()
           | LiveInfoEvent.t()
           | LiveTransportDTMFReceived.t()
-          | LiveTransportDTMFSend.t()
+          | LiveTransportDTMFSent.t()
           | LiveTransportRinging.t()
           | LiveTransportAnswered.t()
           | LiveTransportFailed.t()
@@ -77,6 +83,8 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
      [
        LiveSessionStarted,
        LiveSessionUpdated,
+       LiveSessionResumed,
+       LiveSessionPaused,
        LiveInputAudioMuted,
        LiveInputAudioUnmuted,
        LiveOutputAudioFixturePlaying,
@@ -89,6 +97,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
        LiveInputTranscriptDelta,
        LiveOutputTranscriptDelta,
        LiveDelegationCreated,
+       LiveDelegationVideoDelta,
        LiveDecisionEvent,
        LiveDecisionItemCreated,
        LiveDecisionItemDeleted,
@@ -98,7 +107,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
        LiveErrorEvent,
        LiveInfoEvent,
        LiveTransportDTMFReceived,
-       LiveTransportDTMFSend,
+       LiveTransportDTMFSent,
        LiveTransportRinging,
        LiveTransportAnswered,
        LiveTransportFailed
@@ -108,6 +117,8 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
        mapping: %{
          "session.started" => LiveSessionStarted,
          "session.updated" => LiveSessionUpdated,
+         "session.resumed" => LiveSessionResumed,
+         "session.paused" => LiveSessionPaused,
          "session.input_audio.muted" => LiveInputAudioMuted,
          "session.input_audio.unmuted" => LiveInputAudioUnmuted,
          "session.output_audio.fixture.playing" => LiveOutputAudioFixturePlaying,
@@ -120,6 +131,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
          "session.input_transcript.delta" => LiveInputTranscriptDelta,
          "session.output_transcript.delta" => LiveOutputTranscriptDelta,
          "session.delegation.created" => LiveDelegationCreated,
+         "session.delegation.video.delta" => LiveDelegationVideoDelta,
          "decision.event" => LiveDecisionEvent,
          "decision.item.created" => LiveDecisionItemCreated,
          "decision.item.deleted" => LiveDecisionItemDeleted,
@@ -129,7 +141,7 @@ defmodule OctridevOpenai.Models.LiveServerEvent2 do
          "error" => LiveErrorEvent,
          "info" => LiveInfoEvent,
          "transport.dtmf.received" => LiveTransportDTMFReceived,
-         "transport.dtmf.send" => LiveTransportDTMFSend,
+         "transport.dtmf.sent" => LiveTransportDTMFSent,
          "transport.ringing" => LiveTransportRinging,
          "transport.answered" => LiveTransportAnswered,
          "transport.failed" => LiveTransportFailed

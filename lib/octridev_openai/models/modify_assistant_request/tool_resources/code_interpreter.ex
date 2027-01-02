@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModifyAssistantRequest.ToolResources.CodeInterpreter do
   @moduledoc """
-  The code interpreter object of the API.
-
   ## Fields
 
     * `:file_ids` - Overrides the list of

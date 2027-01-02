@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.AgentSessionRequiredActionPayloadResource do
-  @moduledoc """
-  The agent session required action payload resource object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.AgentSessionRequiredActionTypeResource
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RunStepDetailsToolCallsFileSearchResultObject.ContentItem do
   @moduledoc """
-  The content item object of the API.
-
   ## Fields
 
     * `:type` - The type of the content.
@@ -14,13 +12,13 @@ defmodule OctridevOpenai.Models.RunStepDetailsToolCallsFileSearchResultObject.Co
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :text | String.t() | nil,
+          type: :text | nil,
           text: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :text, additional_properties: %{}]
+  defstruct [:text, type: :text, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -28,7 +26,7 @@ defmodule OctridevOpenai.Models.RunStepDetailsToolCallsFileSearchResultObject.Co
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:text]}],
+      type: [type: {:enum, :strict, [:text]}, default: :text],
       text: [type: :string]
     ]
   end

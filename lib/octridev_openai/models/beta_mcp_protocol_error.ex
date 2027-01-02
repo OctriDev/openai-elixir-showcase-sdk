@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaMCPProtocolError do
-  @moduledoc """
-  The beta mcpprotocol error object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:code`
-    * `:message`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -16,12 +16,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventMCPListToolsInProgress do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"mcp_list_tools.in_progress" | String.t(),
+          type: :"mcp_list_tools.in_progress",
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :item_id]
-  defstruct [:event_id, :type, :item_id]
+  @enforce_keys [:event_id, :item_id]
+  defstruct [:event_id, :item_id, type: :"mcp_list_tools.in_progress"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +30,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventMCPListToolsInProgress do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"mcp_list_tools.in_progress"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"mcp_list_tools.in_progress"]},
+        default: :"mcp_list_tools.in_progress",
+        required: true
+      ],
       item_id: [type: :string, required: true]
     ]
   end

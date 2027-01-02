@@ -3,24 +3,24 @@
 
 defmodule OctridevOpenai.Models.CreateConversationItemsRequest do
   @moduledoc """
-  The create conversation items request object of the API.
-
   ## Fields
 
     * `:items` - The items to add to the conversation. You may add up to 20 items at a
-      time.
+      time. Function and custom tool outputs cannot include audio here. To
+      save a tool result with audio, pass the conversation ID to `POST
+      /v1/responses`.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.InputItem
+  alias OctridevOpenai.Models.ConversationInputItem
 
   @type t :: %__MODULE__{
-          items: [InputItem.t()]
+          items: [ConversationInputItem.t()]
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:items) => [InputItem.t()]
+          required(:items) => [ConversationInputItem.t()]
         }
 
   @enforce_keys [:items]
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.CreateConversationItemsRequest do
 
   defp fields do
     [
-      items: [type: {:list, InputItem}, required: true, max_items: 20]
+      items: [type: {:list, ConversationInputItem}, required: true, max_items: 20]
     ]
   end
 

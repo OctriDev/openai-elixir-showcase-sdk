@@ -36,7 +36,7 @@ defmodule OctridevOpenai.Models.EnvironmentTemplateResource do
   @type t :: %__MODULE__{
           id: String.t(),
           name: String.t() | nil,
-          object: :"agent.environment.template" | String.t(),
+          object: :"agent.environment.template",
           created_at: integer(),
           updated_at: integer(),
           packages: EnvironmentPackagesResource.t(),
@@ -52,7 +52,6 @@ defmodule OctridevOpenai.Models.EnvironmentTemplateResource do
   @enforce_keys [
     :id,
     :name,
-    :object,
     :created_at,
     :updated_at,
     :packages,
@@ -67,7 +66,6 @@ defmodule OctridevOpenai.Models.EnvironmentTemplateResource do
   defstruct [
     :id,
     :name,
-    :object,
     :created_at,
     :updated_at,
     :packages,
@@ -77,6 +75,7 @@ defmodule OctridevOpenai.Models.EnvironmentTemplateResource do
     :skills,
     :plugins,
     :files,
+    object: :"agent.environment.template",
     additional_properties: %{}
   ]
 
@@ -88,7 +87,11 @@ defmodule OctridevOpenai.Models.EnvironmentTemplateResource do
     [
       id: [type: :string, required: true],
       name: [type: {:nullable, :string}, required: true],
-      object: [type: {:enum, :open, [:"agent.environment.template"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"agent.environment.template"]},
+        default: :"agent.environment.template",
+        required: true
+      ],
       created_at: [type: :integer, required: true],
       updated_at: [type: :integer, required: true],
       packages: [type: EnvironmentPackagesResource, required: true],

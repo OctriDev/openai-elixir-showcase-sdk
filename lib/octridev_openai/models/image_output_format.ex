@@ -3,20 +3,18 @@
 
 defmodule OctridevOpenai.Models.ImageOutputFormat do
   @moduledoc """
-  The image output format values of the API.
-
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :png | :webp | :jpeg | String.t()
+  @type t :: :png | :webp | :jpeg | :gif | :svg | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:png, :webp, :jpeg]
+    [:png, :webp, :jpeg, :gif, :svg]
   end
 
   @doc false

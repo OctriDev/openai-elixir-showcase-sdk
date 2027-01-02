@@ -8,6 +8,13 @@ defmodule OctridevOpenai.Models.LiveClientDelegationParam do
 
   ## Fields
 
+    * `:acknowledgement_delay_ms` - Milliseconds to wait before requesting an automatic spoken
+      acknowledgement for a delegation. The model may still speak before this
+      delay. Any commentary or thinking appended to the session cancels all
+      pending acknowledgements, including those for other delegations.
+      Defaults to 400 for Decisions sessions and 0 (request immediately) for
+      other sessions. Omission in a session update preserves the current
+      value. Updates apply to subsequent delegations.
     * `:type` - The delegation owner. Always `client` for tasks handled by your
       application.
   """
@@ -15,15 +22,17 @@ defmodule OctridevOpenai.Models.LiveClientDelegationParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
+          acknowledgement_delay_ms: integer() | nil,
           type: :client
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:acknowledgement_delay_ms) => integer(),
           optional(:type) => :client
         }
 
-  defstruct type: :client
+  defstruct [:acknowledgement_delay_ms, type: :client]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,6 +40,7 @@ defmodule OctridevOpenai.Models.LiveClientDelegationParam do
 
   defp fields do
     [
+      acknowledgement_delay_ms: [type: :integer, min: 0, max: 800],
       type: [type: {:enum, :strict, [:client]}, default: :client, required: true]
     ]
   end

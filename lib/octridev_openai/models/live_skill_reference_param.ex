@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSkillReferenceParam do
   @moduledoc """
-  The live skill reference param object of the API.
-
   ## Fields
 
     * `:type` - References a skill created with the /v1/skills endpoint.

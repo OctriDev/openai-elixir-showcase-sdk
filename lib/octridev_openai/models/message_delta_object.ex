@@ -18,14 +18,14 @@ defmodule OctridevOpenai.Models.MessageDeltaObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"thread.message.delta" | String.t(),
+          object: :"thread.message.delta",
           delta: Delta.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :delta]
+  @enforce_keys [:id, :delta]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :delta, additional_properties: %{}]
+  defstruct [:id, :delta, object: :"thread.message.delta", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.MessageDeltaObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"thread.message.delta"]}, required: true],
+      object: [type: {:enum, :strict, [:"thread.message.delta"]}, default: :"thread.message.delta", required: true],
       delta: [type: Delta, required: true]
     ]
   end

@@ -26,9 +26,10 @@ defmodule OctridevOpenai.Roles do
         ]
 
   @doc """
-  Lists roles configured for the organization. Use `limit` to control the number
-  of roles returned and `order` to choose the sort direction. Continue through
-  the results with the `after` cursor from the previous response's `next` field.
+  Lists roles configured for the organization. Use `limit` to set the page size,
+  `after` to continue from the previous response's `next` cursor, and `order` to
+  choose the sort direction. The response includes a `next` cursor when another
+  page is available.
 
   Lists the roles configured for the organization.
 
@@ -83,9 +84,9 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Creates a custom role for the organization. Provide `role_name` and
-  `permissions`; you can also include an optional `description`. The response
-  includes the new role's identifier, permissions, and resource type.
+  Creates a custom role for the organization. Supply a unique `role_name` and a
+  `permissions` array containing the permissions to grant. You can also include
+  an optional description for the role.
 
   Creates a custom role for the organization.
 
@@ -130,8 +131,9 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Retrieves a role configured for the organization. Use `role_id` to identify
-  the role and review its name, permissions, and resource type.
+  Retrieves a role configured for the organization or project. Supply `role_id`
+  to identify the role. The response includes the role's name, description,
+  permissions, resource type, and whether it is predefined.
 
   Retrieves an organization role.
 
@@ -163,9 +165,9 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Updates an existing organization role. Use `role_id` to identify the role and
-  provide any of `permissions`, `description`, or `role_name` to change those
-  values. The response contains the updated role details.
+  Updates an existing organization role. Supply `role_id` to identify the role
+  and include any role fields you want to change in the request body. The body
+  can update the role name, description, or permissions.
 
   Updates an existing organization role.
 
@@ -210,7 +212,7 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Deletes a custom role from the organization. Use `role_id` to identify the
+  Deletes a custom role from the organization. Supply `role_id` to identify the
   role to remove. The response confirms whether the role was deleted and
   includes its identifier.
 
@@ -252,9 +254,10 @@ defmodule OctridevOpenai.Roles do
         ]
 
   @doc """
-  Lists the roles configured for a project in a paginated response. Use `limit`
-  to set the page size, `after` to continue from a cursor, and `order` to choose
-  the sort direction.
+  Lists the roles configured for a project. Use `limit` to control the number of
+  roles in the response, `after` to continue from a previous page, and `order`
+  to choose the sort direction. The response provides a cursor and a `has_more`
+  value for pagination.
 
   Lists the roles configured for a project.
 
@@ -317,9 +320,9 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Creates a custom role for a project with a unique name and a set of
-  permissions. Supply `role_name` and `permissions`; you can also provide a
-  description for the role.
+  Creates a custom role for a project. Provide a unique `role_name` and the
+  `permissions` to grant; you can also include a `description` for the role. The
+  response returns the created role and its project resource type.
 
   Creates a custom role for a project.
 
@@ -368,8 +371,8 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Retrieves a project role by its identifier. Use `project_id` and `role_id` to
-  identify the project and role whose details you need.
+  Retrieves a project role and its permissions. Use `project_id` and `role_id`
+  to identify the project role you want to inspect.
 
   Retrieves a project role.
 
@@ -404,9 +407,8 @@ defmodule OctridevOpenai.Roles do
   end
 
   @doc """
-  Updates an existing project role's name, permissions, or description. Provide
-  the fields you want to change; each body field can be omitted or set to null
-  when it does not need an update.
+  Updates an existing project role. Send any changes through `role_name`,
+  `description`, or `permissions`; fields you omit are not specified for update.
 
   Updates an existing project role.
 
@@ -459,8 +461,8 @@ defmodule OctridevOpenai.Roles do
 
   @doc """
   Deletes a custom role from a project. Use `project_id` and `role_id` to
-  identify the project role to remove. A 200 response confirms deletion and
-  identifies the deleted role.
+  identify the project and role to remove. The response confirms whether the
+  role was deleted and identifies the removed role.
 
   Deletes a custom role from a project.
 

@@ -30,14 +30,23 @@ defmodule OctridevOpenai.Models.CreateCompletionResponse do
           created: integer(),
           model: String.t(),
           system_fingerprint: String.t() | nil,
-          object: :text_completion | String.t(),
+          object: :text_completion,
           usage: CompletionUsage.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :choices, :created, :model, :object]
+  @enforce_keys [:id, :choices, :created, :model]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :choices, :created, :model, :system_fingerprint, :object, :usage, additional_properties: %{}]
+  defstruct [
+    :id,
+    :choices,
+    :created,
+    :model,
+    :system_fingerprint,
+    :usage,
+    object: :text_completion,
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -50,7 +59,7 @@ defmodule OctridevOpenai.Models.CreateCompletionResponse do
       created: [type: :integer, required: true],
       model: [type: :string, required: true],
       system_fingerprint: [type: :string],
-      object: [type: {:enum, :open, [:text_completion]}, required: true],
+      object: [type: {:enum, :strict, [:text_completion]}, default: :text_completion, required: true],
       usage: [type: CompletionUsage]
     ]
   end

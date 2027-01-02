@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SessionTurnTraceResource do
   @moduledoc """
-  The session turn trace resource object of the API.
-
   ## Fields
 
     * `:id` - The root turn ID. Use this ID as the pagination anchor.
@@ -20,16 +18,16 @@ defmodule OctridevOpenai.Models.SessionTurnTraceResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"agent.session.trace" | String.t(),
+          object: :"agent.session.trace",
           session_id: String.t(),
           created_at: integer(),
           otlp: map(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :session_id, :created_at, :otlp]
+  @enforce_keys [:id, :session_id, :created_at, :otlp]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :session_id, :created_at, :otlp, additional_properties: %{}]
+  defstruct [:id, :session_id, :created_at, :otlp, object: :"agent.session.trace", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +36,7 @@ defmodule OctridevOpenai.Models.SessionTurnTraceResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.session.trace"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.session.trace"]}, default: :"agent.session.trace", required: true],
       session_id: [type: :string, required: true],
       created_at: [type: :integer, required: true],
       otlp: [type: {:map, :any}, required: true]

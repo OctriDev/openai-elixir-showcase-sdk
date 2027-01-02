@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.InviteDeleteResponse do
   @moduledoc """
-  The invite delete response object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always `organization.invite.deleted`
@@ -15,15 +13,15 @@ defmodule OctridevOpenai.Models.InviteDeleteResponse do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.invite.deleted" | String.t(),
+          object: :"organization.invite.deleted",
           id: String.t(),
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"organization.invite.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +29,11 @@ defmodule OctridevOpenai.Models.InviteDeleteResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.invite.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.invite.deleted"]},
+        default: :"organization.invite.deleted",
+        required: true
+      ],
       id: [type: :string, required: true],
       deleted: [type: :boolean, required: true]
     ]

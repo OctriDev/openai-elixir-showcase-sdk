@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.MessageObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"thread.message" | String.t(),
+          object: :"thread.message",
           created_at: integer(),
           thread_id: String.t(),
           status: :in_progress | :incomplete | :completed | String.t(),
@@ -52,7 +52,6 @@ defmodule OctridevOpenai.Models.MessageObject do
 
   @enforce_keys [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :status,
@@ -69,7 +68,6 @@ defmodule OctridevOpenai.Models.MessageObject do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :status,
@@ -82,6 +80,7 @@ defmodule OctridevOpenai.Models.MessageObject do
     :run_id,
     :attachments,
     :metadata,
+    object: :"thread.message",
     additional_properties: %{}
   ]
 
@@ -92,7 +91,7 @@ defmodule OctridevOpenai.Models.MessageObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"thread.message"]}, required: true],
+      object: [type: {:enum, :strict, [:"thread.message"]}, default: :"thread.message", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       status: [type: {:enum, :open, [:in_progress, :incomplete, :completed]}, required: true],

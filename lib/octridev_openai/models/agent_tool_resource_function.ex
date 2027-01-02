@@ -12,6 +12,7 @@ defmodule OctridevOpenai.Models.AgentToolResourceFunction do
     * `:description` - A description of what the function does.
     * `:parameters` - A JSON Schema object describing the function's arguments.
     * `:defer_loading` - Whether the function is deferred and discovered through tool search.
+    * `:async` - Whether the agent continues without waiting for the function result.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -22,12 +23,13 @@ defmodule OctridevOpenai.Models.AgentToolResourceFunction do
           description: String.t(),
           parameters: map(),
           defer_loading: boolean(),
+          async: boolean() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:name, :description, :parameters, :defer_loading]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:name, :description, :parameters, :defer_loading, type: :function, additional_properties: %{}]
+  defstruct [:name, :description, :parameters, :defer_loading, :async, type: :function, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +41,8 @@ defmodule OctridevOpenai.Models.AgentToolResourceFunction do
       name: [type: :string, required: true],
       description: [type: :string, required: true],
       parameters: [type: {:map, :any}, required: true],
-      defer_loading: [type: :boolean, required: true]
+      defer_loading: [type: :boolean, required: true],
+      async: [type: :boolean]
     ]
   end
 

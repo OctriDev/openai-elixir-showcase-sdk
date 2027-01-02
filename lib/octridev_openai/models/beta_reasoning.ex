@@ -8,43 +8,47 @@ defmodule OctridevOpenai.Models.BetaReasoning do
 
   ## Fields
 
-    * `:mode` - Controls the reasoning execution mode for the request. When returned on
-      a response, this is the effective execution mode.
+    * `:mode` - Controls the reasoning execution mode for the request. Some models
+      support only `standard`. With those models, omit `reasoning.mode` to use
+      the default. See [reasoning
+      modes](https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode).
+      When returned on a response, this is the effective execution mode.
     * `:effort`
+    * `:experimental` - Experimental reasoning capabilities.
     * `:summary`
     * `:context`
     * `:generate_summary`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.BetaReasoningEffort
+  alias OctridevOpenai.Models.{BetaExperimentalReasoningParam, BetaReasoningEffort}
 
   @type t :: %__MODULE__{
           mode: String.t() | nil,
           effort: BetaReasoningEffort.t() | nil | :not_given,
+          experimental: BetaExperimentalReasoningParam.t() | nil,
           summary: :auto | :concise | :detailed | String.t() | nil | :not_given,
           context: :auto | :current_turn | :all_turns | String.t() | nil | :not_given,
-          generate_summary: :auto | :concise | :detailed | String.t() | nil | :not_given,
-          additional_properties: %{optional(String.t()) => term()}
+          generate_summary: :auto | :concise | :detailed | String.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:mode) => String.t(),
           optional(:effort) => BetaReasoningEffort.t() | nil,
+          optional(:experimental) => BetaExperimentalReasoningParam.t() | BetaExperimentalReasoningParam.params(),
           optional(:summary) => :auto | :concise | :detailed | String.t() | nil,
           optional(:context) => :auto | :current_turn | :all_turns | String.t() | nil,
           optional(:generate_summary) => :auto | :concise | :detailed | String.t() | nil
         }
 
-  @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :mode,
+    :experimental,
     effort: :not_given,
     summary: :not_given,
     context: :not_given,
-    generate_summary: :not_given,
-    additional_properties: %{}
+    generate_summary: :not_given
   ]
 
   @doc false
@@ -55,6 +59,7 @@ defmodule OctridevOpenai.Models.BetaReasoning do
     [
       mode: [type: :string],
       effort: [type: {:nullable, BetaReasoningEffort}],
+      experimental: [type: BetaExperimentalReasoningParam],
       summary: [type: {:nullable, {:enum, :open, [:auto, :concise, :detailed]}}],
       context: [type: {:nullable, {:enum, :open, [:auto, :current_turn, :all_turns]}}],
       generate_summary: [type: {:nullable, {:enum, :open, [:auto, :concise, :detailed]}}]

@@ -3,61 +3,57 @@
 
 defmodule OctridevOpenai.Models.BetaResponseProperties do
   @moduledoc """
-  The beta response properties object of the API.
-
   ## Fields
 
     * `:previous_response_id`
-    * `:model` - Model ID used to generate the response, like `gpt-6-astra`. OpenAI
+    * `:model` - Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
-      compare available models.
+      compare available models. For
+      [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use
+      an explicit model ID approved for your project. Set
+      `access_programs.cyber` to match your approved access.
     * `:background`
     * `:max_tool_calls`
     * `:text`
     * `:tools`
     * `:tool_choice`
-    * `:prompt`
+    * `:prompt` - Deprecated. You can no longer use a saved prompt to create a response.
+      If the API returns HTTP 400 with `error.code` set to
+      `saved_prompts_deprecated` and `error.param` set to `prompt`, [move the
+      prompt into your
+      application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
   """
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{BetaModelIdsResponses, BetaPrompt, BetaResponseTextParam, BetaTool, BetaToolChoiceParam}
 
   @type t :: %__MODULE__{
-          previous_response_id: String.t() | nil | :not_given,
+          previous_response_id: String.t() | nil,
           model: BetaModelIdsResponses.t() | nil,
-          background: boolean() | nil | :not_given,
-          max_tool_calls: integer() | nil | :not_given,
+          background: boolean() | nil,
+          max_tool_calls: integer() | nil,
           text: BetaResponseTextParam.t() | nil,
           tools: [BetaTool.t()] | nil,
           tool_choice: BetaToolChoiceParam.t() | nil,
-          prompt: BetaPrompt.t() | nil | :not_given,
+          prompt: BetaPrompt.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:previous_response_id) => String.t() | nil,
-          optional(:model) => BetaModelIdsResponses.t(),
-          optional(:background) => boolean() | nil,
-          optional(:max_tool_calls) => integer() | nil,
-          optional(:text) => BetaResponseTextParam.t() | BetaResponseTextParam.params(),
-          optional(:tools) => [BetaTool.t()],
-          optional(:tool_choice) => BetaToolChoiceParam.t(),
-          optional(:prompt) => BetaPrompt.t() | BetaPrompt.params() | nil
         }
 
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :previous_response_id,
     :model,
+    :background,
+    :max_tool_calls,
     :text,
     :tools,
     :tool_choice,
-    previous_response_id: :not_given,
-    background: :not_given,
-    max_tool_calls: :not_given,
-    prompt: :not_given,
+    :prompt,
     additional_properties: %{}
   ]
 

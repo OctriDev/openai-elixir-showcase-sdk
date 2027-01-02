@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificFileSearchParam do
   @moduledoc """
-  The live specific file search param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `file_search`.

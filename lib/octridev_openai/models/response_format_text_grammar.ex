@@ -16,12 +16,12 @@ defmodule OctridevOpenai.Models.ResponseFormatTextGrammar do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :grammar | String.t(),
+          type: :grammar,
           grammar: String.t()
         }
 
-  @enforce_keys [:type, :grammar]
-  defstruct [:type, :grammar]
+  @enforce_keys [:grammar]
+  defstruct [:grammar, type: :grammar]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.ResponseFormatTextGrammar do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:grammar]}, required: true],
+      type: [type: {:enum, :strict, [:grammar]}, default: :grammar, required: true],
       grammar: [type: :string, required: true]
     ]
   end

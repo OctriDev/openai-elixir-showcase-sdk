@@ -26,12 +26,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventInputAudioBufferAppend do
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"input_audio_buffer.append" | String.t(),
+          type: :"input_audio_buffer.append",
           audio: String.t()
         }
 
-  @enforce_keys [:type, :audio]
-  defstruct [:event_id, :type, :audio]
+  @enforce_keys [:audio]
+  defstruct [:event_id, :audio, type: :"input_audio_buffer.append"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +40,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventInputAudioBufferAppend do
   defp fields do
     [
       event_id: [type: :string],
-      type: [type: {:enum, :open, [:"input_audio_buffer.append"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"input_audio_buffer.append"]},
+        default: :"input_audio_buffer.append",
+        required: true
+      ],
       audio: [type: :string, required: true]
     ]
   end

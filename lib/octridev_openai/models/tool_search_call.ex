@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ToolSearchCall do
   @moduledoc """
-  The tool search call object of the API.
-
   ## Fields
 
     * `:type` - The type of the item. Always `tool_search_call`.

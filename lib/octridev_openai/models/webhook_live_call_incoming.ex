@@ -25,12 +25,12 @@ defmodule OctridevOpenai.Models.WebhookLiveCallIncoming do
           created_at: integer(),
           id: String.t(),
           data: Data.t(),
-          object: :event | String.t() | nil,
-          type: :"live.call.incoming" | String.t()
+          object: :event | nil,
+          type: :"live.call.incoming"
         }
 
-  @enforce_keys [:created_at, :id, :data, :type]
-  defstruct [:created_at, :id, :data, :object, :type]
+  @enforce_keys [:created_at, :id, :data]
+  defstruct [:created_at, :id, :data, object: :event, type: :"live.call.incoming"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -41,8 +41,8 @@ defmodule OctridevOpenai.Models.WebhookLiveCallIncoming do
       created_at: [type: :integer, required: true],
       id: [type: :string, required: true],
       data: [type: Data, required: true],
-      object: [type: {:enum, :open, [:event]}],
-      type: [type: {:enum, :open, [:"live.call.incoming"]}, required: true]
+      object: [type: {:enum, :strict, [:event]}, default: :event],
+      type: [type: {:enum, :strict, [:"live.call.incoming"]}, default: :"live.call.incoming", required: true]
     ]
   end
 

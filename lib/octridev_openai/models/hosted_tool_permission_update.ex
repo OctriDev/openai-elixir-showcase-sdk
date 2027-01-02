@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.HostedToolPermissionUpdate do
   @moduledoc """
-  The hosted tool permission update object of the API.
-
   ## Fields
 
     * `:enabled` - Whether to enable the hosted tool for the project.

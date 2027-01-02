@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FunctionCallOutputStatusEnum do
   @moduledoc """
-  The function call output status enum values of the API.
-
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
   """

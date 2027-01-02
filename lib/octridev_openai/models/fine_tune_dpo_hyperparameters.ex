@@ -20,19 +20,19 @@ defmodule OctridevOpenai.Models.FineTuneDPOHyperparameters do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          beta: :auto | String.t() | number() | term() | nil,
-          batch_size: :auto | String.t() | integer() | term() | nil,
-          learning_rate_multiplier: :auto | String.t() | number() | term() | nil,
-          n_epochs: :auto | String.t() | integer() | term() | nil,
+          beta: :auto | number() | term() | nil,
+          batch_size: :auto | integer() | term() | nil,
+          learning_rate_multiplier: :auto | number() | term() | nil,
+          n_epochs: :auto | integer() | term() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:beta) => :auto | String.t() | number(),
-          optional(:batch_size) => :auto | String.t() | integer(),
-          optional(:learning_rate_multiplier) => :auto | String.t() | number(),
-          optional(:n_epochs) => :auto | String.t() | integer()
+          optional(:beta) => :auto | number(),
+          optional(:batch_size) => :auto | integer(),
+          optional(:learning_rate_multiplier) => :auto | number(),
+          optional(:n_epochs) => :auto | integer()
         }
 
   @derive {Inspect, optional: [:additional_properties]}
@@ -44,12 +44,12 @@ defmodule OctridevOpenai.Models.FineTuneDPOHyperparameters do
 
   defp fields do
     [
-      beta: [type: {:union, [{:enum, :open, [:auto]}, {:constrained, :number, [greater_than: 0, max: 2]}], []}],
-      batch_size: [type: {:union, [{:enum, :open, [:auto]}, {:constrained, :integer, [min: 1, max: 256]}], []}],
+      beta: [type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :number, [greater_than: 0, max: 2]}], []}],
+      batch_size: [type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :integer, [min: 1, max: 256]}], []}],
       learning_rate_multiplier: [
-        type: {:union, [{:enum, :open, [:auto]}, {:constrained, :number, [greater_than: 0]}], []}
+        type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :number, [greater_than: 0]}], []}
       ],
-      n_epochs: [type: {:union, [{:enum, :open, [:auto]}, {:constrained, :integer, [min: 1, max: 50]}], []}]
+      n_epochs: [type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :integer, [min: 1, max: 50]}], []}]
     ]
   end
 

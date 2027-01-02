@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.WebhookAgentSessionEnvelope do
   @moduledoc """
-  The webhook agent session envelope object of the API.
-
   ## Fields
 
     * `:id` - The unique ID of the event.
@@ -16,12 +14,12 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionEnvelope do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :event | String.t(),
+          object: :event,
           created_at: integer()
         }
 
-  @enforce_keys [:id, :object, :created_at]
-  defstruct [:id, :object, :created_at]
+  @enforce_keys [:id, :created_at]
+  defstruct [:id, :created_at, object: :event]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +28,7 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionEnvelope do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:event]}, required: true],
+      object: [type: {:enum, :strict, [:event]}, default: :event, required: true],
       created_at: [type: :integer, required: true]
     ]
   end

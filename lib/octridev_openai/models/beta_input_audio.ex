@@ -15,12 +15,12 @@ defmodule OctridevOpenai.Models.BetaInputAudio do
   alias OctridevOpenai.Models.BetaInputAudio.InputAudio
 
   @type t :: %__MODULE__{
-          type: :input_audio | String.t(),
+          type: :input_audio,
           input_audio: InputAudio.t()
         }
 
-  @enforce_keys [:type, :input_audio]
-  defstruct [:type, :input_audio]
+  @enforce_keys [:input_audio]
+  defstruct [:input_audio, type: :input_audio]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -28,7 +28,7 @@ defmodule OctridevOpenai.Models.BetaInputAudio do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:input_audio]}, required: true],
+      type: [type: {:enum, :strict, [:input_audio]}, default: :input_audio, required: true],
       input_audio: [type: InputAudio, required: true]
     ]
   end

@@ -27,9 +27,15 @@ defmodule OctridevOpenai.Live do
   for trunk setup and call monitoring.
 
   Set transport.type to `webrtc` and supply an SDP offer, or set it to `sip` and
-  supply an E.164 destination and trunk credentials. Outbound SIP calling must
-  be enabled for your organization. Ringing is limited to 3 minutes and
-  connected calls to 2 hours; these limits are not configurable in the request.
+  supply an E.164 destination and trunk credentials. Ringing is limited to 3
+  minutes and connected calls to 2 hours; these limits are not configurable in
+  the request.
+
+  For video input on supported models, add a video track alongside audio on the
+  same WebRTC peer connection before calling `createOffer()`. Keep H.264 enabled
+  and pass the offer in `transport.sdp`. To start video later, negotiate a
+  `sendonly` video transceiver in the initial offer and attach the track with
+  `replaceTrack()`.
 
   Returns `201 Created` after session initialization. WebRTC responses include
   an SDP answer. SIP responses do not wait for the callee to answer. Attach a
@@ -48,7 +54,7 @@ defmodule OctridevOpenai.Live do
 
       {:ok, live_session_create} =
         OctridevOpenai.Live.create(client, %{
-          session: %{model: "gpt-live-1"},
+          session: %{model: "gpt-live-1.2"},
           transport: %{"type" => "webrtc", "sdp" => "x"}
         })
   """
@@ -97,7 +103,7 @@ defmodule OctridevOpenai.Live do
 
       {:ok, nil} =
         OctridevOpenai.Live.accept_session(client, "session-1", %{
-          session: %{model: "gpt-live-1", type: :live}
+          session: %{model: "gpt-live-1.2", type: "live"}
         })
   """
   @spec accept_session(
@@ -148,7 +154,7 @@ defmodule OctridevOpenai.Live do
 
       {:ok, live_create} =
         OctridevOpenai.Live.fork_session(client, "session-1", %{
-          transport: %{type: :webrtc, sdp: "x"}
+          transport: %{type: "webrtc", sdp: "x"}
         })
   """
   @spec fork_session(Client.t(), String.t(), LiveForkRequest.t() | LiveForkRequest.params(), Client.call_options()) ::
@@ -173,10 +179,10 @@ defmodule OctridevOpenai.Live do
   end
 
   @doc """
-  Ends a SIP call associated with a Live session by submitting a hangup request.
-  Use the opaque `session_id` returned when the session was created or supplied
-  in an incoming-call webhook, preserving its prefix and value unchanged. A 200
-  response confirms that the hangup request was accepted.
+  Ends the SIP call associated with a Live session. Use the `session_id`
+  returned when creating the session or provided in an incoming-call webhook,
+  preserving its prefix and value unchanged. A 200 response confirms that the
+  hangup request was accepted.
 
   End a SIP call identified by session_id.
 
@@ -301,10 +307,10 @@ defmodule OctridevOpenai.Live do
   @type download_recording_options :: [into: Collectable.t(), request_options: Client.request_options()]
 
   @doc """
-  Downloads the stored audio recording for a Live session. Use the `session_id`
-  returned when the session started with storage enabled. The recording is a
-  stereo WAV file, with input audio in the left channel and output audio in the
-  right channel.
+  Downloads the recording for a stored Live session. Use the session ID returned
+  when storage was enabled, and provide it in the documented `live_` identifier
+  format. The response is a stereo WAV file with input audio in the left channel
+  and output audio in the right channel.
 
   Get Live session content
 
@@ -316,14 +322,16 @@ defmodule OctridevOpenai.Live do
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
 
       {:ok, data} = OctridevOpenai.Live.download_recording(client, "live_a")
       {:ok, _file} =
-        OctridevOpenai.Live.download_recording(client, "live_a", into: File.stream!("report.pdf"))
+        OctridevOpenai.Live.download_recording(client, "live_a",
+          into: File.stream!("download.bin")
+        )
   """
   @spec download_recording(Client.t(), String.t(), download_recording_options()) ::
           {:ok, binary() | Collectable.t()} | {:error, Error.t()}

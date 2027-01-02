@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionTokenLogprob.TopLogprobsItem do
   @moduledoc """
-  The top logprobs item object of the API.
-
   ## Fields
 
     * `:token` - The token.

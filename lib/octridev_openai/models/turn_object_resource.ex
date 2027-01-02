@@ -2,16 +2,11 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.TurnObjectResource do
-  @moduledoc """
-  The object type for a turn.
-
-  A value this release does not know is returned as the API sent it, so a match
-  needs a clause for the rest.
-  """
+  @moduledoc "The object type for a turn."
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :"agent.session.turn" | String.t()
+  @type t :: :"agent.session.turn"
 
   @doc "The values this release knows."
   @spec values() :: [t()]
@@ -21,5 +16,5 @@ defmodule OctridevOpenai.Models.TurnObjectResource do
 
   @doc false
   @spec __codec__() :: Codec.type()
-  def __codec__, do: {:enum, :open, values()}
+  def __codec__, do: {:enum, :strict, values()}
 end

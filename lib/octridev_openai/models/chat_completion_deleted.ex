@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionDeleted do
   @moduledoc """
-  The chat completion deleted object of the API.
-
   ## Fields
 
     * `:object` - The type of object being deleted.
@@ -15,15 +13,15 @@ defmodule OctridevOpenai.Models.ChatCompletionDeleted do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"chat.completion.deleted" | String.t(),
+          object: :"chat.completion.deleted",
           id: String.t(),
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"chat.completion.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +29,11 @@ defmodule OctridevOpenai.Models.ChatCompletionDeleted do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"chat.completion.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"chat.completion.deleted"]},
+        default: :"chat.completion.deleted",
+        required: true
+      ],
       id: [type: :string, required: true],
       deleted: [type: :boolean, required: true]
     ]

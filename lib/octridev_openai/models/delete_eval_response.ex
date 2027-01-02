@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeleteEvalResponse do
-  @moduledoc """
-  The delete eval response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:deleted`
-    * `:eval_id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

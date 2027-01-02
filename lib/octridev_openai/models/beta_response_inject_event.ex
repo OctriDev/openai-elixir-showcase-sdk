@@ -5,7 +5,8 @@ defmodule OctridevOpenai.Models.BetaResponseInjectEvent do
   @moduledoc """
   Injects input items into an active response over a WebSocket connection. The
   items are validated and committed atomically. Currently, the server accepts
-  client-owned tool outputs that resume a waiting agent.
+  client-owned tool outputs that resume a waiting agent. Function and custom
+  tool outputs can include audio.
 
   ## Fields
 
@@ -15,12 +16,12 @@ defmodule OctridevOpenai.Models.BetaResponseInjectEvent do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.BetaInputItem
+  alias OctridevOpenai.Models.BetaResponseInjectEventInputItem
 
   @type t :: %__MODULE__{
           type: :"response.inject",
           response_id: String.t(),
-          input: [BetaInputItem.t()]
+          input: [BetaResponseInjectEventInputItem.t()]
         }
 
   @enforce_keys [:response_id, :input]
@@ -34,7 +35,7 @@ defmodule OctridevOpenai.Models.BetaResponseInjectEvent do
     [
       type: [type: {:enum, :strict, [:"response.inject"]}, default: :"response.inject", required: true],
       response_id: [type: :string, required: true],
-      input: [type: {:list, BetaInputItem}, required: true, max_items: 16_384]
+      input: [type: {:list, BetaResponseInjectEventInputItem}, required: true, max_items: 16_384]
     ]
   end
 

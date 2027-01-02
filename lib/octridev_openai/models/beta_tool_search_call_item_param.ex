@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaToolSearchCallItemParam do
   @moduledoc """
-  The beta tool search call item param object of the API.
-
   ## Fields
 
     * `:agent`

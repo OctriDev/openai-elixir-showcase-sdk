@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificCustomToolParam do
   @moduledoc """
-  The live specific custom tool param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `custom`.

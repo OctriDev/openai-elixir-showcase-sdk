@@ -11,9 +11,12 @@ defmodule OctridevOpenai.Models.PersistedAgentToolResource do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    PersistedAgentToolResourceAutomations,
     PersistedAgentToolResourceComputerUse,
     PersistedAgentToolResourceFunction,
+    PersistedAgentToolResourceHistory,
     PersistedAgentToolResourceMcp,
+    PersistedAgentToolResourceMemory,
     PersistedAgentToolResourceProgrammaticToolCalling,
     PersistedAgentToolResourceToolSearch,
     PersistedAgentToolResourceWebSearch
@@ -26,6 +29,9 @@ defmodule OctridevOpenai.Models.PersistedAgentToolResource do
           | PersistedAgentToolResourceMcp.t()
           | PersistedAgentToolResourceWebSearch.t()
           | PersistedAgentToolResourceComputerUse.t()
+          | PersistedAgentToolResourceAutomations.t()
+          | PersistedAgentToolResourceMemory.t()
+          | PersistedAgentToolResourceHistory.t()
           | map()
 
   @doc false
@@ -38,7 +44,10 @@ defmodule OctridevOpenai.Models.PersistedAgentToolResource do
        PersistedAgentToolResourceProgrammaticToolCalling,
        PersistedAgentToolResourceMcp,
        PersistedAgentToolResourceWebSearch,
-       PersistedAgentToolResourceComputerUse
+       PersistedAgentToolResourceComputerUse,
+       PersistedAgentToolResourceAutomations,
+       PersistedAgentToolResourceMemory,
+       PersistedAgentToolResourceHistory
      ],
      [
        tag: "type",
@@ -48,7 +57,10 @@ defmodule OctridevOpenai.Models.PersistedAgentToolResource do
          "programmatic_tool_calling" => PersistedAgentToolResourceProgrammaticToolCalling,
          "mcp" => PersistedAgentToolResourceMcp,
          "web_search" => PersistedAgentToolResourceWebSearch,
-         "computer_use" => PersistedAgentToolResourceComputerUse
+         "computer_use" => PersistedAgentToolResourceComputerUse,
+         "automations" => PersistedAgentToolResourceAutomations,
+         "memory" => PersistedAgentToolResourceMemory,
+         "history" => PersistedAgentToolResourceHistory
        },
        open: true
      ]}

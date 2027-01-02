@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateThreadRequest.ToolResources.FileSearch.VectorStoresItem do
   @moduledoc """
-  The vector stores item object of the API.
-
   ## Fields
 
     * `:file_ids` - A list of

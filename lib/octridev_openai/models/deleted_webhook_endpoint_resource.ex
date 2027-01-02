@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DeletedWebhookEndpointResource do
   @moduledoc """
-  The deleted webhook endpoint resource object of the API.
-
   ## Fields
 
     * `:id` - The ID of the deleted webhook endpoint.
@@ -16,14 +14,14 @@ defmodule OctridevOpenai.Models.DeletedWebhookEndpointResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"webhook_endpoint.deleted" | String.t(),
+          object: :"webhook_endpoint.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"webhook_endpoint.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +30,11 @@ defmodule OctridevOpenai.Models.DeletedWebhookEndpointResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"webhook_endpoint.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"webhook_endpoint.deleted"]},
+        default: :"webhook_endpoint.deleted",
+        required: true
+      ],
       deleted: [type: :boolean, required: true]
     ]
   end

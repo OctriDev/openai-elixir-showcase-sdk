@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateFineTuningCheckpointPermissionRequest do
   @moduledoc """
-  The create fine tuning checkpoint permission request object of the API.
-
   ## Fields
 
     * `:project_ids` - The project identifiers to grant access to.

@@ -11,12 +11,12 @@ defmodule OctridevOpenai.Models.SessionStatusResource do
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :idle | :in_progress | :requires_action | :failed | String.t()
+  @type t :: :idle | :in_progress | :requires_action | :failed | :budget_reached | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:idle, :in_progress, :requires_action, :failed]
+    [:idle, :in_progress, :requires_action, :failed, :budget_reached]
   end
 
   @doc false

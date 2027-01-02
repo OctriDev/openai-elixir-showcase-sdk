@@ -3,15 +3,13 @@
 
 defmodule OctridevOpenai.Models.Batch do
   @moduledoc """
-  The batch object of the API.
-
   ## Fields
 
     * `:id`
     * `:object` - The object type, which is always `batch`.
     * `:endpoint` - The OpenAI API endpoint used by the batch.
-    * `:model` - Model ID used to process the batch, like `gpt-6-astra`. OpenAI offers a
-      wide range of models with different capabilities, performance
+    * `:model` - Model ID used to process the batch, like `gpt-6.3-astra`. OpenAI offers
+      a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
       compare available models.
@@ -44,7 +42,7 @@ defmodule OctridevOpenai.Models.Batch do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :batch | String.t(),
+          object: :batch,
           endpoint: String.t(),
           model: String.t() | nil,
           errors: Errors.t() | nil,
@@ -77,11 +75,10 @@ defmodule OctridevOpenai.Models.Batch do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :endpoint, :input_file_id, :completion_window, :status, :created_at]
+  @enforce_keys [:id, :endpoint, :input_file_id, :completion_window, :status, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :endpoint,
     :model,
     :errors,
@@ -102,6 +99,7 @@ defmodule OctridevOpenai.Models.Batch do
     :request_counts,
     :usage,
     :metadata,
+    object: :batch,
     additional_properties: %{}
   ]
 
@@ -112,7 +110,7 @@ defmodule OctridevOpenai.Models.Batch do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:batch]}, required: true],
+      object: [type: {:enum, :strict, [:batch]}, default: :batch, required: true],
       endpoint: [type: :string, required: true],
       model: [type: :string],
       errors: [type: {:nullable, Errors}],

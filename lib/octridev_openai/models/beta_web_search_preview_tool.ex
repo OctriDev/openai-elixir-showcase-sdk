@@ -14,7 +14,9 @@ defmodule OctridevOpenai.Models.BetaWebSearchPreviewTool do
     * `:user_location`
     * `:search_context_size` - High level guidance for the amount of context window space to use for
       the search. One of `low`, `medium`, or `high`. `medium` is the default.
-    * `:search_content_types`
+    * `:search_content_types` - Response only. Omit this field when using `web_search_preview` or
+      `web_search_preview_2025_03_11`. To choose which content types to
+      search, use `web_search`.
   """
 
   alias OctridevOpenai.Internal.Codec

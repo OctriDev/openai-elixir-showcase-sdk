@@ -2,27 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RunGraderResponse.Metadata.Errors do
-  @moduledoc """
-  The errors object of the API.
-
-  ## Fields
-
-    * `:formula_parse_error`
-    * `:sample_parse_error`
-    * `:truncated_observation_error`
-    * `:unresponsive_reward_error`
-    * `:invalid_variable_error`
-    * `:other_error`
-    * `:python_grader_server_error`
-    * `:python_grader_server_error_type`
-    * `:python_grader_runtime_error`
-    * `:python_grader_runtime_error_details`
-    * `:model_grader_server_error`
-    * `:model_grader_refusal_error`
-    * `:model_grader_parse_error`
-    * `:model_grader_server_error_details`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

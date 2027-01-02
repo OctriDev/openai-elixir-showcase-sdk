@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SkillReferenceParam do
   @moduledoc """
-  The skill reference param object of the API.
-
   ## Fields
 
     * `:type` - References a skill created with the /v1/skills endpoint.

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AgentSessionActionRequiredPayloadResource do
   @moduledoc """
-  The agent session action required payload resource object of the API.
-
   ## Fields
 
     * `:id` - The ID of the session.

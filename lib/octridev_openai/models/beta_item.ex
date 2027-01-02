@@ -16,10 +16,13 @@ defmodule OctridevOpenai.Models.BetaItem do
     BetaAgentMessageItemParam,
     BetaApplyPatchToolCallItemParam,
     BetaApplyPatchToolCallOutputItemParam,
+    BetaClockCallItemParam,
+    BetaClockCallOutputItemParam,
     BetaCodeInterpreterToolCall,
     BetaCompactionSummaryItemParam,
     BetaComputerCallOutputItemParam,
     BetaComputerToolCall,
+    BetaCurrentTimeReminderItemParam,
     BetaCustomToolCall,
     BetaCustomToolCallOutput,
     BetaFileSearchToolCall,
@@ -29,8 +32,6 @@ defmodule OctridevOpenai.Models.BetaItem do
     BetaFunctionToolCall,
     BetaImageGenToolCall,
     BetaInputMessage,
-    BetaLocalShellToolCall,
-    BetaLocalShellToolCallOutput,
     BetaMCPApprovalRequest,
     BetaMCPApprovalResponse,
     BetaMCPListTools,
@@ -38,6 +39,7 @@ defmodule OctridevOpenai.Models.BetaItem do
     BetaMultiAgentCallItemParam,
     BetaMultiAgentCallOutputItemParam,
     BetaOutputMessage,
+    BetaReasoningDeadlineItemParam,
     BetaReasoningItem,
     BetaResponseConfigurationUpdateItemParam,
     BetaToolSearchCallItemParam,
@@ -62,11 +64,13 @@ defmodule OctridevOpenai.Models.BetaItem do
           | BetaAdditionalToolsItemParam.t()
           | BetaResponseConfigurationUpdateItemParam.t()
           | BetaReasoningItem.t()
+          | BetaReasoningDeadlineItemParam.t()
+          | BetaCurrentTimeReminderItemParam.t()
+          | BetaClockCallItemParam.t()
+          | BetaClockCallOutputItemParam.t()
           | BetaCompactionSummaryItemParam.t()
           | BetaImageGenToolCall.t()
           | BetaCodeInterpreterToolCall.t()
-          | BetaLocalShellToolCall.t()
-          | BetaLocalShellToolCallOutput.t()
           | BetaFunctionShellCallItemParam.t()
           | BetaFunctionShellCallOutputItemParam.t()
           | BetaApplyPatchToolCallItemParam.t()
@@ -100,11 +104,13 @@ defmodule OctridevOpenai.Models.BetaItem do
        BetaAdditionalToolsItemParam,
        BetaResponseConfigurationUpdateItemParam,
        BetaReasoningItem,
+       BetaReasoningDeadlineItemParam,
+       BetaCurrentTimeReminderItemParam,
+       BetaClockCallItemParam,
+       BetaClockCallOutputItemParam,
        BetaCompactionSummaryItemParam,
        BetaImageGenToolCall,
        BetaCodeInterpreterToolCall,
-       BetaLocalShellToolCall,
-       BetaLocalShellToolCallOutput,
        BetaFunctionShellCallItemParam,
        BetaFunctionShellCallOutputItemParam,
        BetaApplyPatchToolCallItemParam,
@@ -133,11 +139,13 @@ defmodule OctridevOpenai.Models.BetaItem do
          "additional_tools" => BetaAdditionalToolsItemParam,
          "configuration_update" => BetaResponseConfigurationUpdateItemParam,
          "reasoning" => BetaReasoningItem,
+         "reasoning_deadline" => BetaReasoningDeadlineItemParam,
+         "current_time_reminder" => BetaCurrentTimeReminderItemParam,
+         "clock_call" => BetaClockCallItemParam,
+         "clock_call_output" => BetaClockCallOutputItemParam,
          "compaction" => BetaCompactionSummaryItemParam,
          "image_generation_call" => BetaImageGenToolCall,
          "code_interpreter_call" => BetaCodeInterpreterToolCall,
-         "local_shell_call" => BetaLocalShellToolCall,
-         "local_shell_call_output" => BetaLocalShellToolCallOutput,
          "shell_call" => BetaFunctionShellCallItemParam,
          "shell_call_output" => BetaFunctionShellCallOutputItemParam,
          "apply_patch_call" => BetaApplyPatchToolCallItemParam,
@@ -146,7 +154,6 @@ defmodule OctridevOpenai.Models.BetaItem do
          "mcp_approval_request" => BetaMCPApprovalRequest,
          "mcp_approval_response" => BetaMCPApprovalResponse,
          "mcp_call" => BetaMCPToolCall,
-         "custom_tool_call_output" => BetaCustomToolCallOutput,
          "custom_tool_call" => BetaCustomToolCall
        }
      ]}

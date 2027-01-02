@@ -13,8 +13,10 @@ defmodule OctridevOpenai.Models.SessionTurnErrorCodeResource do
 
   @type t ::
           :context_length_exceeded
+          | :max_output_tokens
           | :session_budget_exceeded
           | :usage_limit_exceeded
+          | :api_key_spend_limit_exceeded
           | :project_spend_limit_exceeded
           | :organization_spend_limit_exceeded
           | :organization_usage_limit_exceeded
@@ -25,6 +27,7 @@ defmodule OctridevOpenai.Models.SessionTurnErrorCodeResource do
           | :server_overloaded
           | :cyber_policy
           | :misalignment_policy_violation
+          | :audio_input_unavailable
           | :connection_failed
           | :server_error
           | :authentication_error
@@ -42,8 +45,10 @@ defmodule OctridevOpenai.Models.SessionTurnErrorCodeResource do
   def values do
     [
       :context_length_exceeded,
+      :max_output_tokens,
       :session_budget_exceeded,
       :usage_limit_exceeded,
+      :api_key_spend_limit_exceeded,
       :project_spend_limit_exceeded,
       :organization_spend_limit_exceeded,
       :organization_usage_limit_exceeded,
@@ -54,6 +59,7 @@ defmodule OctridevOpenai.Models.SessionTurnErrorCodeResource do
       :server_overloaded,
       :cyber_policy,
       :misalignment_policy_violation,
+      :audio_input_unavailable,
       :connection_failed,
       :server_error,
       :authentication_error,

@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeleteAdminApiKeysResponse do
-  @moduledoc """
-  The delete admin api keys response object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:object`
-    * `:deleted`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"organization.admin_api_key.deleted" | String.t(),
+          object: :"organization.admin_api_key.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"organization.admin_api_key.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +22,11 @@ defmodule OctridevOpenai.Models.DeleteAdminApiKeysResponse do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"organization.admin_api_key.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.admin_api_key.deleted"]},
+        default: :"organization.admin_api_key.deleted",
+        required: true
+      ],
       deleted: [type: :boolean, required: true]
     ]
   end

@@ -14,10 +14,10 @@ defmodule OctridevOpenai.Models.PromptCacheOptions do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{PromptCacheModeEnum, PromptCacheTTLEnum}
+  alias OctridevOpenai.Models.PromptCacheModeEnum
 
   @type t :: %__MODULE__{
-          ttl: PromptCacheTTLEnum.t(),
+          ttl: :"30m" | :"12h" | String.t(),
           mode: PromptCacheModeEnum.t(),
           comparison_response_id: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.PromptCacheOptions do
 
   defp fields do
     [
-      ttl: [type: PromptCacheTTLEnum, required: true],
+      ttl: [type: {:enum, :open, [:"30m", :"12h"]}, required: true],
       mode: [type: PromptCacheModeEnum, required: true],
       comparison_response_id: [type: {:nullable, :string}]
     ]

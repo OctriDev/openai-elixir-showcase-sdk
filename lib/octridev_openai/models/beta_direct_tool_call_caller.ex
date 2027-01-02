@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaDirectToolCallCaller do
-  @moduledoc """
-  The beta direct tool call caller object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

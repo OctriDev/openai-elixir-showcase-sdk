@@ -23,16 +23,16 @@ defmodule OctridevOpenai.Models.ThreadObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :thread | String.t(),
+          object: :thread,
           created_at: integer(),
           tool_resources: ToolResources.t() | nil,
           metadata: %{optional(String.t()) => String.t()} | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :tool_resources, :metadata]
+  @enforce_keys [:id, :created_at, :tool_resources, :metadata]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :created_at, :tool_resources, :metadata, additional_properties: %{}]
+  defstruct [:id, :created_at, :tool_resources, :metadata, object: :thread, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -41,7 +41,7 @@ defmodule OctridevOpenai.Models.ThreadObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:thread]}, required: true],
+      object: [type: {:enum, :strict, [:thread]}, default: :thread, required: true],
       created_at: [type: :integer, required: true],
       tool_resources: [type: {:nullable, ToolResources}, required: true],
       metadata: [type: {:nullable, {:map, :string}}, required: true]

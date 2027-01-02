@@ -17,7 +17,7 @@ defmodule OctridevOpenai.Models.ProjectServiceAccount do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.project.service_account" | String.t(),
+          object: :"organization.project.service_account",
           id: String.t(),
           name: String.t(),
           role: :owner | :member | :none | String.t(),
@@ -25,9 +25,16 @@ defmodule OctridevOpenai.Models.ProjectServiceAccount do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :role, :created_at]
+  @enforce_keys [:id, :name, :role, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :role, :created_at, additional_properties: %{}]
+  defstruct [
+    :id,
+    :name,
+    :role,
+    :created_at,
+    object: :"organization.project.service_account",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +42,11 @@ defmodule OctridevOpenai.Models.ProjectServiceAccount do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.service_account"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.service_account"]},
+        default: :"organization.project.service_account",
+        required: true
+      ],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       role: [type: {:enum, :open, [:owner, :member, :none]}, required: true],

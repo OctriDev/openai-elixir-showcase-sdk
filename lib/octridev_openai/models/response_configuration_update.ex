@@ -3,29 +3,34 @@
 
 defmodule OctridevOpenai.Models.ResponseConfigurationUpdate do
   @moduledoc """
-  A configuration update that applies to subsequent responses until it is
-  replaced by another configuration update.
+  A configuration update for subsequent responses. Each setting stays in effect
+  until a later update changes it.
 
   ## Fields
 
     * `:id` - The unique ID of the configuration update item.
     * `:type` - The item type. Always `configuration_update`.
     * `:reasoning` - The reasoning configuration applied by this update.
+    * `:text` - The text output configuration for subsequent responses.
+    * `:tools` - The tool changes made by this update.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ResponseConfigurationUpdate.Reasoning
+  alias OctridevOpenai.Models.ConfigurationToolUpdate
+  alias OctridevOpenai.Models.ResponseConfigurationUpdate.{Reasoning, Text}
 
   @type t :: %__MODULE__{
           id: String.t(),
           type: :configuration_update,
           reasoning: Reasoning.t() | nil,
+          text: Text.t() | nil,
+          tools: ConfigurationToolUpdate.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :reasoning, type: :configuration_update, additional_properties: %{}]
+  defstruct [:id, :reasoning, :text, :tools, type: :configuration_update, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +40,9 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdate do
     [
       id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:configuration_update]}, default: :configuration_update, required: true],
-      reasoning: [type: Reasoning]
+      reasoning: [type: Reasoning],
+      text: [type: Text],
+      tools: [type: ConfigurationToolUpdate]
     ]
   end
 

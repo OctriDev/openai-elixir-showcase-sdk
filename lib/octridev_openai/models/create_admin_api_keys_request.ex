@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateAdminApiKeysRequest do
   @moduledoc """
-  The create admin api keys request object of the API.
-
   ## Fields
 
     * `:name`

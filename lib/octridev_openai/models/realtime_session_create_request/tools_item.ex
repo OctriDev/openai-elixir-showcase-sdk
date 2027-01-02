@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest.ToolsItem do
   @moduledoc """
-  The tools item object of the API.
-
   ## Fields
 
     * `:type` - The type of the tool, i.e. `function`.
@@ -18,7 +16,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest.ToolsItem do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :function | String.t() | nil,
+          type: :function | nil,
           name: String.t() | nil,
           description: String.t() | nil,
           parameters: map() | nil
@@ -26,13 +24,13 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest.ToolsItem do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => :function | String.t(),
+          optional(:type) => :function,
           optional(:name) => String.t(),
           optional(:description) => String.t(),
           optional(:parameters) => map()
         }
 
-  defstruct [:type, :name, :description, :parameters]
+  defstruct [:name, :description, :parameters, type: :function]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +38,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest.ToolsItem do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:function]}],
+      type: [type: {:enum, :strict, [:function]}, default: :function],
       name: [type: :string],
       description: [type: :string],
       parameters: [type: {:map, :any}]

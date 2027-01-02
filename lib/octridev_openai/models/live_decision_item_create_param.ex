@@ -5,12 +5,6 @@ defmodule OctridevOpenai.Models.LiveDecisionItemCreateParam do
   @moduledoc """
   Append an input item for future decisions without starting an evaluation or
   changing Live voice context.
-
-  ## Fields
-
-    * `:event_id`
-    * `:type`
-    * `:item`
   """
 
   alias OctridevOpenai.Internal.Codec

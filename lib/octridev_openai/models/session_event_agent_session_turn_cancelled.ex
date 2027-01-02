@@ -13,6 +13,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCancelled do
     * `:turn_id` - The ID of the turn associated with the event.
     * `:turn` - The cancelled turn.
     * `:usage` - Token usage by the root agent during the turn, when available.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -25,6 +26,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCancelled do
           turn_id: String.t(),
           turn: TurnResource.t(),
           usage: TokenUsageResource.t() | nil,
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -36,6 +38,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCancelled do
     :turn_id,
     :turn,
     :usage,
+    :obfuscation,
     type: :"agent.session.turn.cancelled",
     additional_properties: %{}
   ]
@@ -55,7 +58,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCancelled do
       session_id: [type: :string, required: true],
       turn_id: [type: :string, required: true],
       turn: [type: TurnResource, required: true],
-      usage: [type: {:nullable, TokenUsageResource}, required: true]
+      usage: [type: {:nullable, TokenUsageResource}, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

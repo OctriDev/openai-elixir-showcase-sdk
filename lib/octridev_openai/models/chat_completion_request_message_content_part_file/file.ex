@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionRequestMessageContentPartFile.File do
   @moduledoc """
-  The file object of the API.
-
   ## Fields
 
     * `:filename` - The name of the file, used when passing the file to the model as a

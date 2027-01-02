@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SynthIDProvenanceResult do
   @moduledoc """
-  The synth idprovenance result object of the API.
-
   ## Fields
 
     * `:type` - The provenance signal type. Always `synthid`.

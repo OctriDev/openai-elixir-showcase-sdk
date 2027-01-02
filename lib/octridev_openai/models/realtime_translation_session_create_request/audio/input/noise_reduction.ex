@@ -2,28 +2,24 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeTranslationSessionCreateRequest.Audio.Input.NoiseReduction do
-  @moduledoc """
-  Optional input noise reduction. Set to `null` to disable it.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Optional input noise reduction. Set to `null` to disable it."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.NoiseReductionType
 
   @type t :: %__MODULE__{
-          type: NoiseReductionType.t()
+          type: NoiseReductionType.t(),
+          strength: number() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => NoiseReductionType.t()
+          required(:type) => NoiseReductionType.t(),
+          optional(:strength) => number()
         }
 
   @enforce_keys [:type]
-  defstruct [:type]
+  defstruct [:type, :strength]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +27,8 @@ defmodule OctridevOpenai.Models.RealtimeTranslationSessionCreateRequest.Audio.In
 
   defp fields do
     [
-      type: [type: NoiseReductionType, required: true]
+      type: [type: NoiseReductionType, required: true],
+      strength: [type: :number, min: 0, max: 1]
     ]
   end
 

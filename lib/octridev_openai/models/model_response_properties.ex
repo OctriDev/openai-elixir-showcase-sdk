@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModelResponseProperties do
   @moduledoc """
-  The model response properties object of the API.
-
   ## Fields
 
     * `:metadata`

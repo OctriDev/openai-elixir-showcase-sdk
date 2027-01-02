@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectRateLimitUpdateRequest do
   @moduledoc """
-  The project rate limit update request object of the API.
-
   ## Fields
 
     * `:max_requests_per_1_minute` - The maximum requests per minute.

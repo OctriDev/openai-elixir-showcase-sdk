@@ -30,7 +30,7 @@ defmodule OctridevOpenai.Models.ChatSessionResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.session" | String.t(),
+          object: :"chatkit.session",
           expires_at: integer(),
           client_secret: String.t(),
           workflow: ChatkitWorkflow.t(),
@@ -44,7 +44,6 @@ defmodule OctridevOpenai.Models.ChatSessionResource do
 
   @enforce_keys [
     :id,
-    :object,
     :expires_at,
     :client_secret,
     :workflow,
@@ -57,7 +56,6 @@ defmodule OctridevOpenai.Models.ChatSessionResource do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :expires_at,
     :client_secret,
     :workflow,
@@ -66,6 +64,7 @@ defmodule OctridevOpenai.Models.ChatSessionResource do
     :max_requests_per_1_minute,
     :status,
     :chatkit_configuration,
+    object: :"chatkit.session",
     additional_properties: %{}
   ]
 
@@ -76,7 +75,7 @@ defmodule OctridevOpenai.Models.ChatSessionResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.session"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.session"]}, default: :"chatkit.session", required: true],
       expires_at: [type: :integer, required: true],
       client_secret: [type: :string, required: true],
       workflow: [type: ChatkitWorkflow, required: true],

@@ -3,10 +3,9 @@
 
 defmodule OctridevOpenai.Models.ServiceAccountApiKeyBody do
   @moduledoc """
-  The service account api key body object of the API.
-
   ## Fields
 
+    * `:spend_limit`
     * `:object` - The object type, which is always
       `organization.project.service_account.api_key`
     * `:value` - The unredacted API key value.
@@ -17,9 +16,11 @@ defmodule OctridevOpenai.Models.ServiceAccountApiKeyBody do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.ApiKeySpendLimitBody
 
   @type t :: %__MODULE__{
-          object: :"organization.project.service_account.api_key" | String.t(),
+          spend_limit: ApiKeySpendLimitBody.t() | nil,
+          object: :"organization.project.service_account.api_key",
           value: String.t(),
           name: String.t(),
           created_at: integer(),
@@ -28,9 +29,18 @@ defmodule OctridevOpenai.Models.ServiceAccountApiKeyBody do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :value, :name, :created_at, :id]
+  @enforce_keys [:value, :name, :created_at, :id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :value, :name, :created_at, :expires_at, :id, additional_properties: %{}]
+  defstruct [
+    :spend_limit,
+    :value,
+    :name,
+    :created_at,
+    :expires_at,
+    :id,
+    object: :"organization.project.service_account.api_key",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +48,12 @@ defmodule OctridevOpenai.Models.ServiceAccountApiKeyBody do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.service_account.api_key"]}, required: true],
+      spend_limit: [type: {:nullable, ApiKeySpendLimitBody}],
+      object: [
+        type: {:enum, :strict, [:"organization.project.service_account.api_key"]},
+        default: :"organization.project.service_account.api_key",
+        required: true
+      ],
       value: [type: :string, required: true],
       name: [type: :string, required: true],
       created_at: [type: :integer, required: true],

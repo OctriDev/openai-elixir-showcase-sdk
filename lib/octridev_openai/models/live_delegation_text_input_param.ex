@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDelegationTextInputParam do
-  @moduledoc """
-  Text generation options for the Live session’s Responses backend.
-
-  ## Fields
-
-    * `:verbosity`
-  """
+  @moduledoc "Text generation options for the Live session’s Responses backend."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.LiveTextVerbosity

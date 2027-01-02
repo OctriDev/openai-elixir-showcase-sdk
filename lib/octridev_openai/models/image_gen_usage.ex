@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.ImageGenUsage do
   @moduledoc """
-  For `gpt-image-1` only, the token usage information for the image generation.
+  Token usage information for image generation with GPT Image models.
 
   ## Fields
 

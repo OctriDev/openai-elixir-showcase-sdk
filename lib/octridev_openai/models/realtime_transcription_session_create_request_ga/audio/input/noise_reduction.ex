@@ -8,25 +8,23 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audi
   it is sent to VAD and the model. Filtering the audio can improve VAD and turn
   detection accuracy (reducing false positives) and model performance by
   improving perception of the input audio.
-
-  ## Fields
-
-    * `:type`
   """
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.NoiseReductionType
 
   @type t :: %__MODULE__{
-          type: NoiseReductionType.t() | nil
+          type: NoiseReductionType.t() | nil,
+          strength: number() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => NoiseReductionType.t()
+          optional(:type) => NoiseReductionType.t(),
+          optional(:strength) => number()
         }
 
-  defstruct [:type]
+  defstruct [:type, :strength]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +32,8 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audi
 
   defp fields do
     [
-      type: [type: NoiseReductionType]
+      type: [type: NoiseReductionType],
+      strength: [type: :number, min: 0, max: 1]
     ]
   end
 

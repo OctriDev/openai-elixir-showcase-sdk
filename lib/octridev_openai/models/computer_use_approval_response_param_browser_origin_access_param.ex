@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ComputerUseApprovalResponseParamBrowserOriginAccessParam do
   @moduledoc """
-  The computer use approval response param browser origin access param object of the API.
-
   ## Fields
 
     * `:type`

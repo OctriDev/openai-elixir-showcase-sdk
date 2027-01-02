@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.TextContent do
-  @moduledoc """
-  A text content.
-
-  ## Fields
-
-    * `:type`
-    * `:text`
-  """
+  @moduledoc "A text content."
 
   alias OctridevOpenai.Internal.Codec
 

@@ -18,9 +18,8 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponse do
     * `:input_audio_format` - The format of input audio. Options are `pcm16`, `g711_ulaw`, or
       `g711_alaw`.
     * `:input_audio_transcription` - Configuration of the transcription model.
-    * `:turn_detection` - Configuration for turn detection. Can be set to `null` to turn off.
-      Server VAD means that the model will detect the start and end of speech
-      based on audio volume and respond at the end of user speech.
+    * `:turn_detection` - This field is `null` when voice activity detection (VAD) is disabled.
+      Server VAD detects when speech starts and stops based on audio volume.
   """
 
   alias OctridevOpenai.Internal.Codec

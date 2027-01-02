@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.ThreadResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread" | String.t(),
+          object: :"chatkit.thread",
           created_at: integer(),
           title: String.t() | nil,
           status: ThreadResourceStatus.t(),
@@ -28,9 +28,9 @@ defmodule OctridevOpenai.Models.ThreadResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :title, :status, :user]
+  @enforce_keys [:id, :created_at, :title, :status, :user]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :created_at, :title, :status, :user, additional_properties: %{}]
+  defstruct [:id, :created_at, :title, :status, :user, object: :"chatkit.thread", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +39,7 @@ defmodule OctridevOpenai.Models.ThreadResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread"]}, default: :"chatkit.thread", required: true],
       created_at: [type: :integer, required: true],
       title: [type: {:nullable, :string}, required: true],
       status: [type: ThreadResourceStatus, required: true],

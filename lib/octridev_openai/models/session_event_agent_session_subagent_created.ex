@@ -10,6 +10,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionSubagentCreated do
     * `:type` - The type of the object. Always `agent.session.subagent.created`.
     * `:event_id` - The unique ID of the event.
     * `:subagent` - The subagent that was created.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -19,12 +20,13 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionSubagentCreated do
           type: :"agent.session.subagent.created",
           event_id: String.t(),
           subagent: SubagentResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:event_id, :subagent]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:event_id, :subagent, type: :"agent.session.subagent.created", additional_properties: %{}]
+  defstruct [:event_id, :subagent, :obfuscation, type: :"agent.session.subagent.created", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +40,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionSubagentCreated do
         required: true
       ],
       event_id: [type: :string, required: true],
-      subagent: [type: SubagentResource, required: true]
+      subagent: [type: SubagentResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

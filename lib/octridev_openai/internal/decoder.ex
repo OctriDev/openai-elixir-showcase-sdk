@@ -37,6 +37,15 @@ defmodule OctridevOpenai.Internal.Decoder do
 
   def known?(value, type), do: match?({:ok, _value}, decode(value, type))
 
+  @doc "Whether an object of the type, or of one a union has, declares a field."
+  @spec field?(Codec.type(), String.t()) :: boolean()
+  def field?({:nullable, type}, name), do: field?(type, name)
+  def field?({:constrained, type, _rules}, name), do: field?(type, name)
+  def field?({:union, types, _options}, name), do: Enum.any?(types, &field?(&1, name))
+  def field?({:object, fields}, name), do: Enum.any?(fields, fn {field, rules} -> wire_name(field, rules) == name end)
+  def field?(type, name) when is_atom(type) and not is_scalar(type), do: field?(type.__codec__(), name)
+  def field?(_type, _name), do: false
+
   # The path of a trial starts with this: a variant has to know all of the
   # document then, and the values in it that no variant fits count against it.
   @trial [:trial]

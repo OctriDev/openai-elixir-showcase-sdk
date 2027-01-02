@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SkillResource do
   @moduledoc """
-  The skill resource object of the API.
-
   ## Fields
 
     * `:id` - Unique identifier for the skill.
@@ -20,7 +18,7 @@ defmodule OctridevOpenai.Models.SkillResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :skill | String.t(),
+          object: :skill,
           name: String.t(),
           description: String.t(),
           created_at: integer(),
@@ -29,16 +27,16 @@ defmodule OctridevOpenai.Models.SkillResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :name, :description, :created_at, :default_version, :latest_version]
+  @enforce_keys [:id, :name, :description, :created_at, :default_version, :latest_version]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :name,
     :description,
     :created_at,
     :default_version,
     :latest_version,
+    object: :skill,
     additional_properties: %{}
   ]
 
@@ -49,7 +47,7 @@ defmodule OctridevOpenai.Models.SkillResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:skill]}, required: true],
+      object: [type: {:enum, :strict, [:skill]}, default: :skill, required: true],
       name: [type: :string, required: true],
       description: [type: :string, required: true],
       created_at: [type: :integer, required: true],

@@ -11,7 +11,12 @@ defmodule OctridevOpenai.Models.LiveMediaSessionCreateParams do
   ## Fields
 
     * `:model`
+    * `:safety_identifier`
     * `:instructions`
+    * `:speech_eagerness` - How readily the model starts speaking during a pause. Defaults to
+      `medium`. With `low`, the model gives the caller more time to continue
+      speaking. With `high`, the model may reply sooner or interrupt a caller
+      who pauses to think. Immutable after startup.
     * `:audio` - Startup audio configuration. WebRTC and SIP negotiate their audio format
       on the media transport.
     * `:delegation`
@@ -19,6 +24,8 @@ defmodule OctridevOpenai.Models.LiveMediaSessionCreateParams do
     * `:store`
     * `:input`
     * `:client`
+    * `:wake_policy`
+    * `:idle_timeout_s`
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -28,34 +35,41 @@ defmodule OctridevOpenai.Models.LiveMediaSessionCreateParams do
     LiveClientConfigParam,
     LiveDecisionTriggerInputParam,
     LiveInitialItem,
-    LiveMediaSessionAudioParam
+    LiveMediaSessionAudioParam,
+    LiveSpeechEagerness,
+    LiveSpeechWakePolicyParam
   }
 
   @type t :: %__MODULE__{
           model: String.t(),
-          instructions: String.t() | nil | :not_given,
+          safety_identifier: String.t() | nil,
+          instructions: String.t() | nil,
+          speech_eagerness: LiveSpeechEagerness.t() | nil,
           audio: LiveMediaSessionAudioParam.t() | nil,
-          delegation: Delegation.t() | nil | :not_given,
+          delegation: Delegation.t() | nil,
           triggers: [LiveDecisionTriggerInputParam.t()] | nil,
           store: boolean() | nil,
           input: [LiveInitialItem.t()] | nil,
-          client: LiveClientConfigParam.t() | nil
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          required(:model) => String.t(),
-          optional(:instructions) => String.t() | nil,
-          optional(:audio) => LiveMediaSessionAudioParam.t() | LiveMediaSessionAudioParam.params(),
-          optional(:delegation) => Delegation.t() | nil,
-          optional(:triggers) => [LiveDecisionTriggerInputParam.t() | LiveDecisionTriggerInputParam.params()],
-          optional(:store) => boolean(),
-          optional(:input) => [LiveInitialItem.t()],
-          optional(:client) => LiveClientConfigParam.t() | LiveClientConfigParam.params()
+          client: LiveClientConfigParam.t() | nil,
+          wake_policy: LiveSpeechWakePolicyParam.t() | nil,
+          idle_timeout_s: integer() | nil
         }
 
   @enforce_keys [:model]
-  defstruct [:model, :audio, :triggers, :store, :input, :client, instructions: :not_given, delegation: :not_given]
+  defstruct [
+    :model,
+    :safety_identifier,
+    :instructions,
+    :speech_eagerness,
+    :audio,
+    :delegation,
+    :triggers,
+    :store,
+    :input,
+    :client,
+    :wake_policy,
+    :idle_timeout_s
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -64,13 +78,17 @@ defmodule OctridevOpenai.Models.LiveMediaSessionCreateParams do
   defp fields do
     [
       model: [type: :string, required: true, min_length: 1],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
       instructions: [type: {:nullable, :string}],
+      speech_eagerness: [type: LiveSpeechEagerness],
       audio: [type: LiveMediaSessionAudioParam],
       delegation: [type: {:nullable, Delegation}],
       triggers: [type: {:list, LiveDecisionTriggerInputParam}, max_items: 2],
       store: [type: :boolean],
       input: [type: {:list, LiveInitialItem}, max_items: 128],
-      client: [type: LiveClientConfigParam]
+      client: [type: LiveClientConfigParam],
+      wake_policy: [type: LiveSpeechWakePolicyParam],
+      idle_timeout_s: [type: :integer, min: 5, max: 60]
     ]
   end
 

@@ -19,7 +19,7 @@ defmodule OctridevOpenai.Models.WidgetMessageItem do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread_item" | String.t(),
+          object: :"chatkit.thread_item",
           created_at: integer(),
           thread_id: String.t(),
           type: :"chatkit.widget",
@@ -27,9 +27,17 @@ defmodule OctridevOpenai.Models.WidgetMessageItem do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :thread_id, :widget]
+  @enforce_keys [:id, :created_at, :thread_id, :widget]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :created_at, :thread_id, :widget, type: :"chatkit.widget", additional_properties: %{}]
+  defstruct [
+    :id,
+    :created_at,
+    :thread_id,
+    :widget,
+    object: :"chatkit.thread_item",
+    type: :"chatkit.widget",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +46,7 @@ defmodule OctridevOpenai.Models.WidgetMessageItem do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread_item"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread_item"]}, default: :"chatkit.thread_item", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:"chatkit.widget"]}, default: :"chatkit.widget", required: true],

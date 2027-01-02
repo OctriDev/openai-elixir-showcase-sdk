@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.PermissionErrorResponse do
-  @moduledoc """
-  The permission error response object of the API.
-
-  ## Fields
-
-    * `:error`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.PermissionErrorResponseError
 

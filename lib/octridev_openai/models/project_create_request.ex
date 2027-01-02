@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectCreateRequest do
   @moduledoc """
-  The project create request object of the API.
-
   ## Fields
 
     * `:name` - The friendly name of the project, this name appears in reports.

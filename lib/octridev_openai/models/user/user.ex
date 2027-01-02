@@ -2,25 +2,12 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.User.User do
-  @moduledoc """
-  Nested user details.
-
-  ## Fields
-
-    * `:object`
-    * `:id`
-    * `:email`
-    * `:name`
-    * `:picture`
-    * `:enabled`
-    * `:banned`
-    * `:banned_at`
-  """
+  @moduledoc "Nested user details."
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :user | String.t(),
+          object: :user,
           id: String.t(),
           email: String.t() | nil,
           name: String.t() | nil,
@@ -31,9 +18,9 @@ defmodule OctridevOpenai.Models.User.User do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id]
+  @enforce_keys [:id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :email, :name, :picture, :enabled, :banned, :banned_at, additional_properties: %{}]
+  defstruct [:id, :email, :name, :picture, :enabled, :banned, :banned_at, object: :user, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -41,7 +28,7 @@ defmodule OctridevOpenai.Models.User.User do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:user]}, required: true],
+      object: [type: {:enum, :strict, [:user]}, default: :user, required: true],
       id: [type: :string, required: true],
       email: [type: {:nullable, :string}],
       name: [type: {:nullable, :string}],

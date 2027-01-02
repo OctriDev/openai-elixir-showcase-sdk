@@ -8,24 +8,19 @@ defmodule OctridevOpenai.Models.LiveSessionCreateRequest do
   guide](https://developers.openai.com/api/docs/guides/live-prompting) before
   choosing frontend and backend instructions. The request starts the session; do
   not send session.start again on the data channel or sideband.
-
-  ## Fields
-
-    * `:session` - Startup configuration for the Live session.
-    * `:transport`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{LiveMediaSessionCreateParams, LiveSessionCreateRequestTransport}
+  alias OctridevOpenai.Models.{LiveMediaSessionCreateParamsRequest, LiveSessionCreateRequestTransport}
 
   @type t :: %__MODULE__{
-          session: LiveMediaSessionCreateParams.t(),
+          session: LiveMediaSessionCreateParamsRequest.t(),
           transport: LiveSessionCreateRequestTransport.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:session) => LiveMediaSessionCreateParams.t() | LiveMediaSessionCreateParams.params(),
+          required(:session) => LiveMediaSessionCreateParamsRequest.t() | LiveMediaSessionCreateParamsRequest.params(),
           required(:transport) => LiveSessionCreateRequestTransport.t()
         }
 
@@ -38,7 +33,7 @@ defmodule OctridevOpenai.Models.LiveSessionCreateRequest do
 
   defp fields do
     [
-      session: [type: LiveMediaSessionCreateParams, required: true],
+      session: [type: LiveMediaSessionCreateParamsRequest, required: true],
       transport: [type: LiveSessionCreateRequestTransport, required: true]
     ]
   end

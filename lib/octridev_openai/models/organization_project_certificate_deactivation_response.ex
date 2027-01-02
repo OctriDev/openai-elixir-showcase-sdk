@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.OrganizationProjectCertificateDeactivationResponse do
   @moduledoc """
-  The organization project certificate deactivation response object of the API.
-
   ## Fields
 
     * `:object` - The project certificate deactivation result type.
@@ -15,14 +13,14 @@ defmodule OctridevOpenai.Models.OrganizationProjectCertificateDeactivationRespon
   alias OctridevOpenai.Models.OrganizationProjectCertificate
 
   @type t :: %__MODULE__{
-          object: :"organization.project.certificate.deactivation" | String.t(),
+          object: :"organization.project.certificate.deactivation",
           data: [OrganizationProjectCertificate.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data]
+  @enforce_keys [:data]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, additional_properties: %{}]
+  defstruct [:data, object: :"organization.project.certificate.deactivation", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +28,11 @@ defmodule OctridevOpenai.Models.OrganizationProjectCertificateDeactivationRespon
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.certificate.deactivation"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.certificate.deactivation"]},
+        default: :"organization.project.certificate.deactivation",
+        required: true
+      ],
       data: [type: {:list, OrganizationProjectCertificate}, required: true]
     ]
   end

@@ -8,7 +8,9 @@ defmodule OctridevOpenai.Models.LiveSessionResourceParam do
   ## Fields
 
     * `:model`
+    * `:safety_identifier`
     * `:instructions`
+    * `:speech_eagerness` - The speech eagerness resolved at session startup.
     * `:input` - Ordered text-only history supplied before startup. Supports developer,
       user, and assistant messages with one text part each; at most 128
       messages and a configured rendered-token limit (8,192 by default).
@@ -33,28 +35,45 @@ defmodule OctridevOpenai.Models.LiveSessionResourceParam do
 
   alias OctridevOpenai.Models.{
     LiveClientConfigParam,
-    LiveDecisionTriggerInputParam2,
+    LiveDecisionTriggerInputParam,
     LiveInitialItem,
     LiveInitialSessionAudioParam,
-    LiveSessionResourceParamDelegation
+    LiveSessionResourceParamDelegation,
+    LiveSpeechEagerness
   }
 
   @type t :: %__MODULE__{
           model: String.t(),
+          safety_identifier: String.t() | nil,
           instructions: String.t() | nil,
+          speech_eagerness: LiveSpeechEagerness.t(),
           input: [LiveInitialItem.t()] | nil,
           audio: LiveInitialSessionAudioParam.t() | nil,
           delegation: LiveSessionResourceParamDelegation.t() | nil,
-          triggers: [LiveDecisionTriggerInputParam2.t()] | nil,
+          triggers: [LiveDecisionTriggerInputParam.t()] | nil,
           store: boolean() | nil,
           client: LiveClientConfigParam.t() | nil,
           id: String.t(),
           expires_at: integer(),
-          status: :active | String.t()
+          status: :active
         }
 
-  @enforce_keys [:model, :id, :expires_at, :status]
-  defstruct [:model, :instructions, :input, :audio, :delegation, :triggers, :store, :client, :id, :expires_at, :status]
+  @enforce_keys [:model, :speech_eagerness, :id, :expires_at]
+  defstruct [
+    :model,
+    :safety_identifier,
+    :instructions,
+    :speech_eagerness,
+    :input,
+    :audio,
+    :delegation,
+    :triggers,
+    :store,
+    :client,
+    :id,
+    :expires_at,
+    status: :active
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -63,16 +82,18 @@ defmodule OctridevOpenai.Models.LiveSessionResourceParam do
   defp fields do
     [
       model: [type: :string, required: true, min_length: 1],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
       instructions: [type: {:nullable, :string}],
+      speech_eagerness: [type: LiveSpeechEagerness, required: true],
       input: [type: {:list, LiveInitialItem}, max_items: 128],
       audio: [type: LiveInitialSessionAudioParam],
       delegation: [type: {:nullable, LiveSessionResourceParamDelegation}],
-      triggers: [type: {:list, LiveDecisionTriggerInputParam2}, max_items: 2],
+      triggers: [type: {:list, LiveDecisionTriggerInputParam}, max_items: 2],
       store: [type: :boolean],
       client: [type: LiveClientConfigParam],
       id: [type: :string, required: true],
       expires_at: [type: :integer, required: true],
-      status: [type: {:enum, :open, [:active]}, required: true]
+      status: [type: {:enum, :strict, [:active]}, default: :active, required: true]
     ]
   end
 

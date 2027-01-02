@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FunctionObject do
   @moduledoc """
-  The function object object of the API.
-
   ## Fields
 
     * `:description` - A description of what the function does, used by the model to choose

@@ -12,6 +12,7 @@ defmodule OctridevOpenai.Models.Tool do
 
   alias OctridevOpenai.Models.{
     ApplyPatchToolParam,
+    ClockToolParam,
     CodeInterpreterTool,
     ComputerTool,
     ComputerUsePreviewTool,
@@ -20,10 +21,10 @@ defmodule OctridevOpenai.Models.Tool do
     FunctionShellToolParam,
     FunctionTool,
     ImageGenTool,
-    LocalShellToolParam,
     MCPTool,
     NamespaceToolParam,
     ProgrammaticToolCallingParam,
+    ResponseVideoReadTool,
     ToolSearchToolParam,
     WebSearchPreviewTool,
     WebSearchTool
@@ -37,15 +38,16 @@ defmodule OctridevOpenai.Models.Tool do
           | WebSearchTool.t()
           | MCPTool.t()
           | CodeInterpreterTool.t()
+          | ClockToolParam.t()
           | ProgrammaticToolCallingParam.t()
           | ImageGenTool.t()
-          | LocalShellToolParam.t()
           | FunctionShellToolParam.t()
           | CustomToolParam.t()
           | NamespaceToolParam.t()
           | ToolSearchToolParam.t()
           | WebSearchPreviewTool.t()
           | ApplyPatchToolParam.t()
+          | ResponseVideoReadTool.t()
           | map()
 
   @doc false
@@ -60,15 +62,16 @@ defmodule OctridevOpenai.Models.Tool do
        WebSearchTool,
        MCPTool,
        CodeInterpreterTool,
+       ClockToolParam,
        ProgrammaticToolCallingParam,
        ImageGenTool,
-       LocalShellToolParam,
        FunctionShellToolParam,
        CustomToolParam,
        NamespaceToolParam,
        ToolSearchToolParam,
        WebSearchPreviewTool,
-       ApplyPatchToolParam
+       ApplyPatchToolParam,
+       ResponseVideoReadTool
      ],
      [
        tag: "type",
@@ -81,16 +84,17 @@ defmodule OctridevOpenai.Models.Tool do
          "web_search_2025_08_26" => WebSearchTool,
          "mcp" => MCPTool,
          "code_interpreter" => CodeInterpreterTool,
+         "clock" => ClockToolParam,
          "programmatic_tool_calling" => ProgrammaticToolCallingParam,
          "image_generation" => ImageGenTool,
-         "local_shell" => LocalShellToolParam,
          "shell" => FunctionShellToolParam,
          "custom" => CustomToolParam,
          "namespace" => NamespaceToolParam,
          "tool_search" => ToolSearchToolParam,
          "web_search_preview" => WebSearchPreviewTool,
          "web_search_preview_2025_03_11" => WebSearchPreviewTool,
-         "apply_patch" => ApplyPatchToolParam
+         "apply_patch" => ApplyPatchToolParam,
+         "video_read" => ResponseVideoReadTool
        },
        open: true
      ]}

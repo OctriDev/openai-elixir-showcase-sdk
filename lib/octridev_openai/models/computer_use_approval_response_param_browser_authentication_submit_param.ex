@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam do
   @moduledoc """
-  The computer use approval response param browser authentication submit param object of the API.
-
   ## Fields
 
     * `:type`

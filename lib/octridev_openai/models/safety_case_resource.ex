@@ -2,25 +2,12 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.SafetyCaseResource do
-  @moduledoc """
-  The safety case resource object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:object`
-    * `:created_at`
-    * `:entity_identifier`
-    * `:reason`
-    * `:notice`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.SafetyCaseNotice
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"safety.case" | String.t(),
+          object: :"safety.case",
           created_at: integer(),
           entity_identifier: String.t(),
           reason: String.t() | nil,
@@ -28,9 +15,9 @@ defmodule OctridevOpenai.Models.SafetyCaseResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :entity_identifier, :reason, :notice]
+  @enforce_keys [:id, :created_at, :entity_identifier, :reason, :notice]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :created_at, :entity_identifier, :reason, :notice, additional_properties: %{}]
+  defstruct [:id, :created_at, :entity_identifier, :reason, :notice, object: :"safety.case", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +26,7 @@ defmodule OctridevOpenai.Models.SafetyCaseResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"safety.case"]}, required: true],
+      object: [type: {:enum, :strict, [:"safety.case"]}, default: :"safety.case", required: true],
       created_at: [type: :integer, required: true],
       entity_identifier: [type: :string, required: true],
       reason: [type: {:nullable, :string}, required: true],

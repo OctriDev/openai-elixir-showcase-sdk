@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ErrorResponse do
-  @moduledoc """
-  The error response object of the API.
-
-  ## Fields
-
-    * `:error`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models
 

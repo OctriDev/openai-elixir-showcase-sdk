@@ -28,7 +28,7 @@ defmodule OctridevOpenai.Models.VideoResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :video | String.t(),
+          object: :video,
           model: String.t(),
           status: VideoStatus.t(),
           progress: integer(),
@@ -45,7 +45,6 @@ defmodule OctridevOpenai.Models.VideoResource do
 
   @enforce_keys [
     :id,
-    :object,
     :model,
     :status,
     :progress,
@@ -61,7 +60,6 @@ defmodule OctridevOpenai.Models.VideoResource do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :model,
     :status,
     :progress,
@@ -73,6 +71,7 @@ defmodule OctridevOpenai.Models.VideoResource do
     :seconds,
     :remixed_from_video_id,
     :error,
+    object: :video,
     additional_properties: %{}
   ]
 
@@ -83,7 +82,7 @@ defmodule OctridevOpenai.Models.VideoResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:video]}, required: true],
+      object: [type: {:enum, :strict, [:video]}, default: :video, required: true],
       model: [type: :string, required: true],
       status: [type: VideoStatus, required: true],
       progress: [type: :integer, required: true],

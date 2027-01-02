@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.InviteListResponse do
   @moduledoc """
-  The invite list response object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always `list`
@@ -19,7 +17,7 @@ defmodule OctridevOpenai.Models.InviteListResponse do
   alias OctridevOpenai.Models.Invite
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [Invite.t()],
           first_id: String.t() | nil,
           last_id: String.t() | nil,
@@ -27,9 +25,9 @@ defmodule OctridevOpenai.Models.InviteListResponse do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :first_id, :last_id, :has_more, additional_properties: %{}]
+  defstruct [:data, :first_id, :last_id, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +35,7 @@ defmodule OctridevOpenai.Models.InviteListResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, Invite}, required: true],
       first_id: [type: {:nullable, :string}],
       last_id: [type: {:nullable, :string}],

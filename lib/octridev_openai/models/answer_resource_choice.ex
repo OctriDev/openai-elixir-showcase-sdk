@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AnswerResourceChoice do
   @moduledoc """
-  The answer resource choice object of the API.
-
   ## Fields
 
     * `:type` - The type of the object. Always `choice`.

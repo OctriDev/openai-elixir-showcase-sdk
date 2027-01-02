@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeMCPHTTPError do
-  @moduledoc """
-  Realtime MCP HTTP error
-
-  ## Fields
-
-    * `:type`
-    * `:code`
-    * `:message`
-  """
+  @moduledoc "Realtime MCP HTTP error"
 
   alias OctridevOpenai.Internal.Codec
 

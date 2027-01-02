@@ -141,8 +141,9 @@ defmodule OctridevOpenai.ProjectGroupRoleAssignments do
   end
 
   @doc """
-  Retrieves a role assigned to a group within a project. Use the project, group,
-  and role identifiers to locate the assignment and inspect its permissions and
+  Retrieves a role assignment for a group within a project. Use `project_id`,
+  `group_id`, and `role_id` to identify the project, group, and role assignment
+  to inspect. The response includes the role's permissions and available
   assignment details.
 
   Retrieves a project role assigned to a group.

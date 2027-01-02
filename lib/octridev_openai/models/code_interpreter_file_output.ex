@@ -15,12 +15,12 @@ defmodule OctridevOpenai.Models.CodeInterpreterFileOutput do
   alias OctridevOpenai.Models.CodeInterpreterFileOutput.FilesItem
 
   @type t :: %__MODULE__{
-          type: :files | String.t(),
+          type: :files,
           files: [FilesItem.t()]
         }
 
-  @enforce_keys [:type, :files]
-  defstruct [:type, :files]
+  @enforce_keys [:files]
+  defstruct [:files, type: :files]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -28,7 +28,7 @@ defmodule OctridevOpenai.Models.CodeInterpreterFileOutput do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:files]}, required: true],
+      type: [type: {:enum, :strict, [:files]}, default: :files, required: true],
       files: [type: {:list, FilesItem}, required: true]
     ]
   end

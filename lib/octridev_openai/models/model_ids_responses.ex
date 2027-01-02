@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModelIdsResponses do
   @moduledoc """
-  The model ids responses object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """
@@ -32,7 +30,19 @@ defmodule OctridevOpenai.Models.ModelIdsResponses do
           | :"gpt-daybreak-blue-latest"
           | :"gpt-daybreak-red-latest"
           | :"gpt-5.6-cyber"
+          | :"gpt-6-cyber"
+          | :"gpt-6.2-cyber"
           | :"gpt-rosalind-research"
+          | :"gpt-6-rosalind"
+          | :"gpt-6.2-astra-law"
+          | :"gpt-6.3-astra-law"
+          | :"gpt-6-astra-healthcare"
+          | :"gpt-6.1-sol-healthcare"
+          | :"gpt-6.2-astra-healthcare"
+          | :"gpt-6.2-sol-healthcare"
+          | :"gpt-6.3-astra-healthcare"
+          | :"gpt-6.1-terra-healthcare"
+          | :"gpt-6-luna-healthcare"
           | term()
 
   @doc false
@@ -62,7 +72,19 @@ defmodule OctridevOpenai.Models.ModelIdsResponses do
           :"gpt-daybreak-blue-latest",
           :"gpt-daybreak-red-latest",
           :"gpt-5.6-cyber",
-          :"gpt-rosalind-research"
+          :"gpt-6-cyber",
+          :"gpt-6.2-cyber",
+          :"gpt-rosalind-research",
+          :"gpt-6-rosalind",
+          :"gpt-6.2-astra-law",
+          :"gpt-6.3-astra-law",
+          :"gpt-6-astra-healthcare",
+          :"gpt-6.1-sol-healthcare",
+          :"gpt-6.2-astra-healthcare",
+          :"gpt-6.2-sol-healthcare",
+          :"gpt-6.3-astra-healthcare",
+          :"gpt-6.1-terra-healthcare",
+          :"gpt-6-luna-healthcare"
         ]}
      ], []}
   end

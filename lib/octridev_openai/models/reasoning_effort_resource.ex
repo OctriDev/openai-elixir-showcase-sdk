@@ -3,7 +3,8 @@
 
 defmodule OctridevOpenai.Models.ReasoningEffortResource do
   @moduledoc """
-  The amount of reasoning effort used by an agent.
+  The amount of reasoning effort used by an agent. `persistent` indicates
+  persistent reasoning in a V2 session.
 
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
@@ -11,12 +12,12 @@ defmodule OctridevOpenai.Models.ReasoningEffortResource do
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :none | :minimal | :low | :medium | :high | :xhigh | :max | String.t()
+  @type t :: :none | :minimal | :low | :medium | :high | :xhigh | :max | :persistent | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:none, :minimal, :low, :medium, :high, :xhigh, :max]
+    [:none, :minimal, :low, :medium, :high, :xhigh, :max, :persistent]
   end
 
   @doc false

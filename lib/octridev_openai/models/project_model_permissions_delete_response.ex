@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.ProjectModelPermissionsDeleteResponse do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"project.model_permissions.deleted" | String.t(),
+          object: :"project.model_permissions.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted]
+  @enforce_keys [:deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, additional_properties: %{}]
+  defstruct [:deleted, object: :"project.model_permissions.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,11 @@ defmodule OctridevOpenai.Models.ProjectModelPermissionsDeleteResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"project.model_permissions.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"project.model_permissions.deleted"]},
+        default: :"project.model_permissions.deleted",
+        required: true
+      ],
       deleted: [type: :boolean, required: true]
     ]
   end

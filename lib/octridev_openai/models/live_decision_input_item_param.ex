@@ -3,48 +3,48 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionInputItemParam do
   @moduledoc """
-  The live decision input item param object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:type`
-    * `:role` - The message role. Always `user`.
-    * `:content`
+  A value that fits none of these is returned as the API sent it, so a match
+  needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.LiveDecisionInputItemParamContentItem
 
-  @type t :: %__MODULE__{
-          id: String.t() | nil,
-          type: :message | String.t() | nil,
-          role: :user | String.t(),
-          content: String.t() | [LiveDecisionInputItemParamContentItem.t()] | term()
-        }
+  alias OctridevOpenai.Models.{
+    LiveDecisionCustomToolCallOutputParam,
+    LiveDecisionCustomToolCallParam,
+    LiveDecisionFunctionCallOutputParam,
+    LiveDecisionFunctionCallParam
+  }
 
-  @enforce_keys [:role, :content]
-  defstruct [:id, :type, :role, :content]
+  alias OctridevOpenai.Models.LiveDecisionInputItemParam.ItemMessage
+
+  @type t ::
+          ItemMessage.t()
+          | LiveDecisionFunctionCallParam.t()
+          | LiveDecisionFunctionCallOutputParam.t()
+          | LiveDecisionCustomToolCallParam.t()
+          | LiveDecisionCustomToolCallOutputParam.t()
+          | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
-  def __codec__, do: {:object, fields()}
-
-  defp fields do
-    [
-      id: [type: {:nullable, :string}],
-      type: [type: {:enum, :open, [:message]}],
-      role: [type: {:enum, :open, [:user]}, required: true],
-      content: [
-        type:
-          {:union, [{:constrained, :string, [max_length: 10_485_760]}, {:list, LiveDecisionInputItemParamContentItem}],
-           []},
-        required: true
-      ]
-    ]
-  end
-
-  defimpl Jason.Encoder do
-    def encode(model, options), do: model |> Codec.document() |> Jason.Encode.map(options)
+  def __codec__ do
+    {:union,
+     [
+       ItemMessage,
+       LiveDecisionFunctionCallParam,
+       LiveDecisionFunctionCallOutputParam,
+       LiveDecisionCustomToolCallParam,
+       LiveDecisionCustomToolCallOutputParam
+     ],
+     [
+       tag: "type",
+       mapping: %{
+         "function_call" => LiveDecisionFunctionCallParam,
+         "function_call_output" => LiveDecisionFunctionCallOutputParam,
+         "custom_tool_call" => LiveDecisionCustomToolCallParam,
+         "custom_tool_call_output" => LiveDecisionCustomToolCallOutputParam
+       }
+     ]}
   end
 end

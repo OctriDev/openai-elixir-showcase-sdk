@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RunGraderResponse.Metadata.TokenUsage do
-  @moduledoc """
-  The token usage object of the API.
-
-  ## Fields
-
-    * `:prompt_tokens`
-    * `:total_tokens`
-    * `:completion_tokens`
-    * `:cached_tokens`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

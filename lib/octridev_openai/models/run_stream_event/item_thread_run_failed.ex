@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunFailed do
   @moduledoc """
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) fails.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

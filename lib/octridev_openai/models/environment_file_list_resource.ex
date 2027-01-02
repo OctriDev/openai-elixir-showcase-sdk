@@ -24,9 +24,9 @@ defmodule OctridevOpenai.Models.EnvironmentFileListResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :next, :has_more]
+  @enforce_keys [:data, :next, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :next, :has_more, additional_properties: %{}]
+  defstruct [:data, :next, :has_more, object: :page, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.EnvironmentFileListResource do
 
   defp fields do
     [
-      object: [type: EnvironmentFilePageObjectResource, required: true],
+      object: [type: EnvironmentFilePageObjectResource, default: :page, required: true],
       data: [type: {:list, EnvironmentFileResource}, required: true, max_items: 2000],
       next: [type: {:nullable, :string}, required: true],
       has_more: [type: :boolean, required: true]

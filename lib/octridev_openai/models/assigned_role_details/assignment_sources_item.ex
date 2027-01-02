@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.AssignedRoleDetails.AssignmentSourcesItem do
-  @moduledoc """
-  The assignment sources item object of the API.
-
-  ## Fields
-
-    * `:principal_id`
-    * `:principal_type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

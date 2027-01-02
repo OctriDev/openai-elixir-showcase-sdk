@@ -31,15 +31,24 @@ defmodule OctridevOpenai.Models.ChatCompletionResponseMessage do
           refusal: String.t() | nil,
           tool_calls: [ChatCompletionMessageToolCallsItem.t()] | nil,
           annotations: [AnnotationsItem.t()] | nil,
-          role: :assistant | String.t(),
+          role: :assistant,
           function_call: FunctionCall.t() | nil,
           audio: Audio.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:content, :role]
+  @enforce_keys [:content]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:content, :refusal, :tool_calls, :annotations, :role, :function_call, :audio, additional_properties: %{}]
+  defstruct [
+    :content,
+    :refusal,
+    :tool_calls,
+    :annotations,
+    :function_call,
+    :audio,
+    role: :assistant,
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -51,7 +60,7 @@ defmodule OctridevOpenai.Models.ChatCompletionResponseMessage do
       refusal: [type: {:nullable, :string}],
       tool_calls: [type: {:nullable, {:list, ChatCompletionMessageToolCallsItem}}],
       annotations: [type: {:list, AnnotationsItem}],
-      role: [type: {:enum, :open, [:assistant]}, required: true],
+      role: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       function_call: [type: {:nullable, FunctionCall}],
       audio: [type: {:nullable, Audio}]
     ]

@@ -2,17 +2,14 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.CreateExternalStorageBodyProvider do
-  @moduledoc """
-  The create external storage body provider object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     AwsExternalStorageProviderParams,
     AzureExternalStorageProviderParams,
+    CustomEndpointProviderParams,
     GcpExternalStorageProviderParams,
     OciExternalStorageProviderParams
   }
@@ -22,6 +19,7 @@ defmodule OctridevOpenai.Models.CreateExternalStorageBodyProvider do
           | AzureExternalStorageProviderParams.t()
           | GcpExternalStorageProviderParams.t()
           | OciExternalStorageProviderParams.t()
+          | CustomEndpointProviderParams.t()
           | map()
 
   @doc false
@@ -32,7 +30,8 @@ defmodule OctridevOpenai.Models.CreateExternalStorageBodyProvider do
        AwsExternalStorageProviderParams,
        AzureExternalStorageProviderParams,
        GcpExternalStorageProviderParams,
-       OciExternalStorageProviderParams
+       OciExternalStorageProviderParams,
+       CustomEndpointProviderParams
      ],
      [
        tag: "type",
@@ -40,7 +39,8 @@ defmodule OctridevOpenai.Models.CreateExternalStorageBodyProvider do
          "aws" => AwsExternalStorageProviderParams,
          "azure" => AzureExternalStorageProviderParams,
          "gcp" => GcpExternalStorageProviderParams,
-         "oci" => OciExternalStorageProviderParams
+         "oci" => OciExternalStorageProviderParams,
+         "custom_endpoint" => CustomEndpointProviderParams
        },
        open: true
      ]}

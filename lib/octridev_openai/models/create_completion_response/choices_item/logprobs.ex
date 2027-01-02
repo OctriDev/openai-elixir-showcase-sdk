@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.CreateCompletionResponse.ChoicesItem.Logprobs do
-  @moduledoc """
-  The logprobs object of the API.
-
-  ## Fields
-
-    * `:text_offset`
-    * `:token_logprobs`
-    * `:tokens`
-    * `:top_logprobs`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -11,6 +11,7 @@ defmodule OctridevOpenai.HTTPError do
 
   `data` holds the decoded error model when the API description declares one for
   the status, and the plain JSON document otherwise.
+  `advice` says what to set when the API refuses a request without a credential.
   """
 
   alias OctridevOpenai.HTTP
@@ -36,11 +37,12 @@ defmodule OctridevOpenai.HTTPError do
           body: binary(),
           headers: HTTP.headers(),
           request_id: String.t() | nil,
-          retry_after: number() | nil
+          retry_after: number() | nil,
+          advice: String.t() | nil
         }
 
   @enforce_keys [:status, :reason]
-  defexception [:status, :reason, :data, :request_id, :retry_after, body: "", headers: []]
+  defexception [:status, :reason, :data, :request_id, :retry_after, :advice, body: "", headers: []]
 
   @reasons %{
     400 => :bad_request,
@@ -83,10 +85,13 @@ defmodule OctridevOpenai.HTTPError do
   def message(%__MODULE__{} = error) do
     status = String.trim_trailing("HTTP #{error.status} #{@phrases[error.status]}")
 
-    case body_detail(error) do
-      nil -> status
-      detail -> "#{status}: #{detail}"
-    end
+    message =
+      case body_detail(error) do
+        nil -> status
+        detail -> "#{status}: #{detail}"
+      end
+
+    if error.advice, do: "#{String.trim_trailing(message, ".")}. #{error.advice}", else: message
   end
 
   @doc false
@@ -132,12 +137,29 @@ defmodule OctridevOpenai.HTTPError do
 
   defp type(types, status), do: types[status] || types["#{div(status, 100)}XX"] || types["default"]
 
-  defp retry_after(response) do
-    with value when is_binary(value) <- HTTP.Response.header(response, "retry-after"),
-         {seconds, ""} <- Float.parse(value) do
-      seconds
-    else
-      _absent -> nil
+  # The server names the wait in seconds or as the date it ends.
+  @doc false
+  @spec retry_after(HTTP.Response.t()) :: number() | nil
+  def retry_after(response) do
+    with value when is_binary(value) <- HTTP.Response.header(response, "retry-after") do
+      case Float.parse(value) do
+        {seconds, ""} when seconds >= 0 -> seconds
+        _date -> seconds_until(value)
+      end
+    end
+  end
+
+  defp seconds_until(value) do
+    case :httpd_util.convert_request_date(String.to_charlist(value)) do
+      :bad_date ->
+        nil
+
+      date ->
+        date
+        |> NaiveDateTime.from_erl!()
+        |> DateTime.from_naive!("Etc/UTC")
+        |> DateTime.diff(DateTime.utc_now())
+        |> max(0)
     end
   end
 

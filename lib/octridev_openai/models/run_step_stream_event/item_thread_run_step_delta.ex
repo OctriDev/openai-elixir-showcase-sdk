@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStepStreamEvent.ItemThreadRunStepDelta do
   Occurs when parts of a [run
   step](https://developers.openai.com/api/docs/assistants/migration) are being
   streamed.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

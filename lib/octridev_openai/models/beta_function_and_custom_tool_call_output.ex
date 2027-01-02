@@ -3,28 +3,24 @@
 
 defmodule OctridevOpenai.Models.BetaFunctionAndCustomToolCallOutput do
   @moduledoc """
-  The beta function and custom tool call output object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
+  A value that fits none of these is returned as the API sent it, so a match
+  needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaInputFileContent, BetaInputImageContent, BetaInputTextContent}
+  alias OctridevOpenai.Models.{BetaInputFileContent, BetaInputImageContent, BetaInputTextContent, BetaToolAudioContent}
 
-  @type t :: BetaInputTextContent.t() | BetaInputImageContent.t() | BetaInputFileContent.t() | map()
+  @type t ::
+          BetaInputTextContent.t()
+          | BetaInputImageContent.t()
+          | BetaInputFileContent.t()
+          | BetaToolAudioContent.t()
+          | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [BetaInputTextContent, BetaInputImageContent, BetaInputFileContent],
-     [
-       tag: "type",
-       mapping: %{
-         "input_text" => BetaInputTextContent,
-         "input_image" => BetaInputImageContent,
-         "input_file" => BetaInputFileContent
-       },
-       open: true
-     ]}
+    {:union, [BetaInputTextContent, BetaInputImageContent, BetaInputFileContent, BetaToolAudioContent],
+     [tag: "type", mapping: %{"input_audio" => BetaToolAudioContent}]}
   end
 end

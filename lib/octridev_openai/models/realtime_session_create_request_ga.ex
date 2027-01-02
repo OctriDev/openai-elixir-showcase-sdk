@@ -27,7 +27,8 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA do
     * `:audio` - Configuration for input and output audio.
     * `:include` - Additional fields to include in server outputs.
       `item.input_audio_transcription.logprobs`: Include logprobs for input
-      audio transcription.
+      audio transcription on supported models. Omit this option with
+      `gpt-live-transcribe`.
     * `:tracing` - Realtime API can write session traces to the [Traces
       Dashboard](https://platform.openai.com/logs?api=traces). Set to null to
       disable tracing. Once tracing is enabled for a session, the
@@ -37,14 +38,14 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA do
     * `:tools` - Tools available to the model.
     * `:tool_choice`
     * `:parallel_tool_calls` - Whether the model may call multiple tools in parallel. Only supported by
-      reasoning Realtime models such as `gpt-realtime-2`.
+      reasoning Realtime models such as `gpt-realtime-2.1`.
     * `:reasoning`
     * `:max_output_tokens` - Maximum number of output tokens for a single assistant response,
       inclusive of tool calls. Provide an integer between 1 and 4096 to limit
       output tokens, or `inf` for the maximum available tokens for a given
       model. Defaults to `inf`.
     * `:truncation`
-    * `:prompt`
+    * `:prompt` - Deprecated.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -66,12 +67,12 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA do
           instructions: String.t() | nil,
           audio: Audio.t() | nil,
           include: [:"item.input_audio_transcription.logprobs" | String.t()] | nil,
-          tracing: :auto | String.t() | TracingConfiguration.t() | term() | nil | :not_given,
+          tracing: :auto | TracingConfiguration.t() | term() | nil | :not_given,
           tools: [RealtimeSessionCreateRequestGAToolsItem.t()] | nil,
           tool_choice: RealtimeSessionCreateRequestGAToolChoice.t() | nil,
           parallel_tool_calls: boolean() | nil,
           reasoning: RealtimeReasoning.t() | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_output_tokens: integer() | :inf | term() | nil,
           truncation: RealtimeTruncation.t() | nil,
           prompt: Prompt.t() | nil | :not_given
         }
@@ -84,12 +85,12 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA do
           optional(:instructions) => String.t(),
           optional(:audio) => Audio.t() | Audio.params(),
           optional(:include) => [:"item.input_audio_transcription.logprobs" | String.t()],
-          optional(:tracing) => :auto | String.t() | TracingConfiguration.t() | TracingConfiguration.params() | nil,
+          optional(:tracing) => :auto | TracingConfiguration.t() | TracingConfiguration.params() | nil,
           optional(:tools) => [RealtimeSessionCreateRequestGAToolsItem.t()],
           optional(:tool_choice) => RealtimeSessionCreateRequestGAToolChoice.t(),
           optional(:parallel_tool_calls) => boolean(),
           optional(:reasoning) => RealtimeReasoning.t() | RealtimeReasoning.params(),
-          optional(:max_output_tokens) => integer() | :inf | String.t(),
+          optional(:max_output_tokens) => integer() | :inf,
           optional(:truncation) => RealtimeTruncation.t(),
           optional(:prompt) => Prompt.t() | Prompt.params() | nil
         }
@@ -123,12 +124,12 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA do
       instructions: [type: :string],
       audio: [type: Audio],
       include: [type: {:list, {:enum, :open, [:"item.input_audio_transcription.logprobs"]}}],
-      tracing: [type: {:nullable, {:union, [{:enum, :open, [:auto]}, TracingConfiguration], []}}],
+      tracing: [type: {:nullable, {:union, [{:enum, :strict, [:auto]}, TracingConfiguration], []}}],
       tools: [type: {:list, RealtimeSessionCreateRequestGAToolsItem}],
       tool_choice: [type: RealtimeSessionCreateRequestGAToolChoice],
       parallel_tool_calls: [type: :boolean],
       reasoning: [type: RealtimeReasoning],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}],
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}],
       truncation: [type: RealtimeTruncation],
       prompt: [type: {:nullable, Prompt}]
     ]

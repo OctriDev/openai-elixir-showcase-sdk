@@ -19,9 +19,10 @@ defmodule OctridevOpenai.Models.ServiceTierResponses do
       `service_tier=priority` regardless of if you specify `service_tier=fast`
       or `priority` in your request.
     - If set to 'ultrafast', then the request will be processed with the
-      access-controlled Ultrafast Processing service tier. This tier is
-      currently available for `gpt-5.6-sol`; a response served through it will
-      show `service_tier=ultrafast`.
+      access-controlled Ultrafast Processing service tier. Check [Ultrafast
+      mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for
+      eligible models and access requirements. A response served through this
+      tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
   When the `service_tier` parameter is set, the response body will include the

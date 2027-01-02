@@ -9,8 +9,9 @@ defmodule OctridevOpenai.Safety do
   alias OctridevOpenai.Models.{ErrorResponse, SafetyAlertResource, SafetyCaseResource}
 
   @doc """
-  Retrieves a safety case by its identifier. Use `id` to specify the safety case
-  you want to inspect; it can contain at most 128 characters.
+  Retrieves a safety case by its identifier. Use `id` to select the case; the
+  identifier must be no longer than 128 characters and the case must be
+  accessible to the caller.
 
   Get a safety case by ID.
 

@@ -20,15 +20,15 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallArgumentsD
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.mcp_call_arguments.done" | String.t(),
+          type: :"response.mcp_call_arguments.done",
           response_id: String.t(),
           item_id: String.t(),
           output_index: integer(),
           arguments: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :item_id, :output_index, :arguments]
-  defstruct [:event_id, :type, :response_id, :item_id, :output_index, :arguments]
+  @enforce_keys [:event_id, :response_id, :item_id, :output_index, :arguments]
+  defstruct [:event_id, :response_id, :item_id, :output_index, :arguments, type: :"response.mcp_call_arguments.done"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallArgumentsD
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.mcp_call_arguments.done"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.mcp_call_arguments.done"]},
+        default: :"response.mcp_call_arguments.done",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],

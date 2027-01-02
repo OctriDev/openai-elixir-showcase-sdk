@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ConversationResource do
   @moduledoc """
-  The conversation resource object of the API.
-
   ## Fields
 
     * `:id` - The unique ID of the conversation.
@@ -22,15 +20,15 @@ defmodule OctridevOpenai.Models.ConversationResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :conversation | String.t(),
+          object: :conversation,
           metadata: %{optional(String.t()) => String.t()},
           created_at: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :metadata, :created_at]
+  @enforce_keys [:id, :metadata, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :metadata, :created_at, additional_properties: %{}]
+  defstruct [:id, :metadata, :created_at, object: :conversation, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +37,7 @@ defmodule OctridevOpenai.Models.ConversationResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:conversation]}, required: true],
+      object: [type: {:enum, :strict, [:conversation]}, default: :conversation, required: true],
       metadata: [type: {:map, :string}, required: true],
       created_at: [type: :integer, required: true]
     ]

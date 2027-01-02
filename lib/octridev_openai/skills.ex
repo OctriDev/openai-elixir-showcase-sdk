@@ -25,9 +25,9 @@ defmodule OctridevOpenai.Skills do
   @type create_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates a new skill from uploaded files or a ZIP archive. Include `files` with
-  the skill contents, either as a directory upload or a single ZIP file. The
-  response includes the created skill and its version identifiers.
+  Creates a skill by uploading its files as a directory or a single ZIP archive.
+  Include `files` as a multipart upload or in the JSON request body; directory
+  uploads can contain up to 500 files.
 
   Create a new skill.
 
@@ -45,7 +45,7 @@ defmodule OctridevOpenai.Skills do
 
       {:ok, skill_resource} =
         OctridevOpenai.Skills.create(client, %{
-          files: [OctridevOpenai.Upload.from_path("report.pdf")]
+          files: [OctridevOpenai.Upload.from_path("archive.zip")]
         })
   """
   @spec create(Client.t(), CreateSkillBody.t() | CreateSkillBody.params() | nil, create_options()) ::
@@ -79,9 +79,8 @@ defmodule OctridevOpenai.Skills do
         ]
 
   @doc """
-  Lists skills available in the current project. Use `limit` to control the
-  number of results, `order` to sort them, and `after` to continue from a
-  previous result.
+  Lists skills available to the current project. Use `after` to continue from a
+  skill in a previous page and `limit` and `order` to control the results.
 
   List all skills for the current project.
 
@@ -133,9 +132,8 @@ defmodule OctridevOpenai.Skills do
   end
 
   @doc """
-  Deletes a skill by its identifier. Use `skill_id` to select the skill to
-  remove. The response confirms whether the skill was deleted and includes its
-  identifier.
+  Deletes a skill using its identifier. Use `skill_id` to specify the skill to
+  remove from the project.
 
   Delete a skill by its ID.
 
@@ -165,7 +163,7 @@ defmodule OctridevOpenai.Skills do
 
   @doc """
   Retrieves a skill by its identifier. Use `skill_id` to select the skill whose
-  details you need.
+  details you want to inspect.
 
   Get a skill by its ID.
 
@@ -195,8 +193,7 @@ defmodule OctridevOpenai.Skills do
 
   @doc """
   Updates the default version pointer for a skill. Provide `default_version` to
-  select the version that should be the skill's default. The response contains
-  the updated skill details.
+  select the version that should be used as the skill's default.
 
   Update the default version pointer for a skill.
 
@@ -246,8 +243,8 @@ defmodule OctridevOpenai.Skills do
   @type get_content_options :: [into: Collectable.t(), request_options: Client.request_options()]
 
   @doc """
-  Retrieves the ZIP bundle for a skill. Use `skill_id` to select the skill whose
-  files you want to download.
+  Downloads a skill as a ZIP bundle. Use `skill_id` to identify the skill whose
+  files you want to retrieve.
 
   Download a skill zip bundle by its ID.
 
@@ -258,14 +255,14 @@ defmodule OctridevOpenai.Skills do
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
 
       {:ok, data} = OctridevOpenai.Skills.get_content(client, "skill_123")
       {:ok, _file} =
-        OctridevOpenai.Skills.get_content(client, "skill_123", into: File.stream!("report.pdf"))
+        OctridevOpenai.Skills.get_content(client, "skill_123", into: File.stream!("download.bin"))
   """
   @spec get_content(Client.t(), String.t(), get_content_options()) ::
           {:ok, binary() | Collectable.t()} | {:error, Error.t()}
@@ -292,10 +289,9 @@ defmodule OctridevOpenai.Skills do
   @type create_version_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates a new immutable version of a skill from uploaded files or a ZIP
-  archive. Include `files` with the version contents and optionally set
-  `default` to make the new version the default. The response contains the
-  created version details.
+  Creates a new immutable version of a skill by uploading its files as a
+  directory or a ZIP archive. Include `files` and optionally set `default` to
+  make the new version the skill's default.
 
   Create a new immutable skill version.
 
@@ -314,7 +310,7 @@ defmodule OctridevOpenai.Skills do
 
       {:ok, skill_version_resource} =
         OctridevOpenai.Skills.create_version(client, "skill_123", %{
-          files: [OctridevOpenai.Upload.from_path("report.pdf")]
+          files: [OctridevOpenai.Upload.from_path("archive.zip")]
         })
   """
   @spec create_version(
@@ -358,9 +354,8 @@ defmodule OctridevOpenai.Skills do
         ]
 
   @doc """
-  Lists versions for a skill. Use `after` to continue from a skill version ID,
-  `limit` to control the number of results, and `order` to sort by version
-  number.
+  Lists versions created for a skill. Use `after` to continue from a version in
+  a previous page, and use `limit` and `order` to control the results.
 
   List skill versions for a skill.
 
@@ -420,8 +415,9 @@ defmodule OctridevOpenai.Skills do
   end
 
   @doc """
-  Retrieves a specific version of a skill. Provide `skill_id` to identify the
-  skill and `version` to select the version to retrieve.
+  Retrieves a specific version of a skill, including its name, description, and
+  creation time. Use `skill_id` and `version` to select the skill version to
+  inspect.
 
   Get a specific skill version.
 
@@ -456,8 +452,8 @@ defmodule OctridevOpenai.Skills do
   end
 
   @doc """
-  Deletes a version of a skill. Use `skill_id` and `version` to select the
-  version to remove. You cannot delete the default version while other versions
+  Deletes a specific version of a skill. Use `skill_id` and `version` to select
+  the version; the default version cannot be deleted while other versions
   remain.
 
   Delete a skill version.
@@ -496,9 +492,9 @@ defmodule OctridevOpenai.Skills do
   @type get_version_content_options :: [into: Collectable.t(), request_options: Client.request_options()]
 
   @doc """
-  Retrieves the ZIP bundle for a specific skill version. Use `skill_id` and
-  `version` to identify the skill and version whose content you need. The
-  response provides the bundle as a downloadable binary file.
+  Downloads the ZIP bundle for a specific skill version. Use `skill_id` and
+  `version` to select the bundle; the response provides the version content as a
+  downloadable archive.
 
   Download a skill version zip bundle.
 
@@ -510,7 +506,7 @@ defmodule OctridevOpenai.Skills do
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
@@ -518,7 +514,7 @@ defmodule OctridevOpenai.Skills do
       {:ok, data} = OctridevOpenai.Skills.get_version_content(client, "skill_123", "version")
       {:ok, _file} =
         OctridevOpenai.Skills.get_version_content(client, "skill_123", "version",
-          into: File.stream!("report.pdf")
+          into: File.stream!("download.bin")
         )
   """
   @spec get_version_content(Client.t(), String.t(), String.t(), get_version_content_options()) ::

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificProgrammaticToolCallingParam do
   @moduledoc """
-  The live specific programmatic tool calling param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `programmatic_tool_calling`.

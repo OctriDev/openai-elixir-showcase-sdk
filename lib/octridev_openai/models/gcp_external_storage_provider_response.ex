@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.GcpExternalStorageProviderResponse do
-  @moduledoc """
-  The gcp external storage provider response object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:bucket`
-    * `:workload_identity_project_number`
-    * `:workload_identity_pool_id`
-    * `:workload_identity_provider_id`
-    * `:region`
-    * `:audience`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

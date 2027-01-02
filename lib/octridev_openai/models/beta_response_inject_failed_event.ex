@@ -20,12 +20,12 @@ defmodule OctridevOpenai.Models.BetaResponseInjectFailedEvent do
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models
-  alias OctridevOpenai.Models.BetaInputItem
+  alias OctridevOpenai.Models.BetaResponseInjectFailedEventInputItem
 
   @type t :: %__MODULE__{
           type: :"response.inject.failed",
           response_id: String.t(),
-          input: [BetaInputItem.t()],
+          input: [BetaResponseInjectFailedEventInputItem.t()],
           error: Models.BetaResponseInjectFailedEvent.Error.t(),
           sequence_number: integer(),
           stream_id: String.t() | nil
@@ -42,7 +42,7 @@ defmodule OctridevOpenai.Models.BetaResponseInjectFailedEvent do
     [
       type: [type: {:enum, :strict, [:"response.inject.failed"]}, default: :"response.inject.failed", required: true],
       response_id: [type: :string, required: true],
-      input: [type: {:list, BetaInputItem}, required: true],
+      input: [type: {:list, BetaResponseInjectFailedEventInputItem}, required: true],
       error: [type: Models.BetaResponseInjectFailedEvent.Error, required: true],
       sequence_number: [type: :integer, required: true],
       stream_id: [type: :string]

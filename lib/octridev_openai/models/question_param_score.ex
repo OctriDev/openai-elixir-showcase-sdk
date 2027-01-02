@@ -14,12 +14,12 @@ defmodule OctridevOpenai.Models.QuestionParamScore do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ScoreLevelParam
+  alias OctridevOpenai.Models.{DecisionQuestionInputPart, ScoreLevelParam}
 
   @type t :: %__MODULE__{
           type: :score,
           name: String.t() | nil,
-          instructions: String.t(),
+          instructions: String.t() | [DecisionQuestionInputPart.t()] | term(),
           levels: [ScoreLevelParam.t()]
         }
 
@@ -27,7 +27,7 @@ defmodule OctridevOpenai.Models.QuestionParamScore do
   @type params :: %{
           optional(:type) => :score,
           optional(:name) => String.t(),
-          required(:instructions) => String.t(),
+          required(:instructions) => String.t() | [DecisionQuestionInputPart.t()],
           required(:levels) => [ScoreLevelParam.t() | ScoreLevelParam.params()]
         }
 
@@ -42,7 +42,15 @@ defmodule OctridevOpenai.Models.QuestionParamScore do
     [
       type: [type: {:enum, :strict, [:score]}, default: :score, required: true],
       name: [type: :string, max_length: 1_048_576],
-      instructions: [type: :string, required: true, max_length: 1_048_576],
+      instructions: [
+        type:
+          {:union,
+           [
+             {:constrained, :string, [max_length: 1_048_576]},
+             {:constrained, {:list, DecisionQuestionInputPart}, [min_items: 1, max_items: 16_384]}
+           ], []},
+        required: true
+      ],
       levels: [type: {:list, ScoreLevelParam}, required: true, min_items: 2, max_items: 10]
     ]
   end

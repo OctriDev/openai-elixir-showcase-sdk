@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionChoiceParam do
-  @moduledoc """
-  The live decision choice param object of the API.
-
-  ## Fields
-
-    * `:value`
-    * `:description`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UpdateEvalRequest do
   @moduledoc """
-  The update eval request object of the API.
-
   ## Fields
 
     * `:name` - Rename the evaluation.

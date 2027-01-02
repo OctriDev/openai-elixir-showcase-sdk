@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeResponse.Audio.Output do
   @moduledoc """
-  The output object of the API.
-
   ## Fields
 
     * `:format` - The format of the output audio.

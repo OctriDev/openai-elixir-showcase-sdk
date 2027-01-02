@@ -2,19 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.FineTuningJobCheckpoint.Metrics do
-  @moduledoc """
-  Metrics at the step number during the fine-tuning job.
-
-  ## Fields
-
-    * `:step`
-    * `:train_loss`
-    * `:train_mean_token_accuracy`
-    * `:valid_loss`
-    * `:valid_mean_token_accuracy`
-    * `:full_valid_loss`
-    * `:full_valid_mean_token_accuracy`
-  """
+  @moduledoc "Metrics at the step number during the fine-tuning job."
 
   alias OctridevOpenai.Internal.Codec
 

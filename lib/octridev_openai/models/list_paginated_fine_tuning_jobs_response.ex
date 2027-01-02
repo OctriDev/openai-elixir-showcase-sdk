@@ -2,29 +2,19 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ListPaginatedFineTuningJobsResponse do
-  @moduledoc """
-  The list paginated fine tuning jobs response object of the API.
-
-  ## Fields
-
-    * `:data`
-    * `:has_more`
-    * `:object`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FineTuningJob
 
   @type t :: %__MODULE__{
           data: [FineTuningJob.t()],
           has_more: boolean(),
-          object: :list | String.t(),
+          object: :list,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:data, :has_more, :object]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:data, :has_more, :object, additional_properties: %{}]
+  defstruct [:data, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +24,7 @@ defmodule OctridevOpenai.Models.ListPaginatedFineTuningJobsResponse do
     [
       data: [type: {:list, FineTuningJob}, required: true],
       has_more: [type: :boolean, required: true],
-      object: [type: {:enum, :open, [:list]}, required: true]
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true]
     ]
   end
 

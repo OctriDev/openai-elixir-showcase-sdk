@@ -27,11 +27,11 @@ defmodule OctridevOpenai.Models.FineTuningJobCheckpoint do
           step_number: integer(),
           metrics: Metrics.t(),
           fine_tuning_job_id: String.t(),
-          object: :"fine_tuning.job.checkpoint" | String.t(),
+          object: :"fine_tuning.job.checkpoint",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :created_at, :fine_tuned_model_checkpoint, :step_number, :metrics, :fine_tuning_job_id, :object]
+  @enforce_keys [:id, :created_at, :fine_tuned_model_checkpoint, :step_number, :metrics, :fine_tuning_job_id]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
@@ -40,7 +40,7 @@ defmodule OctridevOpenai.Models.FineTuningJobCheckpoint do
     :step_number,
     :metrics,
     :fine_tuning_job_id,
-    :object,
+    object: :"fine_tuning.job.checkpoint",
     additional_properties: %{}
   ]
 
@@ -56,7 +56,11 @@ defmodule OctridevOpenai.Models.FineTuningJobCheckpoint do
       step_number: [type: :integer, required: true],
       metrics: [type: Metrics, required: true],
       fine_tuning_job_id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"fine_tuning.job.checkpoint"]}, required: true]
+      object: [
+        type: {:enum, :strict, [:"fine_tuning.job.checkpoint"]},
+        default: :"fine_tuning.job.checkpoint",
+        required: true
+      ]
     ]
   end
 

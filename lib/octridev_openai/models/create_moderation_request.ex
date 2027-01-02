@@ -3,18 +3,15 @@
 
 defmodule OctridevOpenai.Models.CreateModerationRequest do
   @moduledoc """
-  The create moderation request object of the API.
-
   ## Fields
 
     * `:input` - Input (or inputs) to classify. Can be a single string, an array of
       strings, or an array of multi-modal input objects similar to other
       models.
-    * `:model` - The content moderation model you would like to use. Learn more in [the
-      moderation
-      guide](https://developers.openai.com/api/docs/guides/moderation), and
-      learn about available models
-      [here](https://developers.openai.com/api/docs/guides/moderation).
+    * `:model` - Use `omni-moderation-latest` for [text and image
+      moderation](https://developers.openai.com/api/docs/guides/moderation).
+      Approved organizations can use `omni-moderation-csam-latest` with a
+      single `image_url` input.
   """
 
   alias OctridevOpenai.Internal.Codec

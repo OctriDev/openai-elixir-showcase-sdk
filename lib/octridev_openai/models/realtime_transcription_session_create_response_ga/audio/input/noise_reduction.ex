@@ -2,24 +2,19 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction do
-  @moduledoc """
-  Configuration for input audio noise reduction.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Configuration for input audio noise reduction."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.NoiseReductionType
 
   @type t :: %__MODULE__{
           type: NoiseReductionType.t() | nil,
+          strength: number() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, additional_properties: %{}]
+  defstruct [:type, :strength, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -27,7 +22,8 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponseGA.Aud
 
   defp fields do
     [
-      type: [type: NoiseReductionType]
+      type: [type: NoiseReductionType],
+      strength: [type: :number, min: 0, max: 1]
     ]
   end
 

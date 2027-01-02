@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveCustomVoiceParam do
-  @moduledoc """
-  The live custom voice param object of the API.
-
-  ## Fields
-
-    * `:id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

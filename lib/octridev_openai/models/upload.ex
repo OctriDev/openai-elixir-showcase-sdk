@@ -31,7 +31,7 @@ defmodule OctridevOpenai.Models.Upload do
           purpose: String.t(),
           status: :pending | :completed | :cancelled | :expired | String.t(),
           expires_at: integer(),
-          object: :upload | String.t() | nil,
+          object: :upload | nil,
           file: OpenAIFile.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
@@ -46,8 +46,8 @@ defmodule OctridevOpenai.Models.Upload do
     :purpose,
     :status,
     :expires_at,
-    :object,
     :file,
+    object: :upload,
     additional_properties: %{}
   ]
 
@@ -64,7 +64,7 @@ defmodule OctridevOpenai.Models.Upload do
       purpose: [type: :string, required: true],
       status: [type: {:enum, :open, [:pending, :completed, :cancelled, :expired]}, required: true],
       expires_at: [type: :integer, required: true],
-      object: [type: {:enum, :open, [:upload]}],
+      object: [type: {:enum, :strict, [:upload]}, default: :upload],
       file: [type: {:nullable, OpenAIFile}]
     ]
   end

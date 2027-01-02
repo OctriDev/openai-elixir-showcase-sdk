@@ -13,18 +13,19 @@ defmodule OctridevOpenai.Models.QuestionParamPredicate do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.DecisionQuestionInputPart
 
   @type t :: %__MODULE__{
           type: :predicate,
           name: String.t() | nil,
-          instructions: String.t()
+          instructions: String.t() | [DecisionQuestionInputPart.t()] | term()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:type) => :predicate,
           optional(:name) => String.t(),
-          required(:instructions) => String.t()
+          required(:instructions) => String.t() | [DecisionQuestionInputPart.t()]
         }
 
   @enforce_keys [:instructions]
@@ -38,7 +39,15 @@ defmodule OctridevOpenai.Models.QuestionParamPredicate do
     [
       type: [type: {:enum, :strict, [:predicate]}, default: :predicate, required: true],
       name: [type: :string, max_length: 1_048_576],
-      instructions: [type: :string, required: true, max_length: 1_048_576]
+      instructions: [
+        type:
+          {:union,
+           [
+             {:constrained, :string, [max_length: 1_048_576]},
+             {:constrained, {:list, DecisionQuestionInputPart}, [min_items: 1, max_items: 16_384]}
+           ], []},
+        required: true
+      ]
     ]
   end
 

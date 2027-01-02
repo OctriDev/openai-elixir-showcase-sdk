@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.MCPToolExecutionError do
-  @moduledoc """
-  The mcptool execution error object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:content`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

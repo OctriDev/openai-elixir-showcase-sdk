@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaToolSearchOutput do
   @moduledoc """
-  The beta tool search output object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.
@@ -18,7 +16,13 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutput do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTag, BetaFunctionCallOutputStatusEnum, BetaTool, BetaToolSearchExecutionType}
+
+  alias OctridevOpenai.Models.{
+    BetaAgentTag,
+    BetaFunctionCallOutputStatusEnum,
+    BetaReplayTool,
+    BetaToolSearchExecutionType
+  }
 
   @type t :: %__MODULE__{
           agent: BetaAgentTag.t() | nil,
@@ -26,7 +30,7 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutput do
           id: String.t(),
           call_id: String.t() | nil,
           execution: BetaToolSearchExecutionType.t(),
-          tools: [BetaTool.t()],
+          tools: [BetaReplayTool.t()],
           status: BetaFunctionCallOutputStatusEnum.t(),
           created_by: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -57,7 +61,7 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutput do
       id: [type: :string, required: true],
       call_id: [type: {:nullable, :string}, required: true],
       execution: [type: BetaToolSearchExecutionType, required: true],
-      tools: [type: {:list, BetaTool}, required: true],
+      tools: [type: {:list, BetaReplayTool}, required: true],
       status: [type: BetaFunctionCallOutputStatusEnum, required: true],
       created_by: [type: :string]
     ]

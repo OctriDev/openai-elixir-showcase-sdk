@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectApiKey.Owner do
   @moduledoc """
-  The owner object of the API.
-
   ## Fields
 
     * `:type` - `user` or `service_account`

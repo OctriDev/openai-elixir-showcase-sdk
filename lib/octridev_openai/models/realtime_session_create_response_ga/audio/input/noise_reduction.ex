@@ -8,10 +8,6 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA.Audio.Input.Nois
   it is sent to VAD and the model. Filtering the audio can improve VAD and turn
   detection accuracy (reducing false positives) and model performance by
   improving perception of the input audio.
-
-  ## Fields
-
-    * `:type`
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -19,11 +15,12 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA.Audio.Input.Nois
 
   @type t :: %__MODULE__{
           type: NoiseReductionType.t() | nil,
+          strength: number() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, additional_properties: %{}]
+  defstruct [:type, :strength, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +28,8 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA.Audio.Input.Nois
 
   defp fields do
     [
-      type: [type: NoiseReductionType]
+      type: [type: NoiseReductionType],
+      strength: [type: :number, min: 0, max: 1]
     ]
   end
 

@@ -19,12 +19,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventResponseCancel do
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"response.cancel" | String.t(),
+          type: :"response.cancel",
           response_id: String.t() | nil
         }
 
-  @enforce_keys [:type]
-  defstruct [:event_id, :type, :response_id]
+  defstruct [:event_id, :response_id, type: :"response.cancel"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +32,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventResponseCancel do
   defp fields do
     [
       event_id: [type: :string],
-      type: [type: {:enum, :open, [:"response.cancel"]}, required: true],
+      type: [type: {:enum, :strict, [:"response.cancel"]}, default: :"response.cancel", required: true],
       response_id: [type: :string]
     ]
   end

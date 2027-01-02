@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UpdateVoiceConsentRequest do
   @moduledoc """
-  The update voice consent request object of the API.
-
   ## Fields
 
     * `:name` - The updated label for this consent recording.

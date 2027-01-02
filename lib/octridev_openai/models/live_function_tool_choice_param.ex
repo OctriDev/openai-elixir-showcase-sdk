@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveFunctionToolChoiceParam do
   @moduledoc """
-  The live function tool choice param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `function`.

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ComputerToolCallOutputResource do
   @moduledoc """
-  The computer tool call output resource object of the API.
-
   ## Fields
 
     * `:type` - The type of the computer tool call output. Always

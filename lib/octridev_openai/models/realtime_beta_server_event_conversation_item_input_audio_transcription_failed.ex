@@ -22,14 +22,14 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.input_audio_transcription.failed" | String.t(),
+          type: :"conversation.item.input_audio_transcription.failed",
           item_id: String.t(),
           content_index: integer(),
           error: Models.RealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.Error.t()
         }
 
-  @enforce_keys [:event_id, :type, :item_id, :content_index, :error]
-  defstruct [:event_id, :type, :item_id, :content_index, :error]
+  @enforce_keys [:event_id, :item_id, :content_index, :error]
+  defstruct [:event_id, :item_id, :content_index, :error, type: :"conversation.item.input_audio_transcription.failed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +38,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.input_audio_transcription.failed"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.input_audio_transcription.failed"]},
+        default: :"conversation.item.input_audio_transcription.failed",
+        required: true
+      ],
       item_id: [type: :string, required: true],
       content_index: [type: :integer, required: true],
       error: [type: Models.RealtimeBetaServerEventConversationItemInputAudioTranscriptionFailed.Error, required: true]

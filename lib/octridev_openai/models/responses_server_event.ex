@@ -11,6 +11,16 @@ defmodule OctridevOpenai.Models.ResponsesServerEvent do
 
   alias OctridevOpenai.Internal.Codec
 
+  alias OctridevOpenai.Models.{
+    ResponseContentPartBufferAppendedEvent,
+    ResponseContentPartBufferCreatedEvent,
+    ResponseContentPartBufferDeletedEvent,
+    ResponseSteerAcceptedEvent,
+    ResponseSteerFailedEvent,
+    ResponseSteerPendingEvent,
+    ResponseWsError
+  }
+
   alias OctridevOpenai.Models.ResponsesServerEvent.{
     ResponseAudioTranscriptWsDelta,
     ResponseAudioTranscriptWsDone,
@@ -70,13 +80,6 @@ defmodule OctridevOpenai.Models.ResponsesServerEvent do
     ResponseWsFailed,
     ResponseWsIncomplete,
     ResponseWsQueued
-  }
-
-  alias OctridevOpenai.Models.{
-    ResponseSteerAcceptedEvent,
-    ResponseSteerFailedEvent,
-    ResponseSteerPendingEvent,
-    ResponseWsError
   }
 
   @type t ::
@@ -142,6 +145,9 @@ defmodule OctridevOpenai.Models.ResponsesServerEvent do
           | ResponseSteerAcceptedEvent.t()
           | ResponseSteerPendingEvent.t()
           | ResponseSteerFailedEvent.t()
+          | ResponseContentPartBufferCreatedEvent.t()
+          | ResponseContentPartBufferAppendedEvent.t()
+          | ResponseContentPartBufferDeletedEvent.t()
           | term()
 
   @doc false
@@ -210,7 +216,10 @@ defmodule OctridevOpenai.Models.ResponsesServerEvent do
        ResponseWsError,
        ResponseSteerAcceptedEvent,
        ResponseSteerPendingEvent,
-       ResponseSteerFailedEvent
+       ResponseSteerFailedEvent,
+       ResponseContentPartBufferCreatedEvent,
+       ResponseContentPartBufferAppendedEvent,
+       ResponseContentPartBufferDeletedEvent
      ],
      [
        tag: "type",
@@ -218,7 +227,10 @@ defmodule OctridevOpenai.Models.ResponsesServerEvent do
          "error" => ResponseWsError,
          "response.steer.accepted" => ResponseSteerAcceptedEvent,
          "response.steer.pending" => ResponseSteerPendingEvent,
-         "response.steer.failed" => ResponseSteerFailedEvent
+         "response.steer.failed" => ResponseSteerFailedEvent,
+         "content_part_buffer.created" => ResponseContentPartBufferCreatedEvent,
+         "content_part_buffer.appended" => ResponseContentPartBufferAppendedEvent,
+         "content_part_buffer.deleted" => ResponseContentPartBufferDeletedEvent
        }
      ]}
   end

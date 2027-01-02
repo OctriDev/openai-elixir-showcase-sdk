@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.TranscriptionDiarizedSegment do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :"transcript.text.segment" | String.t(),
+          type: :"transcript.text.segment",
           id: String.t(),
           start: number(),
           end: number(),
@@ -29,9 +29,9 @@ defmodule OctridevOpenai.Models.TranscriptionDiarizedSegment do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :id, :start, :end, :text, :speaker]
+  @enforce_keys [:id, :start, :end, :text, :speaker]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :id, :start, :end, :text, :speaker, additional_properties: %{}]
+  defstruct [:id, :start, :end, :text, :speaker, type: :"transcript.text.segment", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +39,7 @@ defmodule OctridevOpenai.Models.TranscriptionDiarizedSegment do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:"transcript.text.segment"]}, required: true],
+      type: [type: {:enum, :strict, [:"transcript.text.segment"]}, default: :"transcript.text.segment", required: true],
       id: [type: :string, required: true],
       start: [type: :number, required: true],
       end: [type: :number, required: true],

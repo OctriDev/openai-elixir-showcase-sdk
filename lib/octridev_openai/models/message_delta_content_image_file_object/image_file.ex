@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.MessageDeltaContentImageFileObject.ImageFile do
   @moduledoc """
-  The image file object of the API.
-
   ## Fields
 
     * `:file_id` - The [File](https://developers.openai.com/api/reference/resources/files)

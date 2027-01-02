@@ -13,25 +13,26 @@ defmodule OctridevOpenai.Models.CreateEvalRunRequestDataSource do
   alias OctridevOpenai.Models.{
     CreateEvalCompletionsRunDataSource,
     CreateEvalJsonlRunDataSource,
-    CreateEvalResponsesRunDataSource
+    CreateEvalResponsesRunDataSourceRequest
   }
 
   @type t ::
           CreateEvalJsonlRunDataSource.t()
           | CreateEvalCompletionsRunDataSource.t()
-          | CreateEvalResponsesRunDataSource.t()
+          | CreateEvalResponsesRunDataSourceRequest.t()
           | map()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [CreateEvalJsonlRunDataSource, CreateEvalCompletionsRunDataSource, CreateEvalResponsesRunDataSource],
+    {:union,
+     [CreateEvalJsonlRunDataSource, CreateEvalCompletionsRunDataSource, CreateEvalResponsesRunDataSourceRequest],
      [
        tag: "type",
        mapping: %{
          "jsonl" => CreateEvalJsonlRunDataSource,
          "completions" => CreateEvalCompletionsRunDataSource,
-         "responses" => CreateEvalResponsesRunDataSource
+         "responses" => CreateEvalResponsesRunDataSourceRequest
        },
        open: true
      ]}

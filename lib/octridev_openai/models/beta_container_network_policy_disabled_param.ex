@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaContainerNetworkPolicyDisabledParam do
   @moduledoc """
-  The beta container network policy disabled param object of the API.
-
   ## Fields
 
     * `:type` - Disable outbound network access. Always `disabled`.

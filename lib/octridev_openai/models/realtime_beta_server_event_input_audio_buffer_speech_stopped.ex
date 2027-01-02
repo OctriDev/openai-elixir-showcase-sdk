@@ -21,13 +21,13 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventInputAudioBufferSpeechSto
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"input_audio_buffer.speech_stopped" | String.t(),
+          type: :"input_audio_buffer.speech_stopped",
           audio_end_ms: integer(),
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :audio_end_ms, :item_id]
-  defstruct [:event_id, :type, :audio_end_ms, :item_id]
+  @enforce_keys [:event_id, :audio_end_ms, :item_id]
+  defstruct [:event_id, :audio_end_ms, :item_id, type: :"input_audio_buffer.speech_stopped"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +36,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventInputAudioBufferSpeechSto
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"input_audio_buffer.speech_stopped"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"input_audio_buffer.speech_stopped"]},
+        default: :"input_audio_buffer.speech_stopped",
+        required: true
+      ],
       audio_end_ms: [type: :integer, required: true],
       item_id: [type: :string, required: true]
     ]

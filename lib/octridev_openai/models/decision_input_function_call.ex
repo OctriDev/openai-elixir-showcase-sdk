@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputFunctionCall do
-  @moduledoc """
-  The decision input function call object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:call_id`
-    * `:namespace`
-    * `:name`
-    * `:arguments`
-    * `:status`
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FunctionCallStatusParam
 
@@ -59,7 +45,7 @@ defmodule OctridevOpenai.Models.DecisionInputFunctionCall do
     [
       id: [type: {:nullable, :string}, max_length: 1_048_576],
       call_id: [type: :string, required: true, min_length: 1, max_length: 64],
-      namespace: [type: {:nullable, :string}, min_length: 1, max_length: 64, pattern: ~r/^[a-zA-Z0-9_-]+\z/u],
+      namespace: [type: {:nullable, :string}, min_length: 1, max_length: 128, pattern: ~r/^[a-zA-Z0-9_-]+\z/u],
       name: [type: :string, required: true, min_length: 1, max_length: 128, pattern: ~r/^[a-zA-Z0-9_.-]+\z/u],
       arguments: [type: :string, required: true, max_length: 1_048_576],
       status: [type: {:nullable, FunctionCallStatusParam}],

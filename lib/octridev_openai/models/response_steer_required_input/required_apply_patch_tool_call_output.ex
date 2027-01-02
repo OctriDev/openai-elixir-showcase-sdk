@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.ResponseSteerRequiredInput.RequiredApplyPatchToo
   @moduledoc """
   Supply `status` and optional `output` using the apply patch tool call output
   input schema.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
   """
 
   alias OctridevOpenai.Internal.Codec

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SkillVersionResource do
   @moduledoc """
-  The skill version resource object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is `skill.version`.
@@ -19,7 +17,7 @@ defmodule OctridevOpenai.Models.SkillVersionResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"skill.version" | String.t(),
+          object: :"skill.version",
           id: String.t(),
           skill_id: String.t(),
           version: String.t(),
@@ -29,9 +27,18 @@ defmodule OctridevOpenai.Models.SkillVersionResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :skill_id, :version, :created_at, :name, :description]
+  @enforce_keys [:id, :skill_id, :version, :created_at, :name, :description]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :skill_id, :version, :created_at, :name, :description, additional_properties: %{}]
+  defstruct [
+    :id,
+    :skill_id,
+    :version,
+    :created_at,
+    :name,
+    :description,
+    object: :"skill.version",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +46,7 @@ defmodule OctridevOpenai.Models.SkillVersionResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"skill.version"]}, required: true],
+      object: [type: {:enum, :strict, [:"skill.version"]}, default: :"skill.version", required: true],
       id: [type: :string, required: true],
       skill_id: [type: :string, required: true],
       version: [type: :string, required: true],

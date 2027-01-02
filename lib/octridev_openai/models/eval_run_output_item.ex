@@ -24,7 +24,7 @@ defmodule OctridevOpenai.Models.EvalRunOutputItem do
   alias OctridevOpenai.Models.EvalRunOutputItemResult
 
   @type t :: %__MODULE__{
-          object: :"eval.run.output_item" | String.t(),
+          object: :"eval.run.output_item",
           id: String.t(),
           run_id: String.t(),
           eval_id: String.t(),
@@ -37,21 +37,9 @@ defmodule OctridevOpenai.Models.EvalRunOutputItem do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [
-    :object,
-    :id,
-    :run_id,
-    :eval_id,
-    :created_at,
-    :status,
-    :datasource_item_id,
-    :datasource_item,
-    :results,
-    :sample
-  ]
+  @enforce_keys [:id, :run_id, :eval_id, :created_at, :status, :datasource_item_id, :datasource_item, :results, :sample]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :run_id,
     :eval_id,
@@ -61,6 +49,7 @@ defmodule OctridevOpenai.Models.EvalRunOutputItem do
     :datasource_item,
     :results,
     :sample,
+    object: :"eval.run.output_item",
     additional_properties: %{}
   ]
 
@@ -70,7 +59,7 @@ defmodule OctridevOpenai.Models.EvalRunOutputItem do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"eval.run.output_item"]}, required: true],
+      object: [type: {:enum, :strict, [:"eval.run.output_item"]}, default: :"eval.run.output_item", required: true],
       id: [type: :string, required: true],
       run_id: [type: :string, required: true],
       eval_id: [type: :string, required: true],

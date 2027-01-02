@@ -49,7 +49,7 @@ defmodule OctridevOpenai.Models.FineTuningJob do
           finished_at: integer() | nil,
           hyperparameters: Hyperparameters.t() | nil,
           model: String.t(),
-          object: :"fine_tuning.job" | String.t(),
+          object: :"fine_tuning.job",
           organization_id: String.t(),
           result_files: [String.t()],
           status:
@@ -80,7 +80,6 @@ defmodule OctridevOpenai.Models.FineTuningJob do
     :fine_tuned_model,
     :finished_at,
     :model,
-    :object,
     :organization_id,
     :result_files,
     :status,
@@ -98,7 +97,6 @@ defmodule OctridevOpenai.Models.FineTuningJob do
     :finished_at,
     :hyperparameters,
     :model,
-    :object,
     :organization_id,
     :result_files,
     :status,
@@ -110,6 +108,7 @@ defmodule OctridevOpenai.Models.FineTuningJob do
     :estimated_finish,
     :method,
     :metadata,
+    object: :"fine_tuning.job",
     additional_properties: %{}
   ]
 
@@ -126,7 +125,7 @@ defmodule OctridevOpenai.Models.FineTuningJob do
       finished_at: [type: {:nullable, :integer}, required: true],
       hyperparameters: [type: {:nullable, Hyperparameters}],
       model: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"fine_tuning.job"]}, required: true],
+      object: [type: {:enum, :strict, [:"fine_tuning.job"]}, default: :"fine_tuning.job", required: true],
       organization_id: [type: :string, required: true],
       result_files: [type: {:list, :string}, required: true],
       status: [

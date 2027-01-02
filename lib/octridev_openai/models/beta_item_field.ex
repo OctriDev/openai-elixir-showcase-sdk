@@ -28,8 +28,6 @@ defmodule OctridevOpenai.Models.BetaItemField do
     BetaFunctionToolCall,
     BetaFunctionToolCallOutput,
     BetaImageGenToolCall,
-    BetaLocalShellToolCall,
-    BetaLocalShellToolCallOutput,
     BetaMCPApprovalRequest,
     BetaMCPApprovalResponseResource,
     BetaMCPListTools,
@@ -40,6 +38,7 @@ defmodule OctridevOpenai.Models.BetaItemField do
     BetaProgram,
     BetaProgramOutput,
     BetaReasoningItem,
+    BetaResponseConfigurationUpdate,
     BetaToolSearchCall,
     BetaToolSearchOutput,
     BetaWebSearchToolCall
@@ -65,8 +64,6 @@ defmodule OctridevOpenai.Models.BetaItemField do
           | BetaReasoningItem.t()
           | BetaCompactionBody.t()
           | BetaCodeInterpreterToolCall.t()
-          | BetaLocalShellToolCall.t()
-          | BetaLocalShellToolCallOutput.t()
           | BetaFunctionShellCall.t()
           | BetaFunctionShellCallOutput.t()
           | BetaApplyPatchToolCall.t()
@@ -77,6 +74,7 @@ defmodule OctridevOpenai.Models.BetaItemField do
           | BetaMCPToolCall.t()
           | BetaCustomToolCall.t()
           | BetaCustomToolCallOutput.t()
+          | BetaResponseConfigurationUpdate.t()
           | map()
 
   @doc false
@@ -103,8 +101,6 @@ defmodule OctridevOpenai.Models.BetaItemField do
        BetaReasoningItem,
        BetaCompactionBody,
        BetaCodeInterpreterToolCall,
-       BetaLocalShellToolCall,
-       BetaLocalShellToolCallOutput,
        BetaFunctionShellCall,
        BetaFunctionShellCallOutput,
        BetaApplyPatchToolCall,
@@ -114,7 +110,8 @@ defmodule OctridevOpenai.Models.BetaItemField do
        BetaMCPApprovalResponseResource,
        BetaMCPToolCall,
        BetaCustomToolCall,
-       BetaCustomToolCallOutput
+       BetaCustomToolCallOutput,
+       BetaResponseConfigurationUpdate
      ],
      [
        tag: "type",
@@ -138,8 +135,6 @@ defmodule OctridevOpenai.Models.BetaItemField do
          "reasoning" => BetaReasoningItem,
          "compaction" => BetaCompactionBody,
          "code_interpreter_call" => BetaCodeInterpreterToolCall,
-         "local_shell_call" => BetaLocalShellToolCall,
-         "local_shell_call_output" => BetaLocalShellToolCallOutput,
          "shell_call" => BetaFunctionShellCall,
          "shell_call_output" => BetaFunctionShellCallOutput,
          "apply_patch_call" => BetaApplyPatchToolCall,
@@ -149,7 +144,8 @@ defmodule OctridevOpenai.Models.BetaItemField do
          "mcp_approval_response" => BetaMCPApprovalResponseResource,
          "mcp_call" => BetaMCPToolCall,
          "custom_tool_call" => BetaCustomToolCall,
-         "custom_tool_call_output" => BetaCustomToolCallOutput
+         "custom_tool_call_output" => BetaCustomToolCallOutput,
+         "configuration_update" => BetaResponseConfigurationUpdate
        },
        open: true
      ]}

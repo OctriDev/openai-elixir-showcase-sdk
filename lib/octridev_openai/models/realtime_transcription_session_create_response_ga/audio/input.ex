@@ -3,15 +3,14 @@
 
 defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input do
   @moduledoc """
-  The input object of the API.
-
   ## Fields
 
     * `:format`
     * `:transcription` - Configuration of the transcription model.
     * `:noise_reduction` - Configuration for input audio noise reduction.
-    * `:turn_detection` - Configuration for turn detection. For `gpt-realtime-whisper`, this must
-      be `null`; VAD is not supported.
+    * `:turn_detection` - Turn detection settings. This field is `null` for `gpt-live-transcribe`
+      and `gpt-realtime-whisper` because these models do not support voice
+      activity detection.
   """
 
   alias OctridevOpenai.Internal.Codec

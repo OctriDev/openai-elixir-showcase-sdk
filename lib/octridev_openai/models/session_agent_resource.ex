@@ -19,12 +19,16 @@ defmodule OctridevOpenai.Models.SessionAgentResource do
     * `:instructions` - Custom instructions appended to the agent's default base instructions.
     * `:tools` - Tools available to the agent.
     * `:multi_agent` - Configuration for creating and coordinating subagents.
+    * `:compaction` - The effective context compaction settings.
+    * `:experimental` - The effective experimental settings for the agent.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     AgentToolResource,
+    CompactionResource,
+    ExperimentalConfigResource,
     MultiAgentConfigResource,
     ReasoningResource,
     ServiceTierResource,
@@ -41,6 +45,8 @@ defmodule OctridevOpenai.Models.SessionAgentResource do
           instructions: String.t() | nil,
           tools: [AgentToolResource.t()],
           multi_agent: MultiAgentConfigResource.t(),
+          compaction: CompactionResource.t() | nil,
+          experimental: ExperimentalConfigResource.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -56,6 +62,8 @@ defmodule OctridevOpenai.Models.SessionAgentResource do
     :instructions,
     :tools,
     :multi_agent,
+    :compaction,
+    :experimental,
     additional_properties: %{}
   ]
 
@@ -73,7 +81,9 @@ defmodule OctridevOpenai.Models.SessionAgentResource do
       service_tier: [type: ServiceTierResource, required: true],
       instructions: [type: {:nullable, :string}, required: true],
       tools: [type: {:list, AgentToolResource}, required: true, max_items: 2000],
-      multi_agent: [type: MultiAgentConfigResource, required: true]
+      multi_agent: [type: MultiAgentConfigResource, required: true],
+      compaction: [type: CompactionResource],
+      experimental: [type: ExperimentalConfigResource]
     ]
   end
 

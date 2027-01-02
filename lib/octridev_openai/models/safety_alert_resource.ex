@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SafetyAlertResource do
   @moduledoc """
-  The safety alert resource object of the API.
-
   ## Fields
 
     * `:id`
@@ -25,7 +23,7 @@ defmodule OctridevOpenai.Models.SafetyAlertResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"safety.alert" | String.t(),
+          object: :"safety.alert",
           created_at: integer(),
           request_id: String.t(),
           response_id: String.t(),
@@ -37,11 +35,10 @@ defmodule OctridevOpenai.Models.SafetyAlertResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :request_id, :response_id, :model, :request_paused, :error_type, :reason]
+  @enforce_keys [:id, :created_at, :request_id, :response_id, :model, :request_paused, :error_type, :reason]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :request_id,
     :response_id,
@@ -50,6 +47,7 @@ defmodule OctridevOpenai.Models.SafetyAlertResource do
     :error_type,
     :reason,
     :detailed_explanation,
+    object: :"safety.alert",
     additional_properties: %{}
   ]
 
@@ -60,7 +58,7 @@ defmodule OctridevOpenai.Models.SafetyAlertResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"safety.alert"]}, required: true],
+      object: [type: {:enum, :strict, [:"safety.alert"]}, default: :"safety.alert", required: true],
       created_at: [type: :integer, required: true],
       request_id: [type: :string, required: true],
       response_id: [type: :string, required: true],

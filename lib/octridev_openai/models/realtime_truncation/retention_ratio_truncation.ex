@@ -23,7 +23,7 @@ defmodule OctridevOpenai.Models.RealtimeTruncation.RetentionRatioTruncation do
   alias OctridevOpenai.Models.RealtimeTruncation.RetentionRatioTruncation.TokenLimits
 
   @type t :: %__MODULE__{
-          type: :retention_ratio | String.t(),
+          type: :retention_ratio,
           retention_ratio: number(),
           token_limits: TokenLimits.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -31,14 +31,14 @@ defmodule OctridevOpenai.Models.RealtimeTruncation.RetentionRatioTruncation do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :retention_ratio | String.t(),
+          optional(:type) => :retention_ratio,
           required(:retention_ratio) => number(),
           optional(:token_limits) => TokenLimits.t() | TokenLimits.params()
         }
 
-  @enforce_keys [:type, :retention_ratio]
+  @enforce_keys [:retention_ratio]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :retention_ratio, :token_limits, additional_properties: %{}]
+  defstruct [:retention_ratio, :token_limits, type: :retention_ratio, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -46,7 +46,7 @@ defmodule OctridevOpenai.Models.RealtimeTruncation.RetentionRatioTruncation do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:retention_ratio]}, required: true],
+      type: [type: {:enum, :strict, [:retention_ratio]}, default: :retention_ratio, required: true],
       retention_ratio: [type: :number, required: true, min: 0, max: 1],
       token_limits: [type: TokenLimits]
     ]

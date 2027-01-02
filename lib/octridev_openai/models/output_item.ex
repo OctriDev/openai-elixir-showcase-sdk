@@ -2,11 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.OutputItem do
-  @moduledoc """
-  The output item object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
 
@@ -14,10 +10,13 @@ defmodule OctridevOpenai.Models.OutputItem do
     AdditionalTools,
     ApplyPatchToolCall,
     ApplyPatchToolCallOutput,
+    ClockCall,
+    ClockCallOutput,
     CodeInterpreterToolCall,
     CompactionBody,
     ComputerToolCall,
     ComputerToolCallOutputResource,
+    CurrentTimeReminder,
     CustomToolCall,
     CustomToolCallOutputResource,
     FileSearchToolCall,
@@ -26,8 +25,6 @@ defmodule OctridevOpenai.Models.OutputItem do
     FunctionToolCall,
     FunctionToolCallOutputResource,
     ImageGenToolCall,
-    LocalShellToolCall,
-    LocalShellToolCallOutput,
     MCPApprovalRequest,
     MCPApprovalResponseResource,
     MCPListTools,
@@ -35,9 +32,15 @@ defmodule OctridevOpenai.Models.OutputItem do
     OutputMessage,
     Program,
     ProgramOutput,
+    ReasoningDeadline,
     ReasoningItem,
+    ResponseConfigurationUpdate,
     ToolSearchCall,
     ToolSearchOutput,
+    VideoMetadataCall,
+    VideoMetadataCallOutput,
+    VideoReadCall,
+    VideoReadCallOutput,
     WebSearchToolCall
   }
 
@@ -50,6 +53,10 @@ defmodule OctridevOpenai.Models.OutputItem do
           | ComputerToolCall.t()
           | ComputerToolCallOutputResource.t()
           | ReasoningItem.t()
+          | ReasoningDeadline.t()
+          | CurrentTimeReminder.t()
+          | ClockCall.t()
+          | ClockCallOutput.t()
           | Program.t()
           | ProgramOutput.t()
           | ToolSearchCall.t()
@@ -58,8 +65,6 @@ defmodule OctridevOpenai.Models.OutputItem do
           | CompactionBody.t()
           | ImageGenToolCall.t()
           | CodeInterpreterToolCall.t()
-          | LocalShellToolCall.t()
-          | LocalShellToolCallOutput.t()
           | FunctionShellCall.t()
           | FunctionShellCallOutput.t()
           | ApplyPatchToolCall.t()
@@ -70,6 +75,11 @@ defmodule OctridevOpenai.Models.OutputItem do
           | MCPApprovalResponseResource.t()
           | CustomToolCall.t()
           | CustomToolCallOutputResource.t()
+          | VideoMetadataCall.t()
+          | VideoMetadataCallOutput.t()
+          | VideoReadCall.t()
+          | VideoReadCallOutput.t()
+          | ResponseConfigurationUpdate.t()
           | map()
 
   @doc false
@@ -85,6 +95,10 @@ defmodule OctridevOpenai.Models.OutputItem do
        ComputerToolCall,
        ComputerToolCallOutputResource,
        ReasoningItem,
+       ReasoningDeadline,
+       CurrentTimeReminder,
+       ClockCall,
+       ClockCallOutput,
        Program,
        ProgramOutput,
        ToolSearchCall,
@@ -93,8 +107,6 @@ defmodule OctridevOpenai.Models.OutputItem do
        CompactionBody,
        ImageGenToolCall,
        CodeInterpreterToolCall,
-       LocalShellToolCall,
-       LocalShellToolCallOutput,
        FunctionShellCall,
        FunctionShellCallOutput,
        ApplyPatchToolCall,
@@ -104,7 +116,12 @@ defmodule OctridevOpenai.Models.OutputItem do
        MCPApprovalRequest,
        MCPApprovalResponseResource,
        CustomToolCall,
-       CustomToolCallOutputResource
+       CustomToolCallOutputResource,
+       VideoMetadataCall,
+       VideoMetadataCallOutput,
+       VideoReadCall,
+       VideoReadCallOutput,
+       ResponseConfigurationUpdate
      ],
      [
        tag: "type",
@@ -117,6 +134,10 @@ defmodule OctridevOpenai.Models.OutputItem do
          "computer_call" => ComputerToolCall,
          "computer_call_output" => ComputerToolCallOutputResource,
          "reasoning" => ReasoningItem,
+         "reasoning_deadline" => ReasoningDeadline,
+         "current_time_reminder" => CurrentTimeReminder,
+         "clock_call" => ClockCall,
+         "clock_call_output" => ClockCallOutput,
          "program" => Program,
          "program_output" => ProgramOutput,
          "tool_search_call" => ToolSearchCall,
@@ -125,8 +146,6 @@ defmodule OctridevOpenai.Models.OutputItem do
          "compaction" => CompactionBody,
          "image_generation_call" => ImageGenToolCall,
          "code_interpreter_call" => CodeInterpreterToolCall,
-         "local_shell_call" => LocalShellToolCall,
-         "local_shell_call_output" => LocalShellToolCallOutput,
          "shell_call" => FunctionShellCall,
          "shell_call_output" => FunctionShellCallOutput,
          "apply_patch_call" => ApplyPatchToolCall,
@@ -136,7 +155,12 @@ defmodule OctridevOpenai.Models.OutputItem do
          "mcp_approval_request" => MCPApprovalRequest,
          "mcp_approval_response" => MCPApprovalResponseResource,
          "custom_tool_call" => CustomToolCall,
-         "custom_tool_call_output" => CustomToolCallOutputResource
+         "custom_tool_call_output" => CustomToolCallOutputResource,
+         "video_metadata_call" => VideoMetadataCall,
+         "video_metadata_call_output" => VideoMetadataCallOutput,
+         "video_read_call" => VideoReadCall,
+         "video_read_call_output" => VideoReadCallOutput,
+         "configuration_update" => ResponseConfigurationUpdate
        },
        open: true
      ]}

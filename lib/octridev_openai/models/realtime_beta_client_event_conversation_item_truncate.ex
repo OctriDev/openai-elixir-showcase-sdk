@@ -31,14 +31,14 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventConversationItemTruncate 
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"conversation.item.truncate" | String.t(),
+          type: :"conversation.item.truncate",
           item_id: String.t(),
           content_index: integer(),
           audio_end_ms: integer()
         }
 
-  @enforce_keys [:type, :item_id, :content_index, :audio_end_ms]
-  defstruct [:event_id, :type, :item_id, :content_index, :audio_end_ms]
+  @enforce_keys [:item_id, :content_index, :audio_end_ms]
+  defstruct [:event_id, :item_id, :content_index, :audio_end_ms, type: :"conversation.item.truncate"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -47,7 +47,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventConversationItemTruncate 
   defp fields do
     [
       event_id: [type: :string],
-      type: [type: {:enum, :open, [:"conversation.item.truncate"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.truncate"]},
+        default: :"conversation.item.truncate",
+        required: true
+      ],
       item_id: [type: :string, required: true],
       content_index: [type: :integer, required: true],
       audio_end_ms: [type: :integer, required: true]

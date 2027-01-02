@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionScoreLevelParam do
-  @moduledoc """
-  The live decision score level param object of the API.
-
-  ## Fields
-
-    * `:label`
-    * `:description`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

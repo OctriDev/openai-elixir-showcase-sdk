@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.FineTuneDPOMethod do
-  @moduledoc """
-  Configuration for the DPO fine-tuning method.
-
-  ## Fields
-
-    * `:hyperparameters`
-  """
+  @moduledoc "Configuration for the DPO fine-tuning method."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FineTuneDPOHyperparameters

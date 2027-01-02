@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateVectorStoreFileBatchRequest do
   @moduledoc """
-  The create vector store file batch request object of the API.
-
   ## Fields
 
     * `:file_ids` - A list of

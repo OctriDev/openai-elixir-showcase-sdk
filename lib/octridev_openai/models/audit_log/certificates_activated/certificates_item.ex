@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AuditLog.CertificatesActivated.CertificatesItem do
   @moduledoc """
-  The certificates item object of the API.
-
   ## Fields
 
     * `:id` - The certificate ID.

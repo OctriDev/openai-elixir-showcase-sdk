@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaUrlCitationParam do
   @moduledoc """
-  The beta url citation param object of the API.
-
   ## Fields
 
     * `:type` - The citation type. Always `url_citation`.

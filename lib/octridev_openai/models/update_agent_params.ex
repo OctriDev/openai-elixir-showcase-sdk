@@ -7,6 +7,8 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
 
   ## Fields
 
+    * `:experimental` - Experimental settings to merge by key. Omitted settings keep their
+      current values.
     * `:model` - The model to use for the agent. The requested model name is preserved.
     * `:reasoning` - Configuration for model reasoning. Omit to keep the current settings;
       pass `null` to reset to the model's default effort.
@@ -15,6 +17,12 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
     * `:instructions` - Additional instructions appended to the agent's default base
       instructions. Omit to leave unchanged.
     * `:multi_agent` - Configuration for creating and coordinating subagents.
+    * `:compaction` - Context compaction settings.
+    * `:default_environment` - Change the default environment for future sessions. Omit to keep it or
+      pass null to remove it. With the same environment type, omitted or null
+      fields keep their saved values. Each supplied value replaces the whole
+      field. Supplying `env` replaces even the variables hidden by GET.
+      Changing the type replaces the whole environment.
     * `:metadata` - Replaces all metadata. Omit to leave unchanged, or pass null or {} to
       clear it. Up to 16 string key-value pairs, with keys up to 64 and values
       up to 512 characters.
@@ -27,6 +35,9 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AgentEnvironmentParam,
+    CompactionParam,
+    ExperimentalConfigOverridesParam,
     MultiAgentConfigCurrentParam,
     PersistedAgentToolConfigParam,
     ReasoningParam,
@@ -35,12 +46,15 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
   }
 
   @type t :: %__MODULE__{
+          experimental: ExperimentalConfigOverridesParam.t() | nil,
           model: String.t() | nil,
           reasoning: ReasoningParam.t() | nil | :not_given,
           text: TextParam.t() | nil | :not_given,
           service_tier: ServiceTierParam.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
           multi_agent: MultiAgentConfigCurrentParam.t() | nil | :not_given,
+          compaction: CompactionParam.t() | nil | :not_given,
+          default_environment: AgentEnvironmentParam.t() | nil | :not_given,
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given,
           name: String.t() | nil | :not_given,
           tools: [PersistedAgentToolConfigParam.t()] | nil | :not_given
@@ -48,24 +62,30 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:experimental) => ExperimentalConfigOverridesParam.t() | ExperimentalConfigOverridesParam.params(),
           optional(:model) => String.t(),
           optional(:reasoning) => ReasoningParam.t() | ReasoningParam.params() | nil,
           optional(:text) => TextParam.t() | TextParam.params() | nil,
           optional(:service_tier) => ServiceTierParam.t() | nil,
           optional(:instructions) => String.t() | nil,
           optional(:multi_agent) => MultiAgentConfigCurrentParam.t() | MultiAgentConfigCurrentParam.params() | nil,
+          optional(:compaction) => CompactionParam.t() | CompactionParam.params() | nil,
+          optional(:default_environment) => AgentEnvironmentParam.t() | nil,
           optional(:metadata) => %{optional(String.t() | atom()) => String.t()} | nil,
           optional(:name) => String.t() | nil,
           optional(:tools) => [PersistedAgentToolConfigParam.t()] | nil
         }
 
   defstruct [
+    :experimental,
     :model,
     reasoning: :not_given,
     text: :not_given,
     service_tier: :not_given,
     instructions: :not_given,
     multi_agent: :not_given,
+    compaction: :not_given,
+    default_environment: :not_given,
     metadata: :not_given,
     name: :not_given,
     tools: :not_given
@@ -77,12 +97,15 @@ defmodule OctridevOpenai.Models.UpdateAgentParams do
 
   defp fields do
     [
+      experimental: [type: ExperimentalConfigOverridesParam],
       model: [type: :string, max_length: 1_048_576],
       reasoning: [type: {:nullable, ReasoningParam}],
       text: [type: {:nullable, TextParam}],
       service_tier: [type: {:nullable, ServiceTierParam}],
       instructions: [type: {:nullable, :string}, max_length: 1_048_576],
       multi_agent: [type: {:nullable, MultiAgentConfigCurrentParam}],
+      compaction: [type: {:nullable, CompactionParam}],
+      default_environment: [type: {:nullable, AgentEnvironmentParam}],
       metadata: [type: {:nullable, {:map, {:constrained, :string, [max_length: 512]}}}],
       name: [type: {:nullable, :string}, max_length: 128],
       tools: [type: {:nullable, {:list, PersistedAgentToolConfigParam}}, max_items: 2000]

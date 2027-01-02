@@ -20,14 +20,14 @@ defmodule OctridevOpenai.Models.WebhookAgentEnvironmentExpired do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :event | String.t(),
+          object: :event,
           created_at: integer(),
-          type: :"agent.environment.expired" | String.t(),
+          type: :"agent.environment.expired",
           data: AgentEnvironmentEvent.t()
         }
 
-  @enforce_keys [:id, :object, :created_at, :type, :data]
-  defstruct [:id, :object, :created_at, :type, :data]
+  @enforce_keys [:id, :created_at, :data]
+  defstruct [:id, :created_at, :data, object: :event, type: :"agent.environment.expired"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,9 +36,13 @@ defmodule OctridevOpenai.Models.WebhookAgentEnvironmentExpired do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:event]}, required: true],
+      object: [type: {:enum, :strict, [:event]}, default: :event, required: true],
       created_at: [type: :integer, required: true],
-      type: [type: {:enum, :open, [:"agent.environment.expired"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"agent.environment.expired"]},
+        default: :"agent.environment.expired",
+        required: true
+      ],
       data: [type: AgentEnvironmentEvent, required: true]
     ]
   end

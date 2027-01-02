@@ -14,7 +14,7 @@ defmodule OctridevOpenai.Client do
     * `:api_key_auth` - the bearer token, or a function that returns the current one
     * `:admin_api_key_auth` - the bearer token, or a function that returns the current one
     * `:base_url` - the server to call, `https://api.openai.com/v1` by default
-    * `:timeout` - how long one attempt may take, in milliseconds, or `:infinity`; 30_000
+    * `:timeout` - how long one attempt may take, in milliseconds, or `:infinity`; 600_000
       by default. For a stream, how long the response may take to start
     * `:idle_timeout` - how long a stream may stay silent once it has started; `:infinity` by
       default, because many APIs say nothing for minutes
@@ -39,7 +39,7 @@ defmodule OctridevOpenai.Client do
     max_attempts: 3,
     statuses: [408, 425, 429, 500, 502, 503, 504],
     backoff: 500,
-    max_backoff: 8000
+    max_backoff: 60_000
   ]
   @default_idempotency [
     enabled: true,
@@ -132,7 +132,7 @@ defmodule OctridevOpenai.Client do
     :on_response,
     credentials: %{},
     headers: [],
-    timeout: 30_000,
+    timeout: 600_000,
     idle_timeout: :infinity,
     retry: %{},
     idempotency: %{},
@@ -145,26 +145,27 @@ defmodule OctridevOpenai.Client do
   @doc false
   @spec new([option()]) :: t()
   def new(options) do
-    {credentials, options} = Keyword.split(options, @credentials)
+    known = [
+      :on_response,
+      base_url: nil,
+      headers: [],
+      timeout: 600_000,
+      idle_timeout: :infinity,
+      retry: [],
+      idempotency: [],
+      logging: [],
+      middleware: [],
+      http_client: OctridevOpenai.HTTP.Req
+    ]
 
-    options =
-      validate!(options, [
-        :on_response,
-        base_url: nil,
-        headers: [],
-        timeout: 30_000,
-        idle_timeout: :infinity,
-        retry: [],
-        idempotency: [],
-        logging: [],
-        middleware: [],
-        http_client: OctridevOpenai.HTTP.Req
-      ])
+    options = validate!(options, @credentials ++ known)
+    given = for {name, value} <- Keyword.take(options, @credentials), value != nil, into: %{}, do: {name, value}
+    headers = headers(options[:headers])
 
     %__MODULE__{
       base_url: base_url(options[:base_url]),
-      credentials: for({name, value} <- credentials, value != nil, into: %{}, do: {name, value}),
-      headers: headers(options[:headers]),
+      credentials: credentials(given, headers),
+      headers: headers,
       timeout: options[:timeout],
       idle_timeout: options[:idle_timeout],
       retry: retry(options[:retry]),
@@ -174,6 +175,27 @@ defmodule OctridevOpenai.Client do
       on_response: options[:on_response],
       http_client: http_client(options[:http_client])
     }
+  end
+
+  # A caller that gives no credential at all gets the ones in the environment
+  # variables this API names.
+  defp credentials(given, headers) when given == %{} do
+    if Enum.any?(headers, fn {name, _value} -> name in ["authorization", "proxy-authorization"] end),
+      do: given,
+      else: Map.reject(environment(), fn {_name, value} -> value == nil end)
+  end
+
+  defp credentials(given, _headers), do: given
+
+  defp environment do
+    %{
+      api_key_auth: variable("OPENAI_API_KEY"),
+      admin_api_key_auth: variable("OPENAI_ADMIN_KEY")
+    }
+  end
+
+  defp variable(name) do
+    with "" <- System.get_env(name), do: nil
   end
 
   @doc false

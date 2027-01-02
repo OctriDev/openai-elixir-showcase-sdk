@@ -23,12 +23,12 @@ defmodule OctridevOpenai.Models.WebhookLiveTransportIncoming do
           created_at: integer(),
           id: String.t(),
           data: Data.t(),
-          object: :event | String.t() | nil,
-          type: :"live.transport.incoming" | String.t()
+          object: :event | nil,
+          type: :"live.transport.incoming"
         }
 
-  @enforce_keys [:created_at, :id, :data, :type]
-  defstruct [:created_at, :id, :data, :object, :type]
+  @enforce_keys [:created_at, :id, :data]
+  defstruct [:created_at, :id, :data, object: :event, type: :"live.transport.incoming"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,8 +39,8 @@ defmodule OctridevOpenai.Models.WebhookLiveTransportIncoming do
       created_at: [type: :integer, required: true],
       id: [type: :string, required: true],
       data: [type: Data, required: true],
-      object: [type: {:enum, :open, [:event]}],
-      type: [type: {:enum, :open, [:"live.transport.incoming"]}, required: true]
+      object: [type: {:enum, :strict, [:event]}, default: :event],
+      type: [type: {:enum, :strict, [:"live.transport.incoming"]}, default: :"live.transport.incoming", required: true]
     ]
   end
 

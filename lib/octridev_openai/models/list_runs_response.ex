@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ListRunsResponse do
-  @moduledoc """
-  The list runs response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-    * `:first_id`
-    * `:last_id`
-    * `:has_more`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RunObject
 

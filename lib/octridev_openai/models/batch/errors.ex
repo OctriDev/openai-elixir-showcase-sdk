@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.Batch.Errors do
   @moduledoc """
-  The errors object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always `list`.

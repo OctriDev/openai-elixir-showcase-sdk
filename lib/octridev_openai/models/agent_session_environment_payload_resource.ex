@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AgentSessionEnvironmentPayloadResource do
   @moduledoc """
-  The agent session environment payload resource object of the API.
-
   ## Fields
 
     * `:id` - The ID of the session.

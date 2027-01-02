@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChoiceOptionParam do
-  @moduledoc """
-  The choice option param object of the API.
-
-  ## Fields
-
-    * `:value`
-    * `:description`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ChoiceValueParam
 

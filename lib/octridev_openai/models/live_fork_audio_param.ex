@@ -5,10 +5,6 @@ defmodule OctridevOpenai.Models.LiveForkAudioParam do
   @moduledoc """
   Audio format for the new WebSocket connection to a forked Live session. The
   stored voice is preserved.
-
-  ## Fields
-
-    * `:format`
   """
 
   alias OctridevOpenai.Internal.Codec

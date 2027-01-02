@@ -11,9 +11,12 @@ defmodule OctridevOpenai.Models.AgentToolResource do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AgentToolResourceAutomations,
     AgentToolResourceComputerUse,
     AgentToolResourceFunction,
+    AgentToolResourceHistory,
     AgentToolResourceMcp,
+    AgentToolResourceMemory,
     AgentToolResourceProgrammaticToolCalling,
     AgentToolResourceWebSearch
   }
@@ -24,6 +27,9 @@ defmodule OctridevOpenai.Models.AgentToolResource do
           | AgentToolResourceMcp.t()
           | AgentToolResourceWebSearch.t()
           | AgentToolResourceComputerUse.t()
+          | AgentToolResourceAutomations.t()
+          | AgentToolResourceMemory.t()
+          | AgentToolResourceHistory.t()
           | map()
 
   @doc false
@@ -35,7 +41,10 @@ defmodule OctridevOpenai.Models.AgentToolResource do
        AgentToolResourceProgrammaticToolCalling,
        AgentToolResourceMcp,
        AgentToolResourceWebSearch,
-       AgentToolResourceComputerUse
+       AgentToolResourceComputerUse,
+       AgentToolResourceAutomations,
+       AgentToolResourceMemory,
+       AgentToolResourceHistory
      ],
      [
        tag: "type",
@@ -44,7 +53,10 @@ defmodule OctridevOpenai.Models.AgentToolResource do
          "programmatic_tool_calling" => AgentToolResourceProgrammaticToolCalling,
          "mcp" => AgentToolResourceMcp,
          "web_search" => AgentToolResourceWebSearch,
-         "computer_use" => AgentToolResourceComputerUse
+         "computer_use" => AgentToolResourceComputerUse,
+         "automations" => AgentToolResourceAutomations,
+         "memory" => AgentToolResourceMemory,
+         "history" => AgentToolResourceHistory
        },
        open: true
      ]}

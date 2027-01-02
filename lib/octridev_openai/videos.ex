@@ -70,7 +70,7 @@ defmodule OctridevOpenai.Videos do
     )
     |> Operation.body_variant(params, opts[:content_type], [], [
       {"application/json", :json, :structured, CreateVideoJsonBody, []},
-      {"multipart/form-data", :multipart, :structured, CreateVideoMultipartBody, []}
+      {"multipart/form-data", :multipart, :structured, CreateVideoMultipartBody, [files: ["input_reference"]]}
     ])
     |> Operation.run(client, {:json, VideoResource}, opts[:request_options])
   end
@@ -151,9 +151,9 @@ defmodule OctridevOpenai.Videos do
   end
 
   @doc """
-  Creates a character from an uploaded video. Send the video in `video` and
-  provide a `name` of 1 to 80 characters. This operation is closing down and
-  will be removed on a date not specified in the API definition.
+  Creates a character from an uploaded video. Send the video and a `name` in a
+  multipart form request; `name` must be 1 to 80 characters. This operation is
+  deprecated.
 
   Create a character from an uploaded video.
 
@@ -166,7 +166,7 @@ defmodule OctridevOpenai.Videos do
 
       {:ok, video_character_resource} =
         OctridevOpenai.Videos.create_character(client, %{
-          video: OctridevOpenai.Upload.from_path("report.pdf"),
+          video: OctridevOpenai.Upload.from_path("video.mp4"),
           name: "Example Name"
         })
   """
@@ -202,9 +202,9 @@ defmodule OctridevOpenai.Videos do
   end
 
   @doc """
-  Retrieves metadata for a video character. Use `character_id` to identify the
-  character whose details you need. This operation is closing down and will be
-  removed on a date not specified in the API definition.
+  Retrieves the metadata for a video character. Use `character_id` to identify
+  the character; the response includes its identifier, name, and creation time.
+  This operation is deprecated.
 
   Fetch a character.
 
@@ -284,7 +284,7 @@ defmodule OctridevOpenai.Videos do
     )
     |> Operation.body_variant(params, opts[:content_type], [], [
       {"application/json", :json, :structured, CreateVideoEditJsonBody, []},
-      {"multipart/form-data", :multipart, :structured, CreateVideoEditMultipartBody, []}
+      {"multipart/form-data", :multipart, :structured, CreateVideoEditMultipartBody, [files: ["video"]]}
     ])
     |> Operation.run(client, {:json, VideoResource}, opts[:request_options])
   end
@@ -308,10 +308,10 @@ defmodule OctridevOpenai.Videos do
   @type create_extend_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates an extension of a completed video and returns a video generation job.
-  Provide the source video, an updated `prompt`, and `seconds` set to an
-  accepted duration. This operation is closing down and will be removed on a
-  date not specified in the API definition.
+  Creates an extension of a completed video. Supply the source `video`, a
+  `prompt` of 1 to 32,000 characters, and `seconds` set to an accepted duration.
+  The response includes a video job; use GET /videos/{video_id} to retrieve its
+  latest metadata.
 
   Create an extension of a completed video.
 
@@ -359,7 +359,7 @@ defmodule OctridevOpenai.Videos do
     )
     |> Operation.body_variant(params, opts[:content_type], [], [
       {"application/json", :json, :structured, CreateVideoExtendJsonBody, []},
-      {"multipart/form-data", :multipart, :structured, CreateVideoExtendMultipartBody, []}
+      {"multipart/form-data", :multipart, :structured, CreateVideoExtendMultipartBody, [files: ["video"]]}
     ])
     |> Operation.run(client, {:json, VideoResource}, opts[:request_options])
   end
@@ -381,8 +381,8 @@ defmodule OctridevOpenai.Videos do
 
   @doc """
   Retrieves the latest metadata for a generated video. Use `video_id` to
-  identify the video job and check its current status, progress, and other job
-  details.
+  identify the video and inspect its current status, progress, and other job
+  details. This operation is deprecated.
 
   Fetch the latest metadata for a generated video.
 
@@ -463,7 +463,7 @@ defmodule OctridevOpenai.Videos do
 
     * `:variant` - Which downloadable asset to return. Defaults to the MP4 video.
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
@@ -471,7 +471,7 @@ defmodule OctridevOpenai.Videos do
       {:ok, data} = OctridevOpenai.Videos.retrieve_content(client, "video_123")
       {:ok, _file} =
         OctridevOpenai.Videos.retrieve_content(client, "video_123",
-          into: File.stream!("report.pdf")
+          into: File.stream!("download.bin")
         )
   """
   @deprecated "The API marks this operation as deprecated"

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectUserCreateRequest do
   @moduledoc """
-  The project user create request object of the API.
-
   ## Fields
 
     * `:user_id` - The ID of the user.

@@ -3,25 +3,54 @@
 
 defmodule OctridevOpenai.Models.LiveMCPToolInputParam do
   @moduledoc """
-  The live mcptool input param object of the API.
-
   ## Fields
 
     * `:type`
+    * `:server_label` - A label used to identify the MCP server.
+    * `:server_url`
+    * `:server_description`
+    * `:allowed_tools`
+    * `:require_approval`
+    * `:connector_id`
+    * `:tunnel_id`
+    * `:allowed_callers` - The tool invocation context(s).
+    * `:defer_loading`
   """
 
   alias OctridevOpenai.Internal.Codec
 
+  alias OctridevOpenai.Models.{
+    LiveCallableToolAllowedCaller,
+    LiveMCPRequireApprovalApiEnum,
+    LiveMCPRequireApprovalFilterParam,
+    LiveMCPToolFilterParam
+  }
+
   @type t :: %__MODULE__{
-          type: :mcp
+          type: :mcp,
+          server_label: String.t() | nil,
+          server_url: String.t() | nil,
+          server_description: String.t() | nil,
+          allowed_tools: [String.t()] | LiveMCPToolFilterParam.t() | term() | nil,
+          require_approval: LiveMCPRequireApprovalFilterParam.t() | LiveMCPRequireApprovalApiEnum.t() | term() | nil,
+          connector_id: String.t() | nil,
+          tunnel_id: String.t() | nil,
+          allowed_callers: [LiveCallableToolAllowedCaller.t()] | nil,
+          defer_loading: boolean() | nil
         }
 
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:type) => :mcp
-        }
-
-  defstruct type: :mcp
+  defstruct [
+    :server_label,
+    :server_url,
+    :server_description,
+    :allowed_tools,
+    :require_approval,
+    :connector_id,
+    :tunnel_id,
+    :allowed_callers,
+    :defer_loading,
+    type: :mcp
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +58,18 @@ defmodule OctridevOpenai.Models.LiveMCPToolInputParam do
 
   defp fields do
     [
-      type: [type: {:enum, :strict, [:mcp]}, default: :mcp, required: true]
+      type: [type: {:enum, :strict, [:mcp]}, default: :mcp, required: true],
+      server_label: [type: :string, max_length: 128, pattern: ~r/^[A-Za-z][A-Za-z0-9_-]*\z/u],
+      server_url: [type: {:nullable, :string}, format: :uri],
+      server_description: [type: {:nullable, :string}],
+      allowed_tools: [type: {:nullable, {:union, [{:list, :string}, LiveMCPToolFilterParam], []}}],
+      require_approval: [
+        type: {:nullable, {:union, [LiveMCPRequireApprovalFilterParam, LiveMCPRequireApprovalApiEnum], []}}
+      ],
+      connector_id: [type: {:nullable, :string}],
+      tunnel_id: [type: {:nullable, :string}, pattern: ~r/^tunnel_[a-z0-9]{32}\z/u],
+      allowed_callers: [type: {:nullable, {:list, LiveCallableToolAllowedCaller}}, min_items: 1],
+      defer_loading: [type: {:nullable, :boolean}]
     ]
   end
 

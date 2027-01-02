@@ -21,10 +21,12 @@ defmodule OctridevOpenai.Models.BetaWebSearchTool do
       the relevant location fields.
     * `:search_context_size` - High level guidance for the amount of context window space to use for
       the search. One of `low`, `medium`, or `high`. `medium` is the default.
+    * `:search_content_types`
+    * `:image_settings`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.BetaWebSearchApproximateLocation
+  alias OctridevOpenai.Models.{BetaSearchContentType, BetaWebSearchApproximateLocation, BetaWebSearchImageSettingsParam}
   alias OctridevOpenai.Models.BetaWebSearchTool.Filters
 
   @type t :: %__MODULE__{
@@ -33,6 +35,8 @@ defmodule OctridevOpenai.Models.BetaWebSearchTool do
           filters: Filters.t() | nil | :not_given,
           user_location: BetaWebSearchApproximateLocation.t() | nil | :not_given,
           search_context_size: :low | :medium | :high | String.t() | nil,
+          search_content_types: [BetaSearchContentType.t()] | nil,
+          image_settings: BetaWebSearchImageSettingsParam.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -43,7 +47,9 @@ defmodule OctridevOpenai.Models.BetaWebSearchTool do
           optional(:filters) => Filters.t() | Filters.params() | nil,
           optional(:user_location) =>
             BetaWebSearchApproximateLocation.t() | BetaWebSearchApproximateLocation.params() | nil,
-          optional(:search_context_size) => :low | :medium | :high | String.t()
+          optional(:search_context_size) => :low | :medium | :high | String.t(),
+          optional(:search_content_types) => [BetaSearchContentType.t()],
+          optional(:image_settings) => BetaWebSearchImageSettingsParam.t() | BetaWebSearchImageSettingsParam.params()
         }
 
   @enforce_keys [:type]
@@ -52,6 +58,8 @@ defmodule OctridevOpenai.Models.BetaWebSearchTool do
     :type,
     :external_web_access,
     :search_context_size,
+    :search_content_types,
+    :image_settings,
     filters: :not_given,
     user_location: :not_given,
     additional_properties: %{}
@@ -67,7 +75,9 @@ defmodule OctridevOpenai.Models.BetaWebSearchTool do
       external_web_access: [type: :boolean],
       filters: [type: {:nullable, Filters}],
       user_location: [type: {:nullable, BetaWebSearchApproximateLocation}],
-      search_context_size: [type: {:enum, :open, [:low, :medium, :high]}]
+      search_context_size: [type: {:enum, :open, [:low, :medium, :high]}],
+      search_content_types: [type: {:list, BetaSearchContentType}, min_items: 1],
+      image_settings: [type: BetaWebSearchImageSettingsParam]
     ]
   end
 

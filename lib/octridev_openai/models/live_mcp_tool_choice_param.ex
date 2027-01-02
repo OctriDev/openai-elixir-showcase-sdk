@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveMCPToolChoiceParam do
   @moduledoc """
-  The live mcptool choice param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `mcp`.

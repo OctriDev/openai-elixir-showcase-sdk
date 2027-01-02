@@ -4,7 +4,7 @@
 
 The OpenAI REST API. Please see https://platform.openai.com/docs/api-reference for more details.
 
-> Package `octridev_openai` · Version `2.3.0` · 360 operations
+> Package `octridev_openai` · Version `2.3.0` · 437 operations
 
 ## Installation
 
@@ -13,7 +13,7 @@ Add `:octridev_openai` to the dependencies in `mix.exs`, then run `mix deps.get`
 ```elixir
 def deps do
   [
-    {:octridev_openai, "~> 2.3"}
+    {:octridev_openai, github: "OctriDev/openai-elixir-showcase-sdk"}
   ]
 end
 ```
@@ -120,10 +120,10 @@ The connection closes as soon as you stop reading. An error is raised where you 
 A file on disk is read while it is sent. Its name and media type come from the path:
 
 ```elixir
-{:ok, transcription} =
+{:ok, result} =
   OctridevOpenai.Audio.create_transcription(client, %{
-    file: OctridevOpenai.Upload.from_path("report.pdf"),
-    model: "gpt-4o-transcribe"
+    file: OctridevOpenai.Upload.from_path("audio.mp3"),
+    model: "gpt-transcribe"
   })
 ```
 
@@ -135,15 +135,34 @@ A file is returned as a binary. To keep a large one out of memory, say where to 
 
 ```elixir
 {:ok, data} =
-  OctridevOpenai.Audio.create_speech(client, %{model: "model", input: "input", voice: "ash"})
+  OctridevOpenai.Audio.create_speech(client, %{
+    model: "gpt-4o-mini-tts",
+    input: "input",
+    voice: "ash"
+  })
 
 {:ok, _file} =
-  OctridevOpenai.Audio.create_speech(client, %{model: "model", input: "input", voice: "ash"},
-    into: File.stream!("report.pdf")
+  OctridevOpenai.Audio.create_speech(
+    client,
+    %{model: "gpt-4o-mini-tts", input: "input", voice: "ash"},
+    into: File.stream!("download.bin")
   )
 ```
 
 `:into` takes any `Collectable`. The timeout then limits the wait for each piece, and not the whole download.
+
+## Webhooks
+
+Check that a delivery comes from the API and decode it in one step. Pass the raw body, as it was before a JSON parser read it:
+
+```elixir
+case OctridevOpenai.Webhooks.unwrap(raw_body, conn.req_headers, secret) do
+  {:ok, %OctridevOpenai.UnknownWebhookEvent{}} -> :ignored
+  {:error, %OctridevOpenai.WebhookVerificationError{}} -> :rejected
+end
+```
+
+In Phoenix, a `:body_reader` for `Plug.Parsers` keeps the raw body.
 
 ## Authentication
 
@@ -153,6 +172,8 @@ Pass the credential your account uses. A token can also be a function without ar
 | --- | --- |
 | `:api_key_auth` | The bearer token, or a function that returns the current one |
 | `:admin_api_key_auth` | The bearer token, or a function that returns the current one |
+
+A client that is given no credential at all reads `OPENAI_API_KEY`, or `OPENAI_ADMIN_KEY` from the environment when it is made.
 
 ## Configuration
 
@@ -169,8 +190,8 @@ OctridevOpenai.ModelsAPI.list(client, request_options: [timeout: 60_000])
 ```
 
 * Requests go to `https://api.openai.com/v1`. Change it with `:base_url`.
-* An attempt may take 30 seconds.
-* A failed request is tried up to 3 times, on connection errors and on the statuses 408, 425, 429, 500, 502, 503, 504. A `POST` or `PATCH` is repeated only on 429 and 503, when the API did not process it.
+* An attempt may take 600 seconds.
+* A failed request is tried up to 3 times, on connection errors and on the statuses 408, 425, 429, 500, 502, 503, 504. A `POST` or `PATCH` is repeated only on 429 and 503, when the API did not process it, or when the operation takes an idempotency key and the request has one. A `Retry-After` header is waited for up to 60 seconds; when the API asks for more, the error comes at once.
 * `POST` and `PATCH` requests carry an `Idempotency-Key` header, the same one on every attempt.
 
 `OctridevOpenai.Client` lists every option, with middleware and custom HTTP clients.
@@ -203,8 +224,32 @@ end)
 
 Every call emits `[:octridev_openai, :request, :start]`, `:stop` and `:exception` events through [`:telemetry`](https://hexdocs.pm/telemetry). The metadata has the operation, method, path template, status and number of attempts, and the `error` of a call that failed.
 
+## Command-line client
+
+The package also holds `octridev-openai-cli`, with a command for each operation. Install it with Mix, which puts it in `~/.mix/escripts`:
+
+```sh
+mix escript.install hex octridev_openai
+export OCTRIDEV_OPENAI_AUTH='{"apiKeyAuth":"..."}'
+octridev-openai-cli --help
+octridev-openai-cli list-assistants
+octridev-openai-cli list-assistants --all-pages | head
+```
+
+Flags have the types of the API. An object is JSON, a list is a flag given several times, `null` clears a field that may be null, and `-` reads a file or a JSON value from standard input. Results go to standard output as JSON, and the items of a stream or of every page as they arrive, one a line. Problems go to standard error.
+
+| Exit status | Meaning |
+| --- | --- |
+| 0 | The call succeeded. |
+| 1 | The API refused the call, or could not be reached. |
+| 2 | The command was not used right. Nothing was sent. |
+
+`OCTRIDEV_OPENAI_BASE_URL` sends the commands to another server. `octridev-openai-cli --help` lists the variables a credential can come from. From a checkout, `mix escript.build` writes the tool to the current folder. Using the package as a library never starts it.
+
 ## Links
 
+* [Source](https://github.com/OctriDev/openai-elixir-showcase-sdk)
+* [Issues](https://github.com/OctriDev/openai-elixir-showcase-sdk/issues)
 * [Support](https://help.openai.com/)
 * [Terms of service](https://openai.com/policies/terms-of-use)
 

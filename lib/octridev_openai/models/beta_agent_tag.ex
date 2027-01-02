@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaAgentTag do
   @moduledoc """
-  The beta agent tag object of the API.
-
   ## Fields
 
     * `:agent_name` - The canonical name of the agent that produced this item.

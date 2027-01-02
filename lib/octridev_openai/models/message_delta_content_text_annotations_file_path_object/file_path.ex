@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.MessageDeltaContentTextAnnotationsFilePathObject.FilePath do
   @moduledoc """
-  The file path object of the API.
-
   ## Fields
 
     * `:file_id` - The ID of the file that was generated.

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaAccessProgramsBody do
   @moduledoc """
-  The beta access programs body object of the API.
-
   ## Fields
 
     * `:cyber` - The effective Cyber access program used for this response.

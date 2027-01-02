@@ -26,7 +26,8 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest do
       `marin`, and `cedar`. You may also provide a custom voice object with an
       `id`, for example `{ "id": "voice_1234" }`. Voice cannot be changed
       during the session once the model has responded with audio at least
-      once. Custom voices must be created from audio samples.
+      once. Custom voices must be created from audio samples. Voices created
+      from text prompts are supported only in Live.
     * `:input_audio_format` - The format of input audio. Options are `pcm16`, `g711_ulaw`, or
       `g711_alaw`.
     * `:output_audio_format` - The format of output audio. Options are `pcm16`, `g711_ulaw`, or
@@ -53,7 +54,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest do
       output tokens, or `inf` for the maximum available tokens for a given
       model. Defaults to `inf`.
     * `:truncation`
-    * `:prompt`
+    * `:prompt` - Deprecated.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -80,7 +81,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest do
           tools: [ToolsItem.t()] | nil,
           tool_choice: String.t() | nil,
           temperature: number() | nil,
-          max_response_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_response_output_tokens: integer() | :inf | term() | nil,
           truncation: RealtimeTruncation.t() | nil,
           prompt: Prompt.t() | nil | :not_given
         }
@@ -100,7 +101,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest do
           optional(:tools) => [ToolsItem.t() | ToolsItem.params()],
           optional(:tool_choice) => String.t(),
           optional(:temperature) => number(),
-          optional(:max_response_output_tokens) => integer() | :inf | String.t(),
+          optional(:max_response_output_tokens) => integer() | :inf,
           optional(:truncation) => RealtimeTruncation.t(),
           optional(:prompt) => Prompt.t() | Prompt.params() | nil
         }
@@ -144,7 +145,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequest do
       tools: [type: {:list, ToolsItem}],
       tool_choice: [type: :string],
       temperature: [type: :number],
-      max_response_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}],
+      max_response_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}],
       truncation: [type: RealtimeTruncation],
       prompt: [type: {:nullable, Prompt}]
     ]

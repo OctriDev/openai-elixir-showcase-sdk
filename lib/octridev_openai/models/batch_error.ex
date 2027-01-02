@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BatchError do
   @moduledoc """
-  The batch error object of the API.
-
   ## Fields
 
     * `:code` - An error code identifying the error type.

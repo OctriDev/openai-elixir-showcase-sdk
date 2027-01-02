@@ -3,11 +3,14 @@
 
 defmodule OctridevOpenai.Models.ModelIdsCompaction do
   @moduledoc """
-  Model ID used to generate the response, like `gpt-6-astra`. OpenAI offers a
+  Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a
   wide range of models with different capabilities, performance characteristics,
   and price points. Refer to the [model
   guide](https://developers.openai.com/api/docs/models) to browse and compare
   available models.
+
+  For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an
+  explicit model ID approved for your project.
 
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.

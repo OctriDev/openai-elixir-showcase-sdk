@@ -3,12 +3,11 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionInputImageParam do
   @moduledoc """
-  The live decision input image param object of the API.
-
   ## Fields
 
-    * `:type` - The type of the input item. Always `input_image`.
-    * `:image_url` - An inline image encoded as a data URL.
+    * `:type`
+    * `:image_url` - A base64-encoded image data URL or a publicly accessible HTTP(S) image
+      URL.
     * `:detail`
   """
 
@@ -18,11 +17,18 @@ defmodule OctridevOpenai.Models.LiveDecisionInputImageParam do
   @type t :: %__MODULE__{
           type: :input_image,
           image_url: String.t(),
-          detail: LiveDetailEnum.t() | nil
+          detail: LiveDetailEnum.t() | nil | :not_given
+        }
+
+  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
+  @type params :: %{
+          optional(:type) => :input_image,
+          required(:image_url) => String.t(),
+          optional(:detail) => LiveDetailEnum.t() | nil
         }
 
   @enforce_keys [:image_url]
-  defstruct [:image_url, :detail, type: :input_image]
+  defstruct [:image_url, type: :input_image, detail: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +37,7 @@ defmodule OctridevOpenai.Models.LiveDecisionInputImageParam do
   defp fields do
     [
       type: [type: {:enum, :strict, [:input_image]}, default: :input_image, required: true],
-      image_url: [type: :string, required: true, max_length: 20_971_520, pattern: ~r/^data:/u],
+      image_url: [type: :string, required: true, max_length: 20_971_520, pattern: ~r/^(data:|https?:\/\/)/u],
       detail: [type: {:nullable, LiveDetailEnum}]
     ]
   end

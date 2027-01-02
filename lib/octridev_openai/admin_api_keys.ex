@@ -26,10 +26,9 @@ defmodule OctridevOpenai.AdminApiKeys do
         ]
 
   @doc """
-  Lists organization API keys, including keys associated with projects. Use
-  `after` to continue from a key ID and `order` to control creation-time
-  sorting. The response includes pagination metadata to help you determine
-  whether more keys are available.
+  Lists organization API keys, including their identifiers, owners, and redacted
+  values. Use `after` to continue from a key ID and `order` to sort by creation
+  time; the response includes pagination cursors and a `has_more` indicator.
 
   List organization API keys
 
@@ -83,9 +82,9 @@ defmodule OctridevOpenai.AdminApiKeys do
   end
 
   @doc """
-  Creates an organization admin API key. Provide a `name` and, optionally,
-  `expires_in_seconds` to set the key's lifetime. The response includes the key
-  value, which is returned only once when the key is created.
+  Creates an admin API key for an organization. Supply a `name` and optionally
+  set `expires_in_seconds` to control when the key expires; the response
+  includes the key value, which is returned only at creation.
 
   Create an organization admin API key
 
@@ -121,9 +120,9 @@ defmodule OctridevOpenai.AdminApiKeys do
   end
 
   @doc """
-  Retrieves details for an organization API key. Use `key_id` to identify the
-  key whose metadata you need. The response includes the redacted key value,
-  creation and expiration timestamps, last-use time, and owner details.
+  Retrieves details for a single organization API key, including its owner,
+  creation time, expiration, and redacted value. Supply `key_id` to select the
+  key.
 
   Retrieve a single organization API key
 
@@ -152,8 +151,7 @@ defmodule OctridevOpenai.AdminApiKeys do
 
   @doc """
   Deletes an organization admin API key. Use `key_id` to identify the key to
-  remove. The response confirms deletion with the key identifier and a `deleted`
-  flag.
+  remove; the authenticated user must have permission to perform this operation.
 
   Delete an organization admin API key
 

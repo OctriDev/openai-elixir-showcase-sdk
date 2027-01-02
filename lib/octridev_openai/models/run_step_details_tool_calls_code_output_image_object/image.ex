@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RunStepDetailsToolCallsCodeOutputImageObject.Image do
   @moduledoc """
-  The image object of the API.
-
   ## Fields
 
     * `:file_id` - The [file](https://developers.openai.com/api/reference/resources/files)

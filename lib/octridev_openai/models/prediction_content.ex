@@ -19,20 +19,20 @@ defmodule OctridevOpenai.Models.PredictionContent do
   alias OctridevOpenai.Models.ChatCompletionRequestMessageContentPartText
 
   @type t :: %__MODULE__{
-          type: :content | String.t(),
+          type: :content,
           content: String.t() | [ChatCompletionRequestMessageContentPartText.t()] | term()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :content | String.t(),
+          optional(:type) => :content,
           required(:content) =>
             String.t()
             | [ChatCompletionRequestMessageContentPartText.t() | ChatCompletionRequestMessageContentPartText.params()]
         }
 
-  @enforce_keys [:type, :content]
-  defstruct [:type, :content]
+  @enforce_keys [:content]
+  defstruct [:content, type: :content]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +40,7 @@ defmodule OctridevOpenai.Models.PredictionContent do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:content]}, required: true],
+      type: [type: {:enum, :strict, [:content]}, default: :content, required: true],
       content: [
         type:
           {:union, [:string, {:constrained, {:list, ChatCompletionRequestMessageContentPartText}, [min_items: 1]}], []},

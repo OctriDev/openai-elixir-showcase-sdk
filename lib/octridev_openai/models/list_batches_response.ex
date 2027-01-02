@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ListBatchesResponse do
-  @moduledoc """
-  The list batches response object of the API.
-
-  ## Fields
-
-    * `:data`
-    * `:first_id`
-    * `:last_id`
-    * `:has_more`
-    * `:object`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.Batch
 
@@ -22,13 +10,13 @@ defmodule OctridevOpenai.Models.ListBatchesResponse do
           first_id: String.t() | nil,
           last_id: String.t() | nil,
           has_more: boolean(),
-          object: :list | String.t(),
+          object: :list,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:data, :has_more, :object]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:data, :first_id, :last_id, :has_more, :object, additional_properties: %{}]
+  defstruct [:data, :first_id, :last_id, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +28,7 @@ defmodule OctridevOpenai.Models.ListBatchesResponse do
       first_id: [type: :string],
       last_id: [type: :string],
       has_more: [type: :boolean, required: true],
-      object: [type: {:enum, :open, [:list]}, required: true]
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true]
     ]
   end
 

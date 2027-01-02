@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.PublicTestEndpointBody do
   @moduledoc """
-  The public test endpoint body object of the API.
-
   ## Fields
 
     * `:event_type` - The event type to send as a sample delivery.

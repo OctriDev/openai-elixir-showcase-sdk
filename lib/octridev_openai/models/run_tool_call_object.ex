@@ -21,14 +21,14 @@ defmodule OctridevOpenai.Models.RunToolCallObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          type: :function | String.t(),
+          type: :function,
           function: Models.RunToolCallObject.Function.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :type, :function]
+  @enforce_keys [:id, :function]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :type, :function, additional_properties: %{}]
+  defstruct [:id, :function, type: :function, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.RunToolCallObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:function]}, required: true],
+      type: [type: {:enum, :strict, [:function]}, default: :function, required: true],
       function: [type: Models.RunToolCallObject.Function, required: true]
     ]
   end

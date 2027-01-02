@@ -31,18 +31,12 @@ defmodule OctridevOpenai.Models.AssistantsApiResponseFormatOption do
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{ResponseFormatJsonObject, ResponseFormatJsonSchema, ResponseFormatText}
 
-  @type t ::
-          :auto
-          | String.t()
-          | ResponseFormatText.t()
-          | ResponseFormatJsonObject.t()
-          | ResponseFormatJsonSchema.t()
-          | term()
+  @type t :: :auto | ResponseFormatText.t() | ResponseFormatJsonObject.t() | ResponseFormatJsonSchema.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [{:enum, :open, [:auto]}, ResponseFormatText, ResponseFormatJsonObject, ResponseFormatJsonSchema],
+    {:union, [{:enum, :strict, [:auto]}, ResponseFormatText, ResponseFormatJsonObject, ResponseFormatJsonSchema],
      [
        tag: "type",
        mapping: %{

@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.BetaResponseSteerRequiredInput.RequiredShellTool
   @moduledoc """
   Supply `output` using the shell tool call output input schema. Each output
   entry includes `stdout`, `stderr`, and `outcome`.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
   """
 
   alias OctridevOpenai.Internal.Codec

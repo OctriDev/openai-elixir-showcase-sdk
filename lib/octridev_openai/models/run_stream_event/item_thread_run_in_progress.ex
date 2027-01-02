@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunInProgress do
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) moves to an
   `in_progress` status.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

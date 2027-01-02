@@ -20,6 +20,12 @@ defmodule OctridevOpenai.Models.MultiAgentConfigResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
+  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
+  @type params :: %{
+          required(:enabled) => boolean(),
+          required(:max_concurrent_subagents) => integer() | nil
+        }
+
   @enforce_keys [:enabled, :max_concurrent_subagents]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [:enabled, :max_concurrent_subagents, additional_properties: %{}]

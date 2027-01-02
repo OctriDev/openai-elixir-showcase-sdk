@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ToolSearchOutputItemParam do
   @moduledoc """
-  The tool search output item param object of the API.
-
   ## Fields
 
     * `:id`

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateUploadRequest do
   @moduledoc """
-  The create upload request object of the API.
-
   ## Fields
 
     * `:filename` - The name of the file to upload.

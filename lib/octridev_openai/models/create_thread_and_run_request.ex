@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateThreadAndRunRequest do
   @moduledoc """
-  The create thread and run request object of the API.
-
   ## Fields
 
     * `:assistant_id` - The ID of the

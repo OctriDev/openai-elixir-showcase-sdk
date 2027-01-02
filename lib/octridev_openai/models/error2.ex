@@ -11,8 +11,9 @@ defmodule OctridevOpenai.Models.Error2 do
     * `:type`
     * `:param`
     * `:message` - A human-readable description of the error that was returned.
-    * `:headers` - The Retry-After and Retry-After-Ms headers returned with the original
-      error, if any.
+    * `:headers` - Headers returned with the original error. These can include Retry-After,
+      Retry-After-Ms, and, on opted-in deployments,
+      x-openai-inference-capacity-reason.
     * `:misalignment`
   """
 

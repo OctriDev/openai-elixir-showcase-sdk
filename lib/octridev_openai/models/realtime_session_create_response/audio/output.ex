@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateResponse.Audio.Output do
-  @moduledoc """
-  The output object of the API.
-
-  ## Fields
-
-    * `:format`
-    * `:voice`
-    * `:speed`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RealtimeAudioFormats
 

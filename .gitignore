@@ -6,3 +6,4 @@
 erl_crash.dump
 *.ez
 octridev_openai-*.tar
+/octridev-openai-cli

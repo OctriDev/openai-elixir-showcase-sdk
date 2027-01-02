@@ -10,8 +10,7 @@ defmodule OctridevOpenai.Models.CreateEvalCompletionsRunDataSource do
     * `:type` - The type of run data source. Always `completions`.
     * `:input_messages`
     * `:sampling_params`
-    * `:model` - The name of the model to use for generating completions (e.g.
-      "o3-mini").
+    * `:model` - The model to use to sample outputs with the Chat Completions API.
     * `:source`
   """
 

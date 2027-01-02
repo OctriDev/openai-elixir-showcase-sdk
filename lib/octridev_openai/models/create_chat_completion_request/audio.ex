@@ -13,7 +13,8 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest.Audio do
       `alloy`, `ash`, `ballad`, `coral`, `echo`, `fable`, `nova`, `onyx`,
       `sage`, `shimmer`, `marin`, and `cedar`. You may also provide a custom
       voice object with an `id`, for example `{ "id": "voice_1234" }`. Custom
-      voices must be created from audio samples.
+      voices must be created from audio samples. Voices created from text
+      prompts are supported only in Live.
     * `:format` - Specifies the output audio format. Must be one of `wav`, `mp3`, `flac`,
       `opus`, or `pcm16`.
   """

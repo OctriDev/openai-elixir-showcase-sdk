@@ -3,23 +3,33 @@
 
 defmodule OctridevOpenai.Models.LiveSessionUsage do
   @moduledoc """
-  Cumulative audio duration for a Live session. Values are totals for the
-  session, not increments to sum across usage events.
+  Cumulative billable duration for a Live session. Eligible WebRTC sessions also
+  report the active and paused breakdown. Do not sum values across usage events.
 
   ## Fields
 
-    * `:seconds` - The cumulative Live audio duration in seconds. Do not sum this value
-      across usage events.
+    * `:seconds` - The cumulative billable duration in whole seconds. When present, the
+      active and paused breakdown adds up to this total.
+    * `:video_seconds` - Cumulative billable video duration in whole seconds. Video overlaps
+      `seconds` and is charged separately. Omitted when video metering does
+      not apply.
+    * `:active_seconds` - The remaining billable seconds attributed to active audio and any unused
+      prepaid duration.
+    * `:paused_seconds` - Billable time attributed to paused inference at the configured rate,
+      rounded down to whole seconds.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          seconds: number()
+          seconds: integer(),
+          video_seconds: integer() | nil,
+          active_seconds: integer() | nil,
+          paused_seconds: integer() | nil
         }
 
   @enforce_keys [:seconds]
-  defstruct [:seconds]
+  defstruct [:seconds, :video_seconds, :active_seconds, :paused_seconds]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -27,7 +37,10 @@ defmodule OctridevOpenai.Models.LiveSessionUsage do
 
   defp fields do
     [
-      seconds: [type: :number, required: true]
+      seconds: [type: :integer, required: true],
+      video_seconds: [type: :integer],
+      active_seconds: [type: :integer],
+      paused_seconds: [type: :integer]
     ]
   end
 

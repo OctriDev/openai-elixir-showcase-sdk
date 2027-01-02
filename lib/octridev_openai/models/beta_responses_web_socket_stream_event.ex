@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaResponsesWebSocketStreamEvent do
   @moduledoc """
-  The beta responses web socket stream event object of the API.
-
   ## Fields
 
     * `:stream_id` - The WebSocket lane that emitted this event. This field is present when

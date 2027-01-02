@@ -16,14 +16,14 @@ defmodule OctridevOpenai.Models.DeletedThreadResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread.deleted" | String.t(),
+          object: :"chatkit.thread.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"chatkit.thread.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.DeletedThreadResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread.deleted"]}, default: :"chatkit.thread.deleted", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

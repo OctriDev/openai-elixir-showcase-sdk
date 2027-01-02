@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FunctionToolCallResource do
   @moduledoc """
-  The function tool call resource object of the API.
-
   ## Fields
 
     * `:id` - The unique ID of the function tool call.

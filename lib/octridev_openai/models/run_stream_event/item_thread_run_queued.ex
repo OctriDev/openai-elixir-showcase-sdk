@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunQueued do
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) moves to a
   `queued` status.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

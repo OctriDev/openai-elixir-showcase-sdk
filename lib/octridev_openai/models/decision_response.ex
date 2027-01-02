@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DecisionResponse do
   @moduledoc """
-  The decision response object of the API.
-
   ## Fields
 
     * `:model` - The model used.

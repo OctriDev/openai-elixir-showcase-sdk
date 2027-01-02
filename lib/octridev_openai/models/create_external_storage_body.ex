@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.CreateExternalStorageBody do
-  @moduledoc """
-  The create external storage body object of the API.
-
-  ## Fields
-
-    * `:project_id`
-    * `:provider`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.CreateExternalStorageBodyProvider
 

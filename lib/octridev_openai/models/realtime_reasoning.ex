@@ -3,11 +3,8 @@
 
 defmodule OctridevOpenai.Models.RealtimeReasoning do
   @moduledoc """
-  Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
-
-  ## Fields
-
-    * `:effort`
+  Configuration for reasoning-capable Realtime models such as
+  `gpt-realtime-2.1`.
   """
 
   alias OctridevOpenai.Internal.Codec

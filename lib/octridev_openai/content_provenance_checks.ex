@@ -29,7 +29,7 @@ defmodule OctridevOpenai.ContentProvenanceChecks do
 
       {:ok, provenance_resource} =
         OctridevOpenai.ContentProvenanceChecks.create(client, %{
-          file: OctridevOpenai.Upload.from_path("report.pdf")
+          file: OctridevOpenai.Upload.from_path("audio.mp3")
         })
   """
   @spec create(

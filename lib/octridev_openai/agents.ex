@@ -11,13 +11,20 @@ defmodule OctridevOpenai.Agents do
     AgentEnvironmentListResource,
     AgentListResource,
     AgentResource,
+    AutomationInvocationResource,
+    AutomationResource,
     CreateAgentEnvironmentParams,
     CreateAgentParams,
     CreateAgentSessionParams,
+    CreateAutomationParams,
     CreateEnvironmentTemplateParams,
+    CreateNoteParams,
     CreateSessionEventsParams,
     DeletedAgentResource,
+    DeletedAutomationResource,
     DeletedEnvironmentTemplateResource,
+    DeletedHistoryStoreResource,
+    DeletedMemoryResource,
     DeletedSessionArtifactResource,
     DeletedSessionResource,
     EnvironmentFileListResource,
@@ -26,9 +33,21 @@ defmodule OctridevOpenai.Agents do
     EnvironmentTemplateResource,
     EnvironmentTypeParam,
     ErrorResponse2,
+    HistoryStoreList,
+    HistoryStoreResource,
+    HistoryStoreSessionList,
     HostedEnvironmentFileParam,
+    ListAgentAutomationInvocationsResponse,
+    ListAgentAutomationsResponse,
     ListAgentSessionSubagentsResponse,
     ListOrderParam,
+    MemoryNoteList,
+    MemoryNoteMetadataResource,
+    MemoryNoteResource,
+    MemoryStoreList,
+    MemoryStoreResource,
+    OutcomeEvaluationListResource,
+    OutcomeEvaluationResource,
     PublicEnvironmentResource,
     SessionArtifactListResource,
     SessionArtifactResource,
@@ -40,12 +59,525 @@ defmodule OctridevOpenai.Agents do
     SessionTurnItemResource,
     SessionTurnListResource,
     SessionTurnTraceResource,
+    StoreParams,
     SubagentResource,
     TurnResource,
     UpdateAgentParams,
     UpdateAgentSessionParams,
-    UpdateEnvironmentTemplateParams
+    UpdateAutomationParams,
+    UpdateEnvironmentTemplateParams,
+    UpdateNoteParams
   }
+
+  @doc """
+  Creates and saves a scheduled or one-time automation without invoking it
+  immediately. Choose `type` as `periodic` or `once` and provide the
+  corresponding schedule fields; a periodic automation uses `expression` and
+  `timezone`, while a one-time automation uses `run_at`.
+
+  Saves an active automation without invoking it immediately.
+
+  ## Arguments
+
+    * `body` - the fields of `OctridevOpenai.Models.CreateAutomationParams`, as a map
+      or as that struct
+
+  ## Example
+
+      {:ok, automation_resource} =
+        OctridevOpenai.Agents.create_automation(client, %{
+          "type" => "periodic",
+          "name" => "Example Name",
+          "target" => %{
+            "type" => "new_session",
+            "environment" => %{"type" => "none"},
+            "input" => [
+              %{"role" => "user", "content" => [%{"type" => "input_text", "text" => "text"}]}
+            ]
+          },
+          "expression" => "x",
+          "timezone" => "2024-01-01T00:00:00Z"
+        })
+  """
+  @spec create_automation(Client.t(), CreateAutomationParams.t(), Client.call_options()) ::
+          {:ok, AutomationResource.t()} | {:error, Error.t()}
+  def create_automation(%Client{} = client, body, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/automations", "createAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.json(body, CreateAutomationParams, required: true)
+    |> Operation.run(client, {:json, AutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `create_automation/3`, but returns the result or raises the error."
+  @spec create_automation!(Client.t(), CreateAutomationParams.t(), Client.call_options()) :: AutomationResource.t()
+  def create_automation!(%Client{} = client, body, opts \\ []) do
+    client |> create_automation(body, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_automations/2`."
+  @type list_automations_options :: [
+          limit: integer(),
+          order: ListOrderParam.t(),
+          after: String.t(),
+          session_id: String.t(),
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists project-owned automations, optionally filtered by target session.
+
+  ## Options
+
+    * `:limit` - The maximum number of resources to return, between 1 and 100. Defaults
+      to 20.
+    * `:order` - The order in which resources are returned. Defaults to `desc`.
+    * `:after` - Return resources after this resource ID in the selected order.
+    * `:session_id` - Matches existing-session targets, including agent-created automations.
+
+  ## Example
+
+      {:ok, agent_automations} = OctridevOpenai.Agents.list_automations(client)
+  """
+  @spec list_automations(Client.t(), list_automations_options()) ::
+          {:ok, ListAgentAutomationsResponse.t()} | {:error, Error.t()}
+  def list_automations(%Client{} = client, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :order, :after, :session_id, :request_options])
+
+    :get
+    |> Operation.new("/agents/automations", "listAgentAutomations",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        501 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.query("limit", opts[:limit], type: :integer, min: 1, max: 100)
+    |> Operation.query("order", opts[:order], type: ListOrderParam)
+    |> Operation.query("after", opts[:after], type: :string, max_length: 1_048_576)
+    |> Operation.query("session_id", opts[:session_id], type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, ListAgentAutomationsResponse}, opts[:request_options])
+  end
+
+  @doc "Same as `list_automations/2`, but returns the result or raises the error."
+  @spec list_automations!(Client.t(), list_automations_options()) :: ListAgentAutomationsResponse.t()
+  def list_automations!(%Client{} = client, opts \\ []) do
+    client |> list_automations(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_automations/2` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_automations_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_automations_stream!(Client.t(), list_automations_options()) :: PageStream.t(AutomationResource.t())
+  def list_automations_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_automations(client, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [path: [:last_id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a saved automation and its schedule for the project. Use
+  `automation_id` to select the automation whose configuration and current
+  status you need.
+
+  Retrieves a project-owned automation.
+
+  ## Example
+
+      {:ok, automation_resource} = OctridevOpenai.Agents.get_automation(client, "automation-1")
+  """
+  @spec get_automation(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, AutomationResource.t()} | {:error, Error.t()}
+  def get_automation(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new("/agents/automations/{automation_id}", "getAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, AutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `get_automation/3`, but returns the result or raises the error."
+  @spec get_automation!(Client.t(), String.t(), Client.call_options()) :: AutomationResource.t()
+  def get_automation!(%Client{} = client, automation_id, opts \\ []) do
+    client |> get_automation(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Updates the supplied configuration fields on a saved automation. Use
+  `automation_id` to select the automation; timing fields must match its stored
+  type, and supplied `target` or `metadata` values replace the entire
+  corresponding field.
+
+  Updates supplied fields; target and metadata replace the whole field.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.UpdateAutomationParams`, as a map
+      or as that struct
+
+  ## Example
+
+      {:ok, automation_resource} =
+        OctridevOpenai.Agents.update_automation(client, "automation-1", %{name: "Example Name"})
+  """
+  @spec update_automation(
+          Client.t(),
+          String.t(),
+          UpdateAutomationParams.t() | UpdateAutomationParams.params(),
+          Client.call_options()
+        ) :: {:ok, AutomationResource.t()} | {:error, Error.t()}
+  def update_automation(%Client{} = client, automation_id, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/automations/{automation_id}", "updateAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.json(params, UpdateAutomationParams, required: true)
+    |> Operation.run(client, {:json, AutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `update_automation/4`, but returns the result or raises the error."
+  @spec update_automation!(
+          Client.t(),
+          String.t(),
+          UpdateAutomationParams.t() | UpdateAutomationParams.params(),
+          Client.call_options()
+        ) :: AutomationResource.t()
+  def update_automation!(%Client{} = client, automation_id, params, opts \\ []) do
+    client |> update_automation(automation_id, params, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Deletes a saved automation and prevents its future invocations without
+  deleting the target session. Use `automation_id` to identify the automation to
+  remove; this does not stop a session that is already active.
+
+  Deletes the automation and prevents future invocations without deleting its
+  target session.
+
+  ## Example
+
+      {:ok, deleted_automation_resource} =
+        OctridevOpenai.Agents.delete_automation(client, "automation-1")
+  """
+  @spec delete_automation(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, DeletedAutomationResource.t()} | {:error, Error.t()}
+  def delete_automation(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :delete
+    |> Operation.new("/agents/automations/{automation_id}", "deleteAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, DeletedAutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `delete_automation/3`, but returns the result or raises the error."
+  @spec delete_automation!(Client.t(), String.t(), Client.call_options()) :: DeletedAutomationResource.t()
+  def delete_automation!(%Client{} = client, automation_id, opts \\ []) do
+    client |> delete_automation(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Pauses future scheduled delivery for an automation without stopping a session
+  that is already active. Use `automation_id` to select the automation whose
+  scheduled invocations you want to pause.
+
+  Pauses future scheduled delivery without stopping an active session.
+
+  ## Example
+
+      {:ok, automation_resource} = OctridevOpenai.Agents.pause_automation(client, "automation-1")
+  """
+  @spec pause_automation(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, AutomationResource.t()} | {:error, Error.t()}
+  def pause_automation(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/automations/{automation_id}/pause", "pauseAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, AutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `pause_automation/3`, but returns the result or raises the error."
+  @spec pause_automation!(Client.t(), String.t(), Client.call_options()) :: AutomationResource.t()
+  def pause_automation!(%Client{} = client, automation_id, opts \\ []) do
+    client |> pause_automation(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Resumes scheduled delivery for a paused automation. Use `automation_id` to
+  choose the automation; a one-time automation with no pending invocation must
+  have a future `run_at` value to resume.
+
+  Resumes scheduled delivery; one-time automations without a pending invocation
+  require a future run_at.
+
+  ## Example
+
+      {:ok, automation_resource} = OctridevOpenai.Agents.resume_automation(client, "automation-1")
+  """
+  @spec resume_automation(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, AutomationResource.t()} | {:error, Error.t()}
+  def resume_automation(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/automations/{automation_id}/resume", "resumeAgentAutomation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, AutomationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `resume_automation/3`, but returns the result or raises the error."
+  @spec resume_automation!(Client.t(), String.t(), Client.call_options()) :: AutomationResource.t()
+  def resume_automation!(%Client{} = client, automation_id, opts \\ []) do
+    client |> resume_automation(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Triggers a manual invocation of a saved automation and queues its delivery
+  without changing the saved schedule. Use `automation_id` to select the
+  automation; inspect the returned invocation record to follow its delivery
+  status.
+
+  Queues a manual delivery without changing the saved schedule.
+
+  ## Example
+
+      {:ok, automation_invocation_resource} =
+        OctridevOpenai.Agents.create_automation_invocation(client, "automation-1")
+  """
+  @spec create_automation_invocation(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, AutomationInvocationResource.t()} | {:error, Error.t()}
+  def create_automation_invocation(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/automations/{automation_id}/invocations", "createAgentAutomationInvocation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, AutomationInvocationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `create_automation_invocation/3`, but returns the result or raises the error."
+  @spec create_automation_invocation!(Client.t(), String.t(), Client.call_options()) :: AutomationInvocationResource.t()
+  def create_automation_invocation!(%Client{} = client, automation_id, opts \\ []) do
+    client |> create_automation_invocation(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_automation_invocations/3`."
+  @type list_automation_invocations_options :: [
+          limit: integer(),
+          order: ListOrderParam.t(),
+          after: String.t(),
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists delivery records for a project-owned automation, including manual and
+  scheduled invocation attempts. Use `after` with a prior page's `last_id` to
+  retrieve later records, and use `order` to choose the sort direction.
+
+  Lists delivery records for a project-owned automation.
+
+  ## Options
+
+    * `:limit` - The maximum number of resources to return, between 1 and 100. Defaults
+      to 20.
+    * `:order` - The order in which resources are returned. Defaults to `desc`.
+    * `:after` - Return resources after this resource ID in the selected order.
+
+  ## Example
+
+      {:ok, agent_automation_invocations} =
+        OctridevOpenai.Agents.list_automation_invocations(client, "automation-1")
+  """
+  @spec list_automation_invocations(Client.t(), String.t(), list_automation_invocations_options()) ::
+          {:ok, ListAgentAutomationInvocationsResponse.t()} | {:error, Error.t()}
+  def list_automation_invocations(%Client{} = client, automation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :order, :after, :request_options])
+
+    :get
+    |> Operation.new("/agents/automations/{automation_id}/invocations", "listAgentAutomationInvocations",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        501 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("limit", opts[:limit], type: :integer, min: 1, max: 100)
+    |> Operation.query("order", opts[:order], type: ListOrderParam)
+    |> Operation.query("after", opts[:after], type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, ListAgentAutomationInvocationsResponse}, opts[:request_options])
+  end
+
+  @doc "Same as `list_automation_invocations/3`, but returns the result or raises the error."
+  @spec list_automation_invocations!(Client.t(), String.t(), list_automation_invocations_options()) ::
+          ListAgentAutomationInvocationsResponse.t()
+  def list_automation_invocations!(%Client{} = client, automation_id, opts \\ []) do
+    client |> list_automation_invocations(automation_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_automation_invocations/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_automation_invocations_stream!("automation-1")
+      |> Enum.take(100)
+  """
+  @spec list_automation_invocations_stream!(Client.t(), String.t(), list_automation_invocations_options()) ::
+          PageStream.t(AutomationInvocationResource.t())
+  def list_automation_invocations_stream!(%Client{} = client, automation_id, opts \\ []) do
+    PageStream.new(&list_automation_invocations(client, automation_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [path: [:last_id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a delivery record for a project-owned automation. Supply
+  `automation_id` and `invocation_id` to identify the automation invocation
+  whose delivery status and outcome you need.
+
+  Retrieves a delivery record for a project-owned automation.
+
+  ## Example
+
+      {:ok, automation_invocation_resource} =
+        OctridevOpenai.Agents.get_automation_invocation(client, "automation-1", "invocation-1")
+  """
+  @spec get_automation_invocation(Client.t(), String.t(), String.t(), Client.call_options()) ::
+          {:ok, AutomationInvocationResource.t()} | {:error, Error.t()}
+  def get_automation_invocation(%Client{} = client, automation_id, invocation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new("/agents/automations/{automation_id}/invocations/{invocation_id}", "getAgentAutomationInvocation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        403 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("automation_id", automation_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("invocation_id", invocation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, AutomationInvocationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `get_automation_invocation/4`, but returns the result or raises the error."
+  @spec get_automation_invocation!(Client.t(), String.t(), String.t(), Client.call_options()) ::
+          AutomationInvocationResource.t()
+  def get_automation_invocation!(%Client{} = client, automation_id, invocation_id, opts \\ []) do
+    client |> get_automation_invocation(automation_id, invocation_id, opts) |> Error.unwrap!()
+  end
 
   @typedoc "Options of `list_environments/2`."
   @type list_environments_options :: [
@@ -85,6 +617,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -147,7 +680,7 @@ defmodule OctridevOpenai.Agents do
   ## Example
 
       {:ok, public_environment_resource} =
-        OctridevOpenai.Agents.create_environment(client, %{environment: %{type: :openai_hosted}})
+        OctridevOpenai.Agents.create_environment(client, %{environment: %{type: "openai_hosted"}})
   """
   @spec create_environment(
           Client.t(),
@@ -213,6 +746,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -271,6 +805,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -291,16 +826,41 @@ defmodule OctridevOpenai.Agents do
   end
 
   @doc """
-  Writes a file to a connected agent execution environment, using either inline
-  base64 data or a file uploaded through the Files API. Choose the `inline` or
-  `file_id` body variant and provide the absolute destination `path`; writing to
-  an existing regular file at that path replaces it. Upload the file between
-  turns and wait for success before starting the next turn.
+  The items of `list_environment_files/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
 
-  Copies inline bytes or a Files API file into a connected execution
-  environment, replacing an existing regular file at the same path. Upload
-  between turns and wait for success before starting the next turn. See
-  [environment
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_environment_files_stream!("environment-1")
+      |> Enum.take(100)
+  """
+  @spec list_environment_files_stream!(Client.t(), String.t(), list_environment_files_options()) ::
+          PageStream.t(EnvironmentFileResource.t())
+  def list_environment_files_stream!(%Client{} = client, environment_id, opts \\ []) do
+    PageStream.new(&list_environment_files(client, environment_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :page, [path: [:next], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Creates a file in an agent environment from inline base64 data or a Files API
+  file, replacing any regular file already at the destination path. Supply
+  either `type` `inline` with `data`, or `type` `file_id` with `file_id`, and
+  provide an absolute `path` inside `/workspace`. Upload between turns and wait
+  for uploads to succeed before sending input; the next turn waits for accepted
+  files to be installed, and an installation failure fails the session.
+
+  Writes inline bytes or a Files API file, replacing an existing regular file at
+  the same path. Uploading wakes a suspended session-owned sandbox that supports
+  restore. Early in that restore, uploads can return success once their files
+  are durably saved. Later uploads wait for the sandbox to connect. Upload
+  between turns and wait for all uploads to succeed before sending input. The
+  next turn waits for all accepted files to be installed. If installation fails
+  after a successful upload, the session fails and its error identifies the
+  file. See [environment
   files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
 
   ## Arguments
@@ -348,6 +908,800 @@ defmodule OctridevOpenai.Agents do
     client |> create_environment_file(environment_id, body, opts) |> Error.unwrap!()
   end
 
+  @doc """
+  Creates a history store. Use `name` to label the store and `metadata` to
+  attach string key-value pairs; both fields can be omitted. A successful
+  response includes the store ID and creation time.
+
+  Create a history store.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.StoreParams`, as a map or as that
+      struct
+
+  ## Example
+
+      {:ok, history_store_resource} =
+        OctridevOpenai.Agents.create_history_store(client, %{name: "Example Name"})
+  """
+  @spec create_history_store(Client.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          {:ok, HistoryStoreResource.t()} | {:error, Error.t()}
+  def create_history_store(%Client{} = client, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/history_stores", "createHistoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.json(params, StoreParams, required: true)
+    |> Operation.run(client, {:json, HistoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `create_history_store/3`, but returns the result or raises the error."
+  @spec create_history_store!(Client.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          HistoryStoreResource.t()
+  def create_history_store!(%Client{} = client, params, opts \\ []) do
+    client |> create_history_store(params, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_history_stores/2`."
+  @type list_history_stores_options :: [
+          limit: integer() | nil,
+          page: String.t() | nil,
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists history stores, returning a page of results. Use `limit` to control the
+  page size and `page` to continue from the cursor returned for the previous
+  page; pass that cursor even if the previous page was empty.
+
+  List history stores.
+
+  ## Options
+
+    * `:limit`
+    * `:page` - Pass the next cursor from the previous page, even if that page was
+      empty.
+
+  ## Example
+
+      {:ok, history_store_list} = OctridevOpenai.Agents.list_history_stores(client)
+  """
+  @spec list_history_stores(Client.t(), list_history_stores_options()) ::
+          {:ok, HistoryStoreList.t()} | {:error, Error.t()}
+  def list_history_stores(%Client{} = client, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :page, :request_options])
+
+    :get
+    |> Operation.new("/agents/history_stores", "listHistoryStores",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.query("limit", Keyword.get(opts, :limit, :not_given), type: {:nullable, :integer}, min: 1, max: 100)
+    |> Operation.query("page", Keyword.get(opts, :page, :not_given), type: {:nullable, :string}, max_length: 1_048_576)
+    |> Operation.run(client, {:json, HistoryStoreList}, opts[:request_options])
+  end
+
+  @doc "Same as `list_history_stores/2`, but returns the result or raises the error."
+  @spec list_history_stores!(Client.t(), list_history_stores_options()) :: HistoryStoreList.t()
+  def list_history_stores!(%Client{} = client, opts \\ []) do
+    client |> list_history_stores(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_history_stores/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_history_stores_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_history_stores_stream!(Client.t(), list_history_stores_options()) :: PageStream.t(HistoryStoreResource.t())
+  def list_history_stores_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_history_stores(client, &1), opts,
+      items: [:data],
+      next: {:cursor, :page, [path: [:next], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a history store by its identifier. Use `store_id` to select the
+  store; the response includes its creation time, name, and metadata.
+
+  Retrieve a history store.
+
+  ## Example
+
+      {:ok, history_store_resource} =
+        OctridevOpenai.Agents.retrieve_history_store(client, "store-1")
+  """
+  @spec retrieve_history_store(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, HistoryStoreResource.t()} | {:error, Error.t()}
+  def retrieve_history_store(%Client{} = client, store_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new("/agents/history_stores/{store_id}", "retrieveHistoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, HistoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `retrieve_history_store/3`, but returns the result or raises the error."
+  @spec retrieve_history_store!(Client.t(), String.t(), Client.call_options()) :: HistoryStoreResource.t()
+  def retrieve_history_store!(%Client{} = client, store_id, opts \\ []) do
+    client |> retrieve_history_store(store_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Updates a history store's name or metadata. Supply `name`, `metadata`, or
+  both; any field you omit is not part of the update. The response returns the
+  store with its current name and metadata.
+
+  Update a history store name or metadata.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.StoreParams`, as a map or as that
+      struct
+
+  ## Example
+
+      {:ok, history_store_resource} =
+        OctridevOpenai.Agents.update_history_store(client, "store-1", %{name: "Example Name"})
+  """
+  @spec update_history_store(Client.t(), String.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          {:ok, HistoryStoreResource.t()} | {:error, Error.t()}
+  def update_history_store(%Client{} = client, store_id, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/history_stores/{store_id}", "updateHistoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.json(params, StoreParams, required: true)
+    |> Operation.run(client, {:json, HistoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `update_history_store/4`, but returns the result or raises the error."
+  @spec update_history_store!(Client.t(), String.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          HistoryStoreResource.t()
+  def update_history_store!(%Client{} = client, store_id, params, opts \\ []) do
+    client |> update_history_store(store_id, params, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Deletes a history store without deleting its source sessions. Use `store_id`
+  to identify the store to remove. The response confirms whether the store was
+  deleted and includes its ID.
+
+  Delete a history store without deleting its source sessions.
+
+  ## Example
+
+      {:ok, deleted_history_store_resource} =
+        OctridevOpenai.Agents.delete_history_store(client, "store-1")
+  """
+  @spec delete_history_store(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, DeletedHistoryStoreResource.t()} | {:error, Error.t()}
+  def delete_history_store(%Client{} = client, store_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :delete
+    |> Operation.new("/agents/history_stores/{store_id}", "deleteHistoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, DeletedHistoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `delete_history_store/3`, but returns the result or raises the error."
+  @spec delete_history_store!(Client.t(), String.t(), Client.call_options()) :: DeletedHistoryStoreResource.t()
+  def delete_history_store!(%Client{} = client, store_id, opts \\ []) do
+    client |> delete_history_store(store_id, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_history_store_sessions/3`."
+  @type list_history_store_sessions_options :: [
+          limit: integer() | nil,
+          page: String.t() | nil,
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists sessions enrolled in a history store. Use `store_id` to select the
+  store, and pass the `page` cursor from the previous response to continue
+  through results. The response includes pagination metadata to indicate whether
+  more sessions are available.
+
+  List sessions enrolled in a history store.
+
+  ## Options
+
+    * `:limit`
+    * `:page` - Pass the next cursor from the previous page, even if that page was
+      empty.
+
+  ## Example
+
+      {:ok, history_store_session_list} =
+        OctridevOpenai.Agents.list_history_store_sessions(client, "store-1")
+  """
+  @spec list_history_store_sessions(Client.t(), String.t(), list_history_store_sessions_options()) ::
+          {:ok, HistoryStoreSessionList.t()} | {:error, Error.t()}
+  def list_history_store_sessions(%Client{} = client, store_id, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :page, :request_options])
+
+    :get
+    |> Operation.new("/agents/history_stores/{store_id}/sessions", "listHistoryStoreSessions",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("limit", Keyword.get(opts, :limit, :not_given), type: {:nullable, :integer}, min: 1, max: 100)
+    |> Operation.query("page", Keyword.get(opts, :page, :not_given), type: {:nullable, :string}, max_length: 1_048_576)
+    |> Operation.run(client, {:json, HistoryStoreSessionList}, opts[:request_options])
+  end
+
+  @doc "Same as `list_history_store_sessions/3`, but returns the result or raises the error."
+  @spec list_history_store_sessions!(Client.t(), String.t(), list_history_store_sessions_options()) ::
+          HistoryStoreSessionList.t()
+  def list_history_store_sessions!(%Client{} = client, store_id, opts \\ []) do
+    client |> list_history_store_sessions(store_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_history_store_sessions/3` across every page, fetched as
+  they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_history_store_sessions_stream!("store-1")
+      |> Enum.take(100)
+  """
+  @spec list_history_store_sessions_stream!(Client.t(), String.t(), list_history_store_sessions_options()) ::
+          PageStream.t(SessionResource.t())
+  def list_history_store_sessions_stream!(%Client{} = client, store_id, opts \\ []) do
+    PageStream.new(&list_history_store_sessions(client, store_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :page, [path: [:next], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Creates a memory store in the project. Supply `name` to label the store and
+  `metadata` to attach string key-value data; both fields can be omitted. A
+  successful response includes the store's generated identifier and creation
+  timestamp.
+
+  Create a memory store.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.StoreParams`, as a map or as that
+      struct
+
+  ## Example
+
+      {:ok, memory_store_resource} =
+        OctridevOpenai.Agents.create_memory_store(client, %{name: "Example Name"})
+  """
+  @spec create_memory_store(Client.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          {:ok, MemoryStoreResource.t()} | {:error, Error.t()}
+  def create_memory_store(%Client{} = client, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/memory_stores", "createMemoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.json(params, StoreParams, required: true)
+    |> Operation.run(client, {:json, MemoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `create_memory_store/3`, but returns the result or raises the error."
+  @spec create_memory_store!(Client.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          MemoryStoreResource.t()
+  def create_memory_store!(%Client{} = client, params, opts \\ []) do
+    client |> create_memory_store(params, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_memory_stores/2`."
+  @type list_memory_stores_options :: [
+          limit: integer() | nil,
+          page: String.t() | nil,
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists memory stores available in the project. Use `limit` to control the
+  number of stores on a page and `page` to continue from the cursor returned by
+  the previous response. The response includes pagination metadata indicating
+  whether more stores are available.
+
+  List memory stores.
+
+  ## Options
+
+    * `:limit`
+    * `:page` - Pass the next cursor from the previous page, even if that page was
+      empty.
+
+  ## Example
+
+      {:ok, memory_store_list} = OctridevOpenai.Agents.list_memory_stores(client)
+  """
+  @spec list_memory_stores(Client.t(), list_memory_stores_options()) :: {:ok, MemoryStoreList.t()} | {:error, Error.t()}
+  def list_memory_stores(%Client{} = client, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :page, :request_options])
+
+    :get
+    |> Operation.new("/agents/memory_stores", "listMemoryStores",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.query("limit", Keyword.get(opts, :limit, :not_given), type: {:nullable, :integer}, min: 1, max: 100)
+    |> Operation.query("page", Keyword.get(opts, :page, :not_given), type: {:nullable, :string}, max_length: 1_048_576)
+    |> Operation.run(client, {:json, MemoryStoreList}, opts[:request_options])
+  end
+
+  @doc "Same as `list_memory_stores/2`, but returns the result or raises the error."
+  @spec list_memory_stores!(Client.t(), list_memory_stores_options()) :: MemoryStoreList.t()
+  def list_memory_stores!(%Client{} = client, opts \\ []) do
+    client |> list_memory_stores(opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_memory_stores/2` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_memory_stores_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_memory_stores_stream!(Client.t(), list_memory_stores_options()) :: PageStream.t(MemoryStoreResource.t())
+  def list_memory_stores_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_memory_stores(client, &1), opts,
+      items: [:data],
+      next: {:cursor, :page, [path: [:next], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a memory store by its identifier. Use `store_id` to select the store
+  whose details you need. The response includes its identifier, creation
+  timestamp, name, and metadata.
+
+  Retrieve a memory store.
+
+  ## Example
+
+      {:ok, memory_store_resource} =
+        OctridevOpenai.Agents.retrieve_memory_store(client, "store-1")
+  """
+  @spec retrieve_memory_store(Client.t(), String.t(), Client.call_options()) ::
+          {:ok, MemoryStoreResource.t()} | {:error, Error.t()}
+  def retrieve_memory_store(%Client{} = client, store_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new("/agents/memory_stores/{store_id}", "retrieveMemoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, MemoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `retrieve_memory_store/3`, but returns the result or raises the error."
+  @spec retrieve_memory_store!(Client.t(), String.t(), Client.call_options()) :: MemoryStoreResource.t()
+  def retrieve_memory_store!(%Client{} = client, store_id, opts \\ []) do
+    client |> retrieve_memory_store(store_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Updates a memory store's name, metadata, or both. Supply only the fields you
+  want to change; the body does not require either field. The response includes
+  the store's current identifier, creation timestamp, name, and metadata.
+
+  Update a memory store.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.StoreParams`, as a map or as that
+      struct
+
+  ## Example
+
+      {:ok, memory_store_resource} =
+        OctridevOpenai.Agents.update_memory_store(client, "store-1", %{name: "Example Name"})
+  """
+  @spec update_memory_store(Client.t(), String.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          {:ok, MemoryStoreResource.t()} | {:error, Error.t()}
+  def update_memory_store(%Client{} = client, store_id, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/memory_stores/{store_id}", "updateMemoryStore",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.json(params, StoreParams, required: true)
+    |> Operation.run(client, {:json, MemoryStoreResource}, opts[:request_options])
+  end
+
+  @doc "Same as `update_memory_store/4`, but returns the result or raises the error."
+  @spec update_memory_store!(Client.t(), String.t(), StoreParams.t() | StoreParams.params(), Client.call_options()) ::
+          MemoryStoreResource.t()
+  def update_memory_store!(%Client{} = client, store_id, params, opts \\ []) do
+    client |> update_memory_store(store_id, params, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Creates a note in a memory store with its content and path. Provide both
+  `path` and `content`; the path identifies where the note belongs within the
+  store. The response includes the new note's identifier, revision, and creation
+  and update timestamps.
+
+  Create a memory note.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.CreateNoteParams`, as a map or as
+      that struct
+
+  ## Example
+
+      {:ok, memory_note_resource} =
+        OctridevOpenai.Agents.create_memory_note(client, "store-1", %{
+          path: "path",
+          content: "content"
+        })
+  """
+  @spec create_memory_note(
+          Client.t(),
+          String.t(),
+          CreateNoteParams.t() | CreateNoteParams.params(),
+          Client.call_options()
+        ) :: {:ok, MemoryNoteResource.t()} | {:error, Error.t()}
+  def create_memory_note(%Client{} = client, store_id, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/memory_stores/{store_id}/notes", "createMemoryNote",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.json(params, CreateNoteParams, required: true)
+    |> Operation.run(client, {:json, MemoryNoteResource}, opts[:request_options])
+  end
+
+  @doc "Same as `create_memory_note/4`, but returns the result or raises the error."
+  @spec create_memory_note!(
+          Client.t(),
+          String.t(),
+          CreateNoteParams.t() | CreateNoteParams.params(),
+          Client.call_options()
+        ) :: MemoryNoteResource.t()
+  def create_memory_note!(%Client{} = client, store_id, params, opts \\ []) do
+    client |> create_memory_note(store_id, params, opts) |> Error.unwrap!()
+  end
+
+  @typedoc "Options of `list_memory_notes/3`."
+  @type list_memory_notes_options :: [
+          limit: integer() | nil,
+          after: String.t() | nil,
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists note metadata for a memory store. Use `store_id` to select the store and
+  `after` to continue listing notes from a note identifier. Set `limit` to
+  control the page size; the response includes identifiers and an indicator of
+  whether more notes are available.
+
+  List memory notes.
+
+  ## Options
+
+    * `:limit`
+    * `:after`
+
+  ## Example
+
+      {:ok, memory_note_list} = OctridevOpenai.Agents.list_memory_notes(client, "store-1")
+  """
+  @spec list_memory_notes(Client.t(), String.t(), list_memory_notes_options()) ::
+          {:ok, MemoryNoteList.t()} | {:error, Error.t()}
+  def list_memory_notes(%Client{} = client, store_id, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :after, :request_options])
+
+    :get
+    |> Operation.new("/agents/memory_stores/{store_id}/notes", "listMemoryNotes",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("limit", Keyword.get(opts, :limit, :not_given), type: {:nullable, :integer}, min: 1, max: 100)
+    |> Operation.query("after", Keyword.get(opts, :after, :not_given),
+      type: {:nullable, :string},
+      max_length: 1_048_576
+    )
+    |> Operation.run(client, {:json, MemoryNoteList}, opts[:request_options])
+  end
+
+  @doc "Same as `list_memory_notes/3`, but returns the result or raises the error."
+  @spec list_memory_notes!(Client.t(), String.t(), list_memory_notes_options()) :: MemoryNoteList.t()
+  def list_memory_notes!(%Client{} = client, store_id, opts \\ []) do
+    client |> list_memory_notes(store_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_memory_notes/3` across every page, fetched as they are
+  read. Takes the same arguments, and raises an error where that function
+  returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_memory_notes_stream!("store-1")
+      |> Enum.take(100)
+  """
+  @spec list_memory_notes_stream!(Client.t(), String.t(), list_memory_notes_options()) ::
+          PageStream.t(MemoryNoteMetadataResource.t())
+  def list_memory_notes_stream!(%Client{} = client, store_id, opts \\ []) do
+    PageStream.new(&list_memory_notes(client, store_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [path: [:last_id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a memory note from a store by its identifier. Use `store_id` and
+  `note_id` to select the note you need. The response includes its path,
+  content, revision, and creation and update timestamps.
+
+  Retrieve a memory note.
+
+  ## Example
+
+      {:ok, memory_note_resource} =
+        OctridevOpenai.Agents.retrieve_memory_note(client, "store-1", "note-1")
+  """
+  @spec retrieve_memory_note(Client.t(), String.t(), String.t(), Client.call_options()) ::
+          {:ok, MemoryNoteResource.t()} | {:error, Error.t()}
+  def retrieve_memory_note(%Client{} = client, store_id, note_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new("/agents/memory_stores/{store_id}/notes/{note_id}", "retrieveMemoryNote",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("note_id", note_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, MemoryNoteResource}, opts[:request_options])
+  end
+
+  @doc "Same as `retrieve_memory_note/4`, but returns the result or raises the error."
+  @spec retrieve_memory_note!(Client.t(), String.t(), String.t(), Client.call_options()) :: MemoryNoteResource.t()
+  def retrieve_memory_note!(%Client{} = client, store_id, note_id, opts \\ []) do
+    client |> retrieve_memory_note(store_id, note_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Updates the content of a memory note. Supply `content` and the current
+  `expected_revision` so the update can be applied against the version you
+  retrieved. The response includes the updated note and its new revision.
+
+  Update a memory note.
+
+  ## Arguments
+
+    * `params` - the fields of `OctridevOpenai.Models.UpdateNoteParams`, as a map or as
+      that struct
+
+  ## Example
+
+      {:ok, memory_note_resource} =
+        OctridevOpenai.Agents.update_memory_note(client, "store-1", "note-1", %{
+          content: "content",
+          expected_revision: 0
+        })
+  """
+  @spec update_memory_note(
+          Client.t(),
+          String.t(),
+          String.t(),
+          UpdateNoteParams.t() | UpdateNoteParams.params(),
+          Client.call_options()
+        ) :: {:ok, MemoryNoteResource.t()} | {:error, Error.t()}
+  def update_memory_note(%Client{} = client, store_id, note_id, params, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :post
+    |> Operation.new("/agents/memory_stores/{store_id}/notes/{note_id}", "updateMemoryNote",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("note_id", note_id, type: :string, max_length: 1_048_576)
+    |> Operation.json(params, UpdateNoteParams, required: true)
+    |> Operation.run(client, {:json, MemoryNoteResource}, opts[:request_options])
+  end
+
+  @doc "Same as `update_memory_note/5`, but returns the result or raises the error."
+  @spec update_memory_note!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          UpdateNoteParams.t() | UpdateNoteParams.params(),
+          Client.call_options()
+        ) :: MemoryNoteResource.t()
+  def update_memory_note!(%Client{} = client, store_id, note_id, params, opts \\ []) do
+    client |> update_memory_note(store_id, note_id, params, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  Deletes a memory note from a store. Supply `expected_revision` to specify the
+  note revision to delete and prevent deleting a note that has changed since you
+  last retrieved it. The response confirms deletion and identifies the affected
+  note.
+
+  Delete a memory note.
+
+  ## Example
+
+      {:ok, deleted_memory_resource} =
+        OctridevOpenai.Agents.delete_memory_note(client, "store-1", "note-1", 0)
+  """
+  @spec delete_memory_note(Client.t(), String.t(), String.t(), integer(), Client.call_options()) ::
+          {:ok, DeletedMemoryResource.t()} | {:error, Error.t()}
+  def delete_memory_note(%Client{} = client, store_id, note_id, expected_revision, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :delete
+    |> Operation.new("/agents/memory_stores/{store_id}/notes/{note_id}", "deleteMemoryNote",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("store_id", store_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("note_id", note_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("expected_revision", expected_revision, type: :integer, min: 0, required: true)
+    |> Operation.run(client, {:json, DeletedMemoryResource}, opts[:request_options])
+  end
+
+  @doc "Same as `delete_memory_note/5`, but returns the result or raises the error."
+  @spec delete_memory_note!(Client.t(), String.t(), String.t(), integer(), Client.call_options()) ::
+          DeletedMemoryResource.t()
+  def delete_memory_note!(%Client{} = client, store_id, note_id, expected_revision, opts \\ []) do
+    client |> delete_memory_note(store_id, note_id, expected_revision, opts) |> Error.unwrap!()
+  end
+
   @typedoc "Options of `list_session_subagents/3`."
   @type list_session_subagents_options :: [
           limit: integer(),
@@ -390,6 +1744,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -455,6 +1810,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -512,6 +1868,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -594,6 +1951,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -668,6 +2026,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -740,6 +2099,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -829,6 +2189,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -889,6 +2250,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -928,6 +2290,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -969,6 +2332,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1009,6 +2373,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1060,6 +2425,7 @@ defmodule OctridevOpenai.Agents do
         401 => ErrorResponse2,
         403 => ErrorResponse2,
         404 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1127,6 +2493,7 @@ defmodule OctridevOpenai.Agents do
         401 => ErrorResponse2,
         403 => ErrorResponse2,
         404 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1171,6 +2538,7 @@ defmodule OctridevOpenai.Agents do
         401 => ErrorResponse2,
         403 => ErrorResponse2,
         404 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1220,6 +2588,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1267,6 +2636,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1288,6 +2658,7 @@ defmodule OctridevOpenai.Agents do
           order: ListOrderParam.t(),
           after: String.t(),
           agent_id: String.t(),
+          metadata: %{optional(String.t() | atom()) => String.t()},
           request_options: Client.request_options()
         ]
 
@@ -1304,6 +2675,10 @@ defmodule OctridevOpenai.Agents do
     * `:after` - Return resources after this resource ID in the selected order.
     * `:agent_id` - Only return sessions whose root agent has this ID. Omit to return
       sessions for all agents.
+    * `:metadata` - Exact string matches supplied as `metadata[key]=value`. All supplied
+      pairs must match. Up to 16 pairs, with keys from 1 to 64 characters and
+      values up to 512 characters. New sessions and metadata updates may take
+      time to appear in filtered results.
 
   ## Example
 
@@ -1311,7 +2686,7 @@ defmodule OctridevOpenai.Agents do
   """
   @spec list_sessions(Client.t(), list_sessions_options()) :: {:ok, SessionListResource.t()} | {:error, Error.t()}
   def list_sessions(%Client{} = client, opts \\ []) do
-    opts = Client.validate!(opts, [:limit, :order, :after, :agent_id, :request_options])
+    opts = Client.validate!(opts, [:limit, :order, :after, :agent_id, :metadata, :request_options])
 
     :get
     |> Operation.new("/agents/sessions", "listAgentSessions",
@@ -1321,6 +2696,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1329,6 +2705,11 @@ defmodule OctridevOpenai.Agents do
     |> Operation.query("order", opts[:order], type: ListOrderParam)
     |> Operation.query("after", opts[:after], type: :string, max_length: 1_048_576)
     |> Operation.query("agent_id", opts[:agent_id], type: :string, max_length: 1_048_576)
+    |> Operation.query("metadata", opts[:metadata],
+      type: {:map, {:constrained, :string, [max_length: 512]}},
+      style: :deepObject,
+      explode: true
+    )
     |> Operation.run(client, {:json, SessionListResource}, opts[:request_options])
   end
 
@@ -1368,8 +2749,7 @@ defmodule OctridevOpenai.Agents do
 
   ## Example
 
-      {:ok, session_resource} =
-        OctridevOpenai.Agents.create_session(client, %{environment: %{"type" => "none"}})
+      {:ok, session_resource} = OctridevOpenai.Agents.create_session(client, %{review: :none})
   """
   @spec create_session(
           Client.t(),
@@ -1419,7 +2799,7 @@ defmodule OctridevOpenai.Agents do
   ## Example
 
       client
-      |> OctridevOpenai.Agents.create_session_stream!(%{environment: %{"type" => "none"}})
+      |> OctridevOpenai.Agents.create_session_stream!(%{review: :none})
       |> Enum.each(&IO.inspect/1)
   """
   @spec create_session_stream!(
@@ -1472,6 +2852,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1487,9 +2868,9 @@ defmodule OctridevOpenai.Agents do
   end
 
   @doc """
-  Updates session metadata, model, reasoning effort, or service tier. Model
-  settings apply to subsequent turns. Omitted fields are unchanged. See
-  [managing
+  Updates session tools, vaults, metadata, model, reasoning effort, service
+  tier, or the default prompt cache lifetime. Model settings apply to subsequent
+  turns. Omitted fields are unchanged. See [managing
   sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 
   ## Arguments
@@ -1501,7 +2882,7 @@ defmodule OctridevOpenai.Agents do
   ## Example
 
       {:ok, session_resource} =
-        OctridevOpenai.Agents.update_session(client, "session-1", %{spend_control: %{limit: 1}})
+        OctridevOpenai.Agents.update_session(client, "session-1", %{review: :none})
   """
   @spec update_session(
           Client.t(),
@@ -1520,6 +2901,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1543,8 +2925,9 @@ defmodule OctridevOpenai.Agents do
   @doc """
   Removes a managed agent session from the public API and returns a deletion
   confirmation. If backend execution has ended, deletion can cancel a still-open
-  public turn and abandon unpublished outputs. Running execution must be
-  cancelled first. Physical cleanup may continue asynchronously. See [managing
+  public turn and abandon unpublished outputs. Deletion may stop an active turn.
+  If an active turn prevents deletion, cancel it or wait for it to finish, then
+  retry. Physical cleanup may continue asynchronously. See [managing
   sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 
   ## Arguments
@@ -1568,6 +2951,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1626,6 +3010,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1695,6 +3080,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1739,6 +3125,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -1771,7 +3158,7 @@ defmodule OctridevOpenai.Agents do
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
@@ -1780,7 +3167,7 @@ defmodule OctridevOpenai.Agents do
         OctridevOpenai.Agents.retrieve_session_artifact_content(client, "session-1", "artifact-1")
       {:ok, _file} =
         OctridevOpenai.Agents.retrieve_session_artifact_content(client, "session-1", "artifact-1",
-          into: File.stream!("report.pdf")
+          into: File.stream!("download.bin")
         )
   """
   @spec retrieve_session_artifact_content(
@@ -1802,6 +3189,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       },
@@ -1827,6 +3215,12 @@ defmodule OctridevOpenai.Agents do
     client |> retrieve_session_artifact_content(session_id, artifact_id, opts) |> Error.unwrap!()
   end
 
+  @typedoc "Options of `list_session_events_stream!/3`."
+  @type list_session_events_stream_options :: [
+          include_obfuscation: boolean(),
+          request_options: Client.request_options()
+        ]
+
   @doc """
   Streams live events for an agent session. See [session
   events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events).
@@ -1835,15 +3229,21 @@ defmodule OctridevOpenai.Agents do
 
     * `session_id` - The ID of the session.
 
+  ## Options
+
+    * `:include_obfuscation` - Whether to include obfuscation padding in events on this connection.
+      Defaults to `true`.
+
   ## Example
 
       client
       |> OctridevOpenai.Agents.list_session_events_stream!("session-1")
       |> Enum.each(&IO.inspect/1)
   """
-  @spec list_session_events_stream!(Client.t(), String.t(), Client.call_options()) :: EventStream.t(SessionEvent.t())
+  @spec list_session_events_stream!(Client.t(), String.t(), list_session_events_stream_options()) ::
+          EventStream.t(SessionEvent.t())
   def list_session_events_stream!(%Client{} = client, session_id, opts \\ []) do
-    opts = Client.validate!(opts, [:request_options])
+    opts = Client.validate!(opts, [:include_obfuscation, :request_options])
 
     :get
     |> Operation.new("/agents/sessions/{session_id}/events", "listAgentSessionEvents",
@@ -1853,11 +3253,13 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
     )
     |> Operation.path("session_id", session_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("include_obfuscation", opts[:include_obfuscation], type: :boolean)
     |> Operation.stream(client, {:sse, {:json, SessionEvent}}, opts[:request_options])
   end
 
@@ -1881,8 +3283,13 @@ defmodule OctridevOpenai.Agents do
 
   ## Options
 
-    * `:idempotency_key` - An optional client-generated key that makes retries of submitted
-      messages idempotent.
+    * `:idempotency_key` - An optional client-generated key for message submissions. Retry the same
+      message with the same key and identical input within the 24-hour replay
+      window; a retry replays the original outcome if it is available. After
+      the window expires, a key whose outcome is unavailable may return 409.
+      After a timeout or server error, inspect the session history and items
+      before resubmitting. Use a new key for a new message, or only after
+      confirming the earlier message did not execute.
 
   ## Example
 
@@ -1890,13 +3297,8 @@ defmodule OctridevOpenai.Agents do
         OctridevOpenai.Agents.create_session_events(client, "session-1", %{
           events: [
             %{
-              "type" => "agent.session.input.computer_use_approval_request_result",
-              "request_id" => "request-1",
-              "response" => %{
-                "type" => "browser_authentication",
-                "action" => "submit",
-                "fields" => [%{"field_id" => "field-1", "value" => "value"}]
-              }
+              "type" => "agent.session.input.set_outcome",
+              "outcome" => %{"model" => "model", "input" => "input", "max_iterations" => 0}
             }
           ]
         })
@@ -1918,6 +3320,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       },
@@ -1982,6 +3385,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -2019,6 +3423,144 @@ defmodule OctridevOpenai.Agents do
     )
   end
 
+  @typedoc "Options of `list_session_outcome_evaluations/4`."
+  @type list_session_outcome_evaluations_options :: [
+          limit: integer(),
+          order: ListOrderParam.t(),
+          after: String.t(),
+          request_options: Client.request_options()
+        ]
+
+  @doc """
+  Lists evaluations for a session outcome in turn order, including evaluations
+  that are still pending. Use `limit`, `order`, and `after` to control page
+  size, sort order, and the cursor for retrieving subsequent results.
+
+  Lists evaluations in turn order, including pending evaluations.
+
+  ## Options
+
+    * `:limit` - The maximum number of resources to return, between 1 and 100. Defaults
+      to 20.
+    * `:order` - The order in which resources are returned. Defaults to `desc`.
+    * `:after` - Return resources after this resource ID in the selected order.
+
+  ## Example
+
+      {:ok, outcome_evaluation_list_resource} =
+        OctridevOpenai.Agents.list_session_outcome_evaluations(client, "session-1", "outcome-1")
+  """
+  @spec list_session_outcome_evaluations(Client.t(), String.t(), String.t(), list_session_outcome_evaluations_options()) ::
+          {:ok, OutcomeEvaluationListResource.t()} | {:error, Error.t()}
+  def list_session_outcome_evaluations(%Client{} = client, session_id, outcome_id, opts \\ []) do
+    opts = Client.validate!(opts, [:limit, :order, :after, :request_options])
+
+    :get
+    |> Operation.new(
+      "/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations",
+      "listAgentSessionOutcomeEvaluations",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("session_id", session_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("outcome_id", outcome_id, type: :string, max_length: 1_048_576)
+    |> Operation.query("limit", opts[:limit], type: :integer, min: 1, max: 100)
+    |> Operation.query("order", opts[:order], type: ListOrderParam)
+    |> Operation.query("after", opts[:after], type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, OutcomeEvaluationListResource}, opts[:request_options])
+  end
+
+  @doc "Same as `list_session_outcome_evaluations/4`, but returns the result or raises the error."
+  @spec list_session_outcome_evaluations!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_session_outcome_evaluations_options()
+        ) :: OutcomeEvaluationListResource.t()
+  def list_session_outcome_evaluations!(%Client{} = client, session_id, outcome_id, opts \\ []) do
+    client |> list_session_outcome_evaluations(session_id, outcome_id, opts) |> Error.unwrap!()
+  end
+
+  @doc """
+  The items of `list_session_outcome_evaluations/4` across every page, fetched
+  as they are read. Takes the same arguments, and raises an error where that
+  function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.Agents.list_session_outcome_evaluations_stream!("session-1", "outcome-1")
+      |> Enum.take(100)
+  """
+  @spec list_session_outcome_evaluations_stream!(
+          Client.t(),
+          String.t(),
+          String.t(),
+          list_session_outcome_evaluations_options()
+        ) :: PageStream.t(OutcomeEvaluationResource.t())
+  def list_session_outcome_evaluations_stream!(%Client{} = client, session_id, outcome_id, opts \\ []) do
+    PageStream.new(&list_session_outcome_evaluations(client, session_id, outcome_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [path: [:last_id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves a single evaluation for a session outcome, including its latest
+  status. Use the `session_id`, `outcome_id`, and `evaluation_id` path values to
+  identify the evaluation.
+
+  Returns one evaluation and its latest status.
+
+  ## Example
+
+      {:ok, outcome_evaluation_resource} =
+        OctridevOpenai.Agents.get_session_outcome_evaluation(
+          client,
+          "session-1",
+          "outcome-1",
+          "evaluation-1"
+        )
+  """
+  @spec get_session_outcome_evaluation(Client.t(), String.t(), String.t(), String.t(), Client.call_options()) ::
+          {:ok, OutcomeEvaluationResource.t()} | {:error, Error.t()}
+  def get_session_outcome_evaluation(%Client{} = client, session_id, outcome_id, evaluation_id, opts \\ []) do
+    opts = Client.validate!(opts, [:request_options])
+
+    :get
+    |> Operation.new(
+      "/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}",
+      "getAgentSessionOutcomeEvaluation",
+      error_types: %{
+        400 => ErrorResponse2,
+        401 => ErrorResponse2,
+        404 => ErrorResponse2,
+        409 => ErrorResponse2,
+        429 => ErrorResponse2,
+        500 => ErrorResponse2,
+        503 => ErrorResponse2
+      }
+    )
+    |> Operation.path("session_id", session_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("outcome_id", outcome_id, type: :string, max_length: 1_048_576)
+    |> Operation.path("evaluation_id", evaluation_id, type: :string, max_length: 1_048_576)
+    |> Operation.run(client, {:json, OutcomeEvaluationResource}, opts[:request_options])
+  end
+
+  @doc "Same as `get_session_outcome_evaluation/5`, but returns the result or raises the error."
+  @spec get_session_outcome_evaluation!(Client.t(), String.t(), String.t(), String.t(), Client.call_options()) ::
+          OutcomeEvaluationResource.t()
+  def get_session_outcome_evaluation!(%Client{} = client, session_id, outcome_id, evaluation_id, opts \\ []) do
+    client |> get_session_outcome_evaluation(session_id, outcome_id, evaluation_id, opts) |> Error.unwrap!()
+  end
+
   @typedoc "Options of `list_session_traces/3`."
   @type list_session_traces_options :: [
           limit: integer(),
@@ -2030,8 +3572,11 @@ defmodule OctridevOpenai.Agents do
   @doc """
   Lists published root-turn traces as OTLP JSON, ordered by turn creation time
   and ID. Unpublished traces are skipped. Each page returns data available when
-  read; it does not wait for late traces. Trace reads and the JSON response are
-  limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+  read; it does not wait for late traces. Pages may contain fewer traces than
+  requested to fit the 16 MiB response limit. When `has_more` is true, pass
+  `last_id` as `after` to continue. If the first trace exceeds 16 MiB before
+  conversion or cannot fit on a page by itself, the API returns a
+  `trace_too_large` error.
 
   ## Arguments
 
@@ -2062,6 +3607,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -2141,6 +3687,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -2206,6 +3753,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }
@@ -2264,6 +3812,7 @@ defmodule OctridevOpenai.Agents do
         403 => ErrorResponse2,
         404 => ErrorResponse2,
         409 => ErrorResponse2,
+        429 => ErrorResponse2,
         500 => ErrorResponse2,
         503 => ErrorResponse2
       }

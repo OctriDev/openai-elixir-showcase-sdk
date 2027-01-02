@@ -19,12 +19,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventSessionCreated do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"session.created" | String.t(),
+          type: :"session.created",
           session: RealtimeSession.t()
         }
 
-  @enforce_keys [:event_id, :type, :session]
-  defstruct [:event_id, :type, :session]
+  @enforce_keys [:event_id, :session]
+  defstruct [:event_id, :session, type: :"session.created"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventSessionCreated do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"session.created"]}, required: true],
+      type: [type: {:enum, :strict, [:"session.created"]}, default: :"session.created", required: true],
       session: [type: RealtimeSession, required: true]
     ]
   end

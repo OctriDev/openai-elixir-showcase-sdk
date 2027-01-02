@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.EvalJsonlFileContentSource.ContentItem do
-  @moduledoc """
-  The content item object of the API.
-
-  ## Fields
-
-    * `:item`
-    * `:sample`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -12,6 +12,8 @@ defmodule OctridevOpenai.Models.SessionEvent do
 
   alias OctridevOpenai.Models.{
     SessionEventAgentOutputCommandExecutionOutputDelta,
+    SessionEventAgentSessionBudgetConsumedPercentage,
+    SessionEventAgentSessionBudgetReached,
     SessionEventAgentSessionCreated,
     SessionEventAgentSessionEnvironmentConnected,
     SessionEventAgentSessionEnvironmentDisconnected,
@@ -21,9 +23,17 @@ defmodule OctridevOpenai.Models.SessionEvent do
     SessionEventAgentSessionEnvironmentReady,
     SessionEventAgentSessionEnvironmentReset,
     SessionEventAgentSessionEnvironmentSuspended,
+    SessionEventAgentSessionExpired,
     SessionEventAgentSessionFailed,
     SessionEventAgentSessionIdle,
     SessionEventAgentSessionInProgress,
+    SessionEventAgentSessionOutcomeCleared,
+    SessionEventAgentSessionOutcomeEvaluationCompleted,
+    SessionEventAgentSessionOutcomeEvaluationFailed,
+    SessionEventAgentSessionOutcomeEvaluationHeartbeat,
+    SessionEventAgentSessionOutcomeEvaluationInterrupted,
+    SessionEventAgentSessionOutcomeEvaluationStarted,
+    SessionEventAgentSessionOutcomeSet,
     SessionEventAgentSessionRequiresAction,
     SessionEventAgentSessionSubagentActive,
     SessionEventAgentSessionSubagentClosed,
@@ -47,7 +57,15 @@ defmodule OctridevOpenai.Models.SessionEvent do
   }
 
   @type t ::
-          SessionEventError.t()
+          SessionEventAgentSessionOutcomeSet.t()
+          | SessionEventAgentSessionOutcomeCleared.t()
+          | SessionEventAgentSessionOutcomeEvaluationStarted.t()
+          | SessionEventAgentSessionOutcomeEvaluationHeartbeat.t()
+          | SessionEventAgentSessionOutcomeEvaluationCompleted.t()
+          | SessionEventAgentSessionOutcomeEvaluationFailed.t()
+          | SessionEventAgentSessionOutcomeEvaluationInterrupted.t()
+          | SessionEventError.t()
+          | SessionEventAgentSessionBudgetConsumedPercentage.t()
           | SessionEventAgentSessionEnvironmentReady.t()
           | SessionEventAgentSessionEnvironmentSuspended.t()
           | SessionEventAgentSessionEnvironmentExpired.t()
@@ -60,7 +78,9 @@ defmodule OctridevOpenai.Models.SessionEvent do
           | SessionEventAgentSessionTurnFailed.t()
           | SessionEventAgentSessionTurnCancelled.t()
           | SessionEventAgentSessionTurnItemAdded.t()
+          | SessionEventAgentSessionExpired.t()
           | SessionEventAgentSessionIdle.t()
+          | SessionEventAgentSessionBudgetReached.t()
           | SessionEventAgentSessionInProgress.t()
           | SessionEventAgentSessionRequiresAction.t()
           | SessionEventAgentSessionFailed.t()
@@ -87,7 +107,15 @@ defmodule OctridevOpenai.Models.SessionEvent do
   def __codec__ do
     {:union,
      [
+       SessionEventAgentSessionOutcomeSet,
+       SessionEventAgentSessionOutcomeCleared,
+       SessionEventAgentSessionOutcomeEvaluationStarted,
+       SessionEventAgentSessionOutcomeEvaluationHeartbeat,
+       SessionEventAgentSessionOutcomeEvaluationCompleted,
+       SessionEventAgentSessionOutcomeEvaluationFailed,
+       SessionEventAgentSessionOutcomeEvaluationInterrupted,
        SessionEventError,
+       SessionEventAgentSessionBudgetConsumedPercentage,
        SessionEventAgentSessionEnvironmentReady,
        SessionEventAgentSessionEnvironmentSuspended,
        SessionEventAgentSessionEnvironmentExpired,
@@ -100,7 +128,9 @@ defmodule OctridevOpenai.Models.SessionEvent do
        SessionEventAgentSessionTurnFailed,
        SessionEventAgentSessionTurnCancelled,
        SessionEventAgentSessionTurnItemAdded,
+       SessionEventAgentSessionExpired,
        SessionEventAgentSessionIdle,
+       SessionEventAgentSessionBudgetReached,
        SessionEventAgentSessionInProgress,
        SessionEventAgentSessionRequiresAction,
        SessionEventAgentSessionFailed,
@@ -124,8 +154,18 @@ defmodule OctridevOpenai.Models.SessionEvent do
      [
        tag: "type",
        mapping: %{
+         "agent.session.outcome.set" => SessionEventAgentSessionOutcomeSet,
+         "agent.session.outcome.cleared" => SessionEventAgentSessionOutcomeCleared,
+         "agent.session.outcome.evaluation.started" => SessionEventAgentSessionOutcomeEvaluationStarted,
+         "agent.session.outcome.evaluation.heartbeat" => SessionEventAgentSessionOutcomeEvaluationHeartbeat,
+         "agent.session.outcome.evaluation.completed" => SessionEventAgentSessionOutcomeEvaluationCompleted,
+         "agent.session.outcome.evaluation.failed" => SessionEventAgentSessionOutcomeEvaluationFailed,
+         "agent.session.outcome.evaluation.interrupted" => SessionEventAgentSessionOutcomeEvaluationInterrupted,
+         "agent.session.turn.reasoning_summary_text.delta" => SessionEventAgentSessionTurnReasoningSummaryTextDelta,
+         "agent.session.turn.reasoning_summary_part.done" => SessionEventAgentSessionTurnReasoningSummaryPartDone,
          "agent.session.turn.reasoning_summary_text.done" => SessionEventAgentSessionTurnReasoningSummaryTextDone,
          "error" => SessionEventError,
+         "agent.session.budget_consumed_percentage" => SessionEventAgentSessionBudgetConsumedPercentage,
          "agent.session.environment.ready" => SessionEventAgentSessionEnvironmentReady,
          "agent.session.environment.suspended" => SessionEventAgentSessionEnvironmentSuspended,
          "agent.session.environment.expired" => SessionEventAgentSessionEnvironmentExpired,
@@ -138,7 +178,9 @@ defmodule OctridevOpenai.Models.SessionEvent do
          "agent.session.turn.failed" => SessionEventAgentSessionTurnFailed,
          "agent.session.turn.cancelled" => SessionEventAgentSessionTurnCancelled,
          "agent.session.turn.item.added" => SessionEventAgentSessionTurnItemAdded,
+         "agent.session.expired" => SessionEventAgentSessionExpired,
          "agent.session.idle" => SessionEventAgentSessionIdle,
+         "agent.session.budget_reached" => SessionEventAgentSessionBudgetReached,
          "agent.session.in_progress" => SessionEventAgentSessionInProgress,
          "agent.session.requires_action" => SessionEventAgentSessionRequiresAction,
          "agent.session.failed" => SessionEventAgentSessionFailed,
@@ -154,9 +196,7 @@ defmodule OctridevOpenai.Models.SessionEvent do
          "agent.session.turn.content_part.done" => SessionEventAgentSessionTurnContentPartDone,
          "agent.session.turn.output_text.delta" => SessionEventAgentSessionTurnOutputTextDelta,
          "agent.session.turn.output_text.done" => SessionEventAgentSessionTurnOutputTextDone,
-         "agent.session.turn.reasoning_summary_part.added" => SessionEventAgentSessionTurnReasoningSummaryPartAdded,
-         "agent.session.turn.reasoning_summary_part.done" => SessionEventAgentSessionTurnReasoningSummaryPartDone,
-         "agent.session.turn.reasoning_summary_text.delta" => SessionEventAgentSessionTurnReasoningSummaryTextDelta
+         "agent.session.turn.reasoning_summary_part.added" => SessionEventAgentSessionTurnReasoningSummaryPartAdded
        },
        open: true
      ]}

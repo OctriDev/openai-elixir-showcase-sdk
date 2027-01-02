@@ -20,12 +20,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventRateLimitsUpdated do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"rate_limits.updated" | String.t(),
+          type: :"rate_limits.updated",
           rate_limits: [RateLimitsItem.t()]
         }
 
-  @enforce_keys [:event_id, :type, :rate_limits]
-  defstruct [:event_id, :type, :rate_limits]
+  @enforce_keys [:event_id, :rate_limits]
+  defstruct [:event_id, :rate_limits, type: :"rate_limits.updated"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventRateLimitsUpdated do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"rate_limits.updated"]}, required: true],
+      type: [type: {:enum, :strict, [:"rate_limits.updated"]}, default: :"rate_limits.updated", required: true],
       rate_limits: [type: {:list, RateLimitsItem}, required: true]
     ]
   end

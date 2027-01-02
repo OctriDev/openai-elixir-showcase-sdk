@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveHostedShellNetworkPolicyAllowlistParam do
   @moduledoc """
-  The live hosted shell network policy allowlist param object of the API.
-
   ## Fields
 
     * `:type` - Allow outbound network access only to specified domains. Always

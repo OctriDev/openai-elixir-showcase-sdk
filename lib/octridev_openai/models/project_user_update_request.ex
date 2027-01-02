@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectUserUpdateRequest do
   @moduledoc """
-  The project user update request object of the API.
-
   ## Fields
 
     * `:role` - `owner` or `member`

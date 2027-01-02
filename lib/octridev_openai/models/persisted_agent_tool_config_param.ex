@@ -11,9 +11,12 @@ defmodule OctridevOpenai.Models.PersistedAgentToolConfigParam do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    PersistedAgentToolConfigParamAutomations,
     PersistedAgentToolConfigParamComputerUse,
     PersistedAgentToolConfigParamFunction,
+    PersistedAgentToolConfigParamHistory,
     PersistedAgentToolConfigParamMcp,
+    PersistedAgentToolConfigParamMemory,
     PersistedAgentToolConfigParamProgrammaticToolCalling,
     PersistedAgentToolConfigParamToolSearch,
     PersistedAgentToolConfigParamWebSearch
@@ -26,6 +29,9 @@ defmodule OctridevOpenai.Models.PersistedAgentToolConfigParam do
           | PersistedAgentToolConfigParamMcp.t()
           | PersistedAgentToolConfigParamWebSearch.t()
           | PersistedAgentToolConfigParamComputerUse.t()
+          | PersistedAgentToolConfigParamAutomations.t()
+          | PersistedAgentToolConfigParamMemory.t()
+          | PersistedAgentToolConfigParamHistory.t()
           | map()
 
   @doc false
@@ -38,7 +44,10 @@ defmodule OctridevOpenai.Models.PersistedAgentToolConfigParam do
        PersistedAgentToolConfigParamProgrammaticToolCalling,
        PersistedAgentToolConfigParamMcp,
        PersistedAgentToolConfigParamWebSearch,
-       PersistedAgentToolConfigParamComputerUse
+       PersistedAgentToolConfigParamComputerUse,
+       PersistedAgentToolConfigParamAutomations,
+       PersistedAgentToolConfigParamMemory,
+       PersistedAgentToolConfigParamHistory
      ],
      [
        tag: "type",
@@ -48,7 +57,10 @@ defmodule OctridevOpenai.Models.PersistedAgentToolConfigParam do
          "programmatic_tool_calling" => PersistedAgentToolConfigParamProgrammaticToolCalling,
          "mcp" => PersistedAgentToolConfigParamMcp,
          "web_search" => PersistedAgentToolConfigParamWebSearch,
-         "computer_use" => PersistedAgentToolConfigParamComputerUse
+         "computer_use" => PersistedAgentToolConfigParamComputerUse,
+         "automations" => PersistedAgentToolConfigParamAutomations,
+         "memory" => PersistedAgentToolConfigParamMemory,
+         "history" => PersistedAgentToolConfigParamHistory
        },
        open: true
      ]}

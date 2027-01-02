@@ -12,17 +12,17 @@ defmodule OctridevOpenai.Models.ResponseWsError do
     * `:sequence_number` - The sequence number of an error emitted by the response stream.
     * `:error` - Details about the error.
     * `:stream_id` - The WebSocket lane that emitted this event. This field is present when
-      the originating `response.create` event supplied a `stream_id`.
+      the originating client event supplied a `stream_id`.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ErrorPayload
+  alias OctridevOpenai.Models
 
   @type t :: %__MODULE__{
           type: :error,
           status: integer() | nil,
           sequence_number: integer() | nil,
-          error: ErrorPayload.t(),
+          error: Models.ResponseWsError.Error.t(),
           stream_id: String.t() | nil
         }
 
@@ -38,7 +38,7 @@ defmodule OctridevOpenai.Models.ResponseWsError do
       type: [type: {:enum, :strict, [:error]}, default: :error, required: true],
       status: [type: :integer],
       sequence_number: [type: :integer],
-      error: [type: ErrorPayload, required: true],
+      error: [type: Models.ResponseWsError.Error, required: true],
       stream_id: [type: :string]
     ]
   end

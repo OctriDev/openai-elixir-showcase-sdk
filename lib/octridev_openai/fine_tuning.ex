@@ -15,6 +15,7 @@ defmodule OctridevOpenai.FineTuning do
     FineTuningCheckpointPermission,
     FineTuningJob,
     FineTuningJobCheckpoint,
+    FineTuningJobEvent,
     ListFineTuningCheckpointPermissionResponse,
     ListFineTuningJobCheckpointsResponse,
     ListFineTuningJobEventsResponse,
@@ -26,9 +27,14 @@ defmodule OctridevOpenai.FineTuning do
   }
 
   @doc """
-  Runs a grader against a model sample and, optionally, a data source item.
-  Supply a grader definition and `model_sample` to receive the overall reward,
-  grader metadata, and any sub-rewards.
+  Runs a grader against a model sample and dataset item. Supply a grader
+  definition and `model_sample` to evaluate the sample. This operation is
+  closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Run a grader.
 
@@ -51,6 +57,7 @@ defmodule OctridevOpenai.FineTuning do
           model_sample: "model_sample"
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec run_grader(Client.t(), RunGraderRequest.t() | RunGraderRequest.params(), Client.call_options()) ::
           {:ok, RunGraderResponse.t()} | {:error, Error.t()}
   def run_grader(%Client{} = client, params, opts \\ []) do
@@ -65,6 +72,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `run_grader/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec run_grader!(Client.t(), RunGraderRequest.t() | RunGraderRequest.params(), Client.call_options()) ::
           RunGraderResponse.t()
   def run_grader!(%Client{} = client, params, opts \\ []) do
@@ -72,9 +80,14 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc """
-  Validates a grader definition without running it against a model sample.
-  Supply a `grader` that matches one of the supported grader types to receive
-  the validated definition.
+  Validates a grader definition before you use it in a fine-tuning workflow.
+  Supply the grader configuration to check that it is valid. This operation is
+  closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Validate a grader.
 
@@ -96,6 +109,7 @@ defmodule OctridevOpenai.FineTuning do
           }
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec validate_grader(Client.t(), ValidateGraderRequest.t() | ValidateGraderRequest.params(), Client.call_options()) ::
           {:ok, ValidateGraderResponse.t()} | {:error, Error.t()}
   def validate_grader(%Client{} = client, params, opts \\ []) do
@@ -110,6 +124,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `validate_grader/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec validate_grader!(Client.t(), ValidateGraderRequest.t() | ValidateGraderRequest.params(), Client.call_options()) ::
           ValidateGraderResponse.t()
   def validate_grader!(%Client{} = client, params, opts \\ []) do
@@ -126,9 +141,15 @@ defmodule OctridevOpenai.FineTuning do
         ]
 
   @doc """
-  Lists permissions for a fine-tuned model checkpoint. Use `project_id` to
-  filter permissions by project and `after` to continue from a permission ID;
-  this endpoint requires an admin API key.
+  Lists permissions for a fine-tuned model checkpoint, optionally scoped to a
+  project. Use the checkpoint ID and pagination parameters to retrieve
+  permission records; an admin API key is required. This operation is closing
+  down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   **NOTE:** This endpoint requires an [admin API
   key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
@@ -156,6 +177,7 @@ defmodule OctridevOpenai.FineTuning do
           "ft-AF1WoRqd3aJAHsqc9NY7iL8F"
         )
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_checkpoint_permissions(Client.t(), String.t(), list_checkpoint_permissions_options()) ::
           {:ok, ListFineTuningCheckpointPermissionResponse.t()} | {:error, Error.t()}
   def list_checkpoint_permissions(%Client{} = client, fine_tuned_model_checkpoint, opts \\ []) do
@@ -176,6 +198,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `list_checkpoint_permissions/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_checkpoint_permissions!(Client.t(), String.t(), list_checkpoint_permissions_options()) ::
           ListFineTuningCheckpointPermissionResponse.t()
   def list_checkpoint_permissions!(%Client{} = client, fine_tuned_model_checkpoint, opts \\ []) do
@@ -205,9 +228,15 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc """
-  Creates permissions that let other projects in the organization access a
-  fine-tuned model checkpoint. Supply the target project IDs in `project_ids`;
-  this operation requires an admin API key.
+  Creates checkpoint permissions that let organization owners share a fine-tuned
+  model with other projects. Supply `project_ids` for the projects to grant
+  access to, and authenticate with an admin API key. This operation is closing
+  down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   **NOTE:** Calling this endpoint requires an [admin API
   key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
@@ -227,10 +256,11 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_checkpoint_permission} =
         OctridevOpenai.FineTuning.create_checkpoint_permission(
           client,
-          "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+          "ft:gpt-4.1-mini-2025-04-14:org:weather:B7R9VjQd",
           %{project_ids: ["project_ids"]}
         )
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_checkpoint_permission(
           Client.t(),
           String.t(),
@@ -252,6 +282,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `create_checkpoint_permission/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_checkpoint_permission!(
           Client.t(),
           String.t(),
@@ -263,9 +294,15 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc """
-  Deletes a permission for a fine-tuned model checkpoint. Use an admin API key
-  as an organization owner, and provide both identifiers to target the
-  permission. The response confirms whether the permission was deleted.
+  Deletes a permission for a fine-tuned model checkpoint. Identify the
+  checkpoint and the permission with `fine_tuned_model_checkpoint` and
+  `permission_id`, and authenticate with an admin API key. This operation is
+  closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   **NOTE:** This endpoint requires an [admin API
   key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
@@ -283,10 +320,11 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_checkpoint_permission} =
         OctridevOpenai.FineTuning.delete_checkpoint_permission(
           client,
-          "ft:gpt-4o-mini-2024-07-18:org:weather:B7R9VjQd",
+          "ft:gpt-4.1-mini-2025-04-14:org:weather:B7R9VjQd",
           "cp_zc4Q7MP6XxulcVzj4MZdwsAB"
         )
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_checkpoint_permission(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, DeleteFineTuningCheckpointPermissionResponse.t()} | {:error, Error.t()}
   def delete_checkpoint_permission(%Client{} = client, fine_tuned_model_checkpoint, permission_id, opts \\ []) do
@@ -304,6 +342,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `delete_checkpoint_permission/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_checkpoint_permission!(Client.t(), String.t(), String.t(), Client.call_options()) ::
           DeleteFineTuningCheckpointPermissionResponse.t()
   def delete_checkpoint_permission!(%Client{} = client, fine_tuned_model_checkpoint, permission_id, opts \\ []) do
@@ -311,11 +350,15 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc """
-  Creates and queues a fine-tuning job to train a model on a dataset. Supply
-  `model` and `training_file`, and optionally configure the training method,
-  validation data, integrations, and metadata. The job runs asynchronously;
-  retrieve it with GET /fine_tuning/jobs/{fine_tuning_job_id} to check its
-  status.
+  Creates and queues a fine-tuning job to train a model on a dataset. Provide
+  `model` and `training_file`, and configure the training method with `method`
+  or the deprecated `hyperparameters` field. This operation is closing down and
+  will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Creates a fine-tuning job which begins the process of creating a new model
   from a given dataset.
@@ -335,10 +378,11 @@ defmodule OctridevOpenai.FineTuning do
 
       {:ok, fine_tuning_job} =
         OctridevOpenai.FineTuning.create_job(client, %{
-          model: "gpt-4o-mini",
+          model: "gpt-4.1-mini-2025-04-14",
           training_file: "file-abc123"
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_job(
           Client.t(),
           CreateFineTuningJobRequest.t() | CreateFineTuningJobRequest.params(),
@@ -356,6 +400,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `create_job/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_job!(
           Client.t(),
           CreateFineTuningJobRequest.t() | CreateFineTuningJobRequest.params(),
@@ -375,9 +420,14 @@ defmodule OctridevOpenai.FineTuning do
 
   @doc """
   Lists fine-tuning jobs belonging to your organization. Use `after` to continue
-  from the last job in a previous page, and use `limit` to control how many jobs
-  to retrieve. You can filter jobs by metadata using the `metadata[k]=v` query
-  syntax.
+  from a previous result, `limit` to control the number of jobs, and `metadata`
+  to filter by metadata values. This operation is closing down and will be
+  removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   List your organization's fine-tuning jobs
 
@@ -398,6 +448,7 @@ defmodule OctridevOpenai.FineTuning do
 
       {:ok, paginated_fine_tuning_jobs} = OctridevOpenai.FineTuning.list_jobs(client)
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_jobs(Client.t(), list_jobs_options()) ::
           {:ok, ListPaginatedFineTuningJobsResponse.t()} | {:error, Error.t()}
   def list_jobs(%Client{} = client, opts \\ []) do
@@ -417,15 +468,39 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `list_jobs/2`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_jobs!(Client.t(), list_jobs_options()) :: ListPaginatedFineTuningJobsResponse.t()
   def list_jobs!(%Client{} = client, opts \\ []) do
     client |> list_jobs(opts) |> Error.unwrap!()
   end
 
   @doc """
-  Retrieves details for a fine-tuning job. Use `fine_tuning_job_id` to identify
-  the job whose status, model, and training details you need. The response
-  includes result file IDs when they are available.
+  The items of `list_jobs/2` across every page, fetched as they are read. Takes
+  the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.FineTuning.list_jobs_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_jobs_stream!(Client.t(), list_jobs_options()) :: PageStream.t(FineTuningJob.t())
+  def list_jobs_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list_jobs(client, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [last_item: [:id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves the details and current status of a fine-tuning job. Supply
+  `fine_tuning_job_id` to identify the job whose configuration and results you
+  need. This operation is closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Get info about a fine-tuning job.
 
@@ -441,6 +516,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job} =
         OctridevOpenai.FineTuning.retrieve_job(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec retrieve_job(Client.t(), String.t(), Client.call_options()) :: {:ok, FineTuningJob.t()} | {:error, Error.t()}
   def retrieve_job(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -454,15 +530,21 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `retrieve_job/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec retrieve_job!(Client.t(), String.t(), Client.call_options()) :: FineTuningJob.t()
   def retrieve_job!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     client |> retrieve_job(fine_tuning_job_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Cancels a fine-tuning job immediately. Use `fine_tuning_job_id` to identify
-  the job you want to stop. The response returns the job object with its current
-  status.
+  Cancels a fine-tuning job immediately. Supply `fine_tuning_job_id` to identify
+  the job to cancel; the job must be in a state that allows cancellation. This
+  operation is closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Immediately cancel a fine-tune job.
 
@@ -475,6 +557,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job} =
         OctridevOpenai.FineTuning.cancel_job(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_job(Client.t(), String.t(), Client.call_options()) :: {:ok, FineTuningJob.t()} | {:error, Error.t()}
   def cancel_job(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -488,6 +571,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `cancel_job/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_job!(Client.t(), String.t(), Client.call_options()) :: FineTuningJob.t()
   def cancel_job!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     client |> cancel_job(fine_tuning_job_id, opts) |> Error.unwrap!()
@@ -497,9 +581,15 @@ defmodule OctridevOpenai.FineTuning do
   @type list_job_checkpoints_options :: [after: String.t(), limit: integer(), request_options: Client.request_options()]
 
   @doc """
-  Lists checkpoints produced by a fine-tuning job. Use `fine_tuning_job_id` to
-  select the job, and use `after` to continue from a checkpoint on a previous
-  page. Set `limit` to control the number of checkpoints retrieved.
+  Lists the model checkpoints produced by a fine-tuning job. Supply
+  `fine_tuning_job_id` to select the job, and use `after` and `limit` to page
+  through its checkpoints. This operation is closing down and will be removed on
+  December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   List checkpoints for a fine-tuning job.
 
@@ -518,6 +608,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job_checkpoints} =
         OctridevOpenai.FineTuning.list_job_checkpoints(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_job_checkpoints(Client.t(), String.t(), list_job_checkpoints_options()) ::
           {:ok, ListFineTuningJobCheckpointsResponse.t()} | {:error, Error.t()}
   def list_job_checkpoints(%Client{} = client, fine_tuning_job_id, opts \\ []) do
@@ -534,6 +625,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `list_job_checkpoints/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_job_checkpoints!(Client.t(), String.t(), list_job_checkpoints_options()) ::
           ListFineTuningJobCheckpointsResponse.t()
   def list_job_checkpoints!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
@@ -564,9 +656,15 @@ defmodule OctridevOpenai.FineTuning do
   @type list_events_options :: [after: String.t(), limit: integer(), request_options: Client.request_options()]
 
   @doc """
-  Lists status-update events for a fine-tuning job. Use `fine_tuning_job_id` to
-  select the job, and use `after` to continue from an event on a previous page.
-  Set `limit` to control the number of events retrieved.
+  Lists status events recorded for a fine-tuning job. Supply
+  `fine_tuning_job_id` to select the job, and use `after` and `limit` to
+  retrieve events in pages. This operation is closing down and will be removed
+  on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Get status updates for a fine-tuning job.
 
@@ -584,6 +682,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job_events} =
         OctridevOpenai.FineTuning.list_events(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_events(Client.t(), String.t(), list_events_options()) ::
           {:ok, ListFineTuningJobEventsResponse.t()} | {:error, Error.t()}
   def list_events(%Client{} = client, fine_tuning_job_id, opts \\ []) do
@@ -600,15 +699,39 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `list_events/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_events!(Client.t(), String.t(), list_events_options()) :: ListFineTuningJobEventsResponse.t()
   def list_events!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     client |> list_events(fine_tuning_job_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Pauses a fine-tuning job that supports pausing. Use `fine_tuning_job_id` to
-  identify the job you want to pause. The response returns the job object and
-  its current status.
+  The items of `list_events/3` across every page, fetched as they are read.
+  Takes the same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.FineTuning.list_events_stream!("ft-AF1WoRqd3aJAHsqc9NY7iL8F")
+      |> Enum.take(100)
+  """
+  @spec list_events_stream!(Client.t(), String.t(), list_events_options()) :: PageStream.t(FineTuningJobEvent.t())
+  def list_events_stream!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
+    PageStream.new(&list_events(client, fine_tuning_job_id, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [last_item: [:id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Pauses a fine-tuning job that supports pausing and is in a state that permits
+  it. Supply `fine_tuning_job_id` to select the job to pause. This operation is
+  closing down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Pause a fine-tune job.
 
@@ -621,6 +744,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job} =
         OctridevOpenai.FineTuning.pause_job(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec pause_job(Client.t(), String.t(), Client.call_options()) :: {:ok, FineTuningJob.t()} | {:error, Error.t()}
   def pause_job(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -634,15 +758,21 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `pause_job/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec pause_job!(Client.t(), String.t(), Client.call_options()) :: FineTuningJob.t()
   def pause_job!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     client |> pause_job(fine_tuning_job_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Resumes a paused fine-tuning job that supports resuming. Use
-  `fine_tuning_job_id` to identify the job you want to resume. The response
-  returns the job object and its current status.
+  Resumes a paused fine-tuning job that supports resuming. Supply
+  `fine_tuning_job_id` to identify the job to resume. This operation is closing
+  down and will be removed on December 15, 2026.
+
+  This operation shut down for self-serve fine-tuning on December 15, 2026.
+  Existing fine-tuned models can serve requests until their base model shuts
+  down. See the [fine-tuning deprecation
+  notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
   Resume a fine-tune job.
 
@@ -655,6 +785,7 @@ defmodule OctridevOpenai.FineTuning do
       {:ok, fine_tuning_job} =
         OctridevOpenai.FineTuning.resume_job(client, "ft-AF1WoRqd3aJAHsqc9NY7iL8F")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec resume_job(Client.t(), String.t(), Client.call_options()) :: {:ok, FineTuningJob.t()} | {:error, Error.t()}
   def resume_job(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -668,6 +799,7 @@ defmodule OctridevOpenai.FineTuning do
   end
 
   @doc "Same as `resume_job/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec resume_job!(Client.t(), String.t(), Client.call_options()) :: FineTuningJob.t()
   def resume_job!(%Client{} = client, fine_tuning_job_id, opts \\ []) do
     client |> resume_job(fine_tuning_job_id, opts) |> Error.unwrap!()

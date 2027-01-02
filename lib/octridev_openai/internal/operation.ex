@@ -131,7 +131,7 @@ defmodule OctridevOpenai.Internal.Operation do
 
   @doc """
   Sends the body as the media type the caller names, or else as the first one
-  that takes a value like it.
+  that takes a value like it: a form when there is a file in it.
   """
   @spec body_variant(t(), term(), String.t() | nil, keyword(), [variant()]) :: t()
   def body_variant(operation, value, content_type, options, variants) do
@@ -144,8 +144,27 @@ defmodule OctridevOpenai.Internal.Operation do
         body(operation, format, value, codec, [content_type: content_type || type] ++ rules ++ options)
       end
 
-    Enum.find(attempts, hd(attempts), &(&1.errors == operation.errors))
+    case Enum.filter(attempts, &(&1.errors == operation.errors)) do
+      [] -> hd(attempts)
+      fitting -> Enum.min_by(fitting, &form_rank/1)
+    end
   end
+
+  # A form with a file in it goes before JSON, and one without a file after it.
+  defp form_rank(%{body: {:multipart, fields, _content_type, [_ | _] = options}}) when is_map(fields) do
+    files = options[:files] || []
+
+    cond do
+      files == [] -> 1
+      Enum.any?(files, &file?(fields[&1])) -> 0
+      true -> 2
+    end
+  end
+
+  defp form_rank(_operation), do: 1
+
+  defp file?(values) when is_list(values), do: Enum.any?(values, &file?/1)
+  defp file?(value), do: is_binary(value) or is_struct(value, Upload)
 
   defp kinds(value) when is_binary(value), do: [:text, :bytes]
   defp kinds(%Upload{}), do: [:bytes]

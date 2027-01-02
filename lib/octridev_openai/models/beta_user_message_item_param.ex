@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaUserMessageItemParam do
   @moduledoc """
-  The beta user message item param object of the API.
-
   ## Fields
 
     * `:agent`
@@ -22,13 +20,13 @@ defmodule OctridevOpenai.Models.BetaUserMessageItemParam do
           agent: BetaAgentTagParam.t() | nil,
           id: String.t() | nil,
           type: :message,
-          role: :user | String.t(),
+          role: :user,
           content: [BetaUserMessageItemParamContentItem.t()] | String.t() | term(),
           status: String.t() | nil
         }
 
-  @enforce_keys [:role, :content]
-  defstruct [:agent, :id, :role, :content, :status, type: :message]
+  @enforce_keys [:content]
+  defstruct [:agent, :id, :content, :status, type: :message, role: :user]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +37,7 @@ defmodule OctridevOpenai.Models.BetaUserMessageItemParam do
       agent: [type: {:nullable, BetaAgentTagParam}],
       id: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
-      role: [type: {:enum, :open, [:user]}, required: true],
+      role: [type: {:enum, :strict, [:user]}, default: :user, required: true],
       content: [
         type:
           {:union, [{:list, BetaUserMessageItemParamContentItem}, {:constrained, :string, [max_length: 10_485_760]}],

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SubmitToolOutputsRunRequest.ToolOutputsItem do
   @moduledoc """
-  The tool outputs item object of the API.
-
   ## Fields
 
     * `:tool_call_id` - The ID of the tool call in the `required_action` object within the run

@@ -50,10 +50,10 @@ defmodule OctridevOpenai.Chatkit do
   end
 
   @doc """
-  Creates a ChatKit session powered by a specified workflow. Supply `workflow`
-  with its required `id` and a non-empty `user` identifier; optionally configure
-  expiration, rate limits, tracing, and ChatKit features. The response includes
-  the session's client secret, expiration time, and resolved configuration.
+  Creates a ChatKit session for the specified workflow and end user. Supply
+  `workflow` and `user`; optionally configure session expiration, request
+  limits, or ChatKit features. The response includes an ephemeral client secret
+  and the resolved session configuration.
 
   Create a ChatKit session.
 
@@ -101,10 +101,10 @@ defmodule OctridevOpenai.Chatkit do
         ]
 
   @doc """
-  Lists items belonging to a ChatKit thread. Use `after` or `before` to select
-  items relative to a thread item ID, and use `limit` and `order` to control the
-  result set. The response includes pagination identifiers and a `has_more`
-  flag.
+  Lists items belonging to a ChatKit thread in creation-time order. Use `after`
+  or `before` to navigate the result set, and `limit` and `order` to control
+  page size and sort direction. The response includes cursor item IDs and a
+  `has_more` flag for continuing pagination.
 
   List items that belong to a ChatKit thread.
 
@@ -167,8 +167,9 @@ defmodule OctridevOpenai.Chatkit do
   end
 
   @doc """
-  Retrieves a ChatKit thread by its identifier. Use `thread_id` to select the
-  thread whose status and metadata you need.
+  Retrieves a ChatKit thread by its identifier, including its creation time,
+  current status, title, and user. Use `thread_id` to select the thread you want
+  to inspect.
 
   Retrieve a ChatKit thread by its identifier.
 

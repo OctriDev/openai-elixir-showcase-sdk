@@ -44,12 +44,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Lists assistant configurations available to the authenticated user. Use
-  `after` or `before` to navigate the list, and `limit` and `order` to control
-  page size and sorting. This operation is closing down and will be removed on a
-  date not specified here.
+  Lists assistants available to your account, returning a cursor-paginated
+  collection. Use `limit` to set the page size, `order` to sort by creation
+  time, and `after` or `before` to navigate the list. This operation is closing
+  down and will be removed on August 26, 2026.
 
-  Returns a list of assistants.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Returns a list of assistants.
 
   ## Options
 
@@ -110,13 +113,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Creates an assistant configuration with a model and optional instructions,
-  tools, and response settings. Supply `model` and add only the configuration
-  fields you need; numeric sampling settings and text lengths have schema
-  limits. This operation is closing down and will be removed on a date not
-  specified here.
+  Creates an assistant configured with a model and optional instructions, tools,
+  and other settings. Provide `model` and set any optional configuration fields
+  you need, such as `tools`, `temperature`, or `response_format`. This operation
+  is closing down and will be removed on August 26, 2026.
 
-  Create an assistant with a model and instructions.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create an assistant with a model and instructions.
 
   ## Arguments
 
@@ -148,12 +153,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Retrieves an assistant configuration by its identifier. Use `assistant_id` to
-  select the assistant whose model, instructions, tools, and other settings you
-  need to inspect. This operation is closing down and will be removed on a date
-  not specified here.
+  Retrieves an assistant by its identifier, including its model, instructions,
+  tools, and configuration. Provide the `assistant_id` for the assistant you
+  want to inspect. This operation is closing down and will be removed on August
+  26, 2026.
 
-  Retrieves an assistant.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Retrieves an assistant.
 
   ## Arguments
 
@@ -182,12 +190,14 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Updates an assistant's model, instructions, tools, or other configuration.
-  Supply only the fields you want to change; fields not included in the request
-  are not specified for update. This operation is closing down and will be
-  removed on a date not specified here.
+  Updates the configuration of an existing assistant. Supply the `assistant_id`
+  and any settings you want to modify; all body fields are optional. This
+  operation is closing down and will be removed on August 26, 2026.
 
-  Modifies an assistant.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Modifies an assistant.
 
   ## Arguments
 
@@ -230,12 +240,14 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Deletes an assistant configuration identified by `assistant_id`. Use this
-  operation when the assistant is no longer needed; the response confirms the
-  deletion. This operation is closing down and will be removed on a date not
-  specified here.
+  Deletes an assistant by its identifier. Provide the `assistant_id` of the
+  assistant to remove. This operation is closing down and will be removed on
+  August 26, 2026.
 
-  Delete an assistant.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Delete an assistant.
 
   ## Arguments
 
@@ -265,12 +277,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Creates a thread that can contain messages and resources for assistant tools.
-  Provide `messages` to seed the thread, or `tool_resources` to make files or
-  vector stores available to tools. You can also attach structured `metadata` to
-  the thread.
+  Creates a thread, optionally preloaded with messages, metadata, and tool
+  resources. Supply `messages` to start the thread with content; each message
+  requires a `role` and `content`. This operation is closing down and will be
+  removed on August 26, 2026.
 
-  Create a thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a thread.
 
   ## Arguments
 
@@ -284,6 +299,7 @@ defmodule OctridevOpenai.Assistants do
           messages: [%{role: :user, content: "content"}]
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_thread(Client.t(), CreateThreadRequest.t() | CreateThreadRequest.params() | nil, Client.call_options()) ::
           {:ok, ThreadObject.t()} | {:error, Error.t()}
   def create_thread(%Client{} = client, params \\ nil, opts \\ []) do
@@ -296,6 +312,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `create_thread/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_thread!(Client.t(), CreateThreadRequest.t() | CreateThreadRequest.params() | nil, Client.call_options()) ::
           ThreadObject.t()
   def create_thread!(%Client{} = client, params \\ nil, opts \\ []) do
@@ -303,12 +320,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Creates a thread and starts an assistant run in one request. Supply
-  `assistant_id` and optionally configure the thread, model, tools, sampling,
-  and token limits; `stream` returns run events as server-sent events. The run
-  can remain queued or in progress, so check its status to track completion.
+  Creates a thread and starts an assistant run in a single request. Supply
+  `assistant_id` and optionally configure the thread, model, instructions,
+  tools, token limits, and generation settings. This operation is closing down
+  and will be removed on August 26, 2026.
 
-  Create a thread and run it in one request.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a thread and run it in one request.
 
   ## Arguments
 
@@ -320,6 +340,7 @@ defmodule OctridevOpenai.Assistants do
       {:ok, run_object} =
         OctridevOpenai.Assistants.create_thread_and_run(client, %{assistant_id: "assistant-1"})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_thread_and_run(
           Client.t(),
           CreateThreadAndRunRequest.t() | CreateThreadAndRunRequest.params(),
@@ -335,6 +356,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `create_thread_and_run/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_thread_and_run!(
           Client.t(),
           CreateThreadAndRunRequest.t() | CreateThreadAndRunRequest.params(),
@@ -345,12 +367,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Creates a thread and starts an assistant run in one request. Supply
-  `assistant_id` and optionally configure the thread, model, tools, sampling,
-  and token limits; `stream` returns run events as server-sent events. The run
-  can remain queued or in progress, so check its status to track completion.
+  Creates a thread and starts an assistant run in a single request. Supply
+  `assistant_id` and optionally configure the thread, model, instructions,
+  tools, token limits, and generation settings. This operation is closing down
+  and will be removed on August 26, 2026.
 
-  Create a thread and run it in one request.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a thread and run it in one request.
 
   ## Arguments
 
@@ -363,6 +388,7 @@ defmodule OctridevOpenai.Assistants do
       |> OctridevOpenai.Assistants.create_thread_and_run_stream!(%{assistant_id: "assistant-1"})
       |> Enum.each(&IO.inspect/1)
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_thread_and_run_stream!(
           Client.t(),
           CreateThreadAndRunRequest.t() | CreateThreadAndRunRequest.params(),
@@ -378,10 +404,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Retrieves a thread and its associated details. Use the thread's identifier to
-  fetch its creation timestamp, tool resources, and metadata.
+  Retrieves a thread by its identifier, including its creation timestamp,
+  metadata, and tool resources. Use `thread_id` to select the thread to
+  retrieve. This operation is closing down and will be removed on August 26,
+  2026.
 
-  Retrieves a thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Retrieves a thread.
 
   ## Arguments
 
@@ -391,6 +422,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, thread_object} = OctridevOpenai.Assistants.get_thread(client, "thread-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_thread(Client.t(), String.t(), Client.call_options()) :: {:ok, ThreadObject.t()} | {:error, Error.t()}
   def get_thread(%Client{} = client, thread_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -402,17 +434,21 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `get_thread/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_thread!(Client.t(), String.t(), Client.call_options()) :: ThreadObject.t()
   def get_thread!(%Client{} = client, thread_id, opts \\ []) do
     client |> get_thread(thread_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Updates the configurable details of a thread. Supply `metadata` to attach
-  structured key-value pairs, or `tool_resources` to provide resources for the
-  assistant's tools. The thread identifier selects which thread to update.
+  Updates a thread's metadata and tool resources. Use `thread_id` to select the
+  thread and provide the settings to update in the request body. This operation
+  is closing down and will be removed on August 26, 2026.
 
-  Modifies a thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Modifies a thread.
 
   ## Arguments
 
@@ -424,6 +460,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, thread_object} = OctridevOpenai.Assistants.modify_thread(client, "thread-1", %{})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_thread(
           Client.t(),
           String.t(),
@@ -441,6 +478,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `modify_thread/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_thread!(
           Client.t(),
           String.t(),
@@ -452,10 +490,13 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Deletes a thread. Use the thread's identifier to select the thread to remove;
-  the response confirms the deletion.
+  Deletes a thread by its identifier. Use `thread_id` to select the thread to
+  remove. This operation is closing down and will be removed on August 26, 2026.
 
-  Delete a thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Delete a thread.
 
   ## Arguments
 
@@ -465,6 +506,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, thread} = OctridevOpenai.Assistants.delete_thread(client, "thread-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_thread(Client.t(), String.t(), Client.call_options()) ::
           {:ok, DeleteThreadResponse.t()} | {:error, Error.t()}
   def delete_thread(%Client{} = client, thread_id, opts \\ []) do
@@ -477,6 +519,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `delete_thread/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_thread!(Client.t(), String.t(), Client.call_options()) :: DeleteThreadResponse.t()
   def delete_thread!(%Client{} = client, thread_id, opts \\ []) do
     client |> delete_thread(thread_id, opts) |> Error.unwrap!()
@@ -493,11 +536,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Lists messages belonging to a thread. Use `run_id` to filter by the run that
-  generated the messages and `order` to control their creation-time order. Use
-  `after` or `before` cursors to navigate the results.
+  Lists messages belonging to a thread, with options to filter by run, set the
+  sort order, and navigate the results using cursors. Use `limit`, `order`,
+  `after`, and `before` to control the returned page. This operation is closing
+  down and will be removed on August 26, 2026.
 
-  Returns a list of messages for a given thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Returns a list of messages for a given thread.
 
   ## Arguments
 
@@ -525,6 +572,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, messages} = OctridevOpenai.Assistants.list_messages(client, "thread-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_messages(Client.t(), String.t(), list_messages_options()) ::
           {:ok, ListMessagesResponse.t()} | {:error, Error.t()}
   def list_messages(%Client{} = client, thread_id, opts \\ []) do
@@ -542,6 +590,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `list_messages/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_messages!(Client.t(), String.t(), list_messages_options()) :: ListMessagesResponse.t()
   def list_messages!(%Client{} = client, thread_id, opts \\ []) do
     client |> list_messages(thread_id, opts) |> Error.unwrap!()
@@ -566,11 +615,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Creates a message in a thread. Provide the message `role` and `content`, and
-  optionally include file attachments or metadata. Use this operation to add a
-  user or assistant message to an existing conversation thread.
+  Creates a message in a thread, with optional file attachments and metadata.
+  Provide `role` and `content`; use `user` for user-generated messages or
+  `assistant` to insert an assistant message. This operation is closing down and
+  will be removed on August 26, 2026.
 
-  Create a message.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a message.
 
   ## Arguments
 
@@ -588,6 +641,7 @@ defmodule OctridevOpenai.Assistants do
           content: "content"
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_message(
           Client.t(),
           String.t(),
@@ -605,6 +659,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `create_message/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_message!(
           Client.t(),
           String.t(),
@@ -616,11 +671,14 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Retrieves a message from a thread. Provide both identifiers to select the
-  thread and the message whose role, content, status, and associated details you
-  need.
+  Retrieves a message from a thread, including its role, content, status, and
+  attachments. Use `thread_id` and `message_id` to identify the message. This
+  operation is closing down and will be removed on August 26, 2026.
 
-  Retrieve a message.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Retrieve a message.
 
   ## Arguments
 
@@ -634,6 +692,7 @@ defmodule OctridevOpenai.Assistants do
       {:ok, message_object} =
         OctridevOpenai.Assistants.get_message(client, "thread-1", "message-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_message(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, MessageObject.t()} | {:error, Error.t()}
   def get_message(%Client{} = client, thread_id, message_id, opts \\ []) do
@@ -647,18 +706,21 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `get_message/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_message!(Client.t(), String.t(), String.t(), Client.call_options()) :: MessageObject.t()
   def get_message!(%Client{} = client, thread_id, message_id, opts \\ []) do
     client |> get_message(thread_id, message_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Updates the metadata attached to a message in a thread. Provide the thread and
-  message identifiers to select the message, then supply metadata key-value
-  pairs to change. Use this operation when you need to update message metadata
-  without changing its content.
+  Updates metadata on a message in a thread. Use `thread_id` and `message_id` to
+  identify the message, and provide the metadata key-value pairs to attach. This
+  operation is closing down and will be removed on August 26, 2026.
 
-  Modifies a message.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Modifies a message.
 
   ## Arguments
 
@@ -672,6 +734,7 @@ defmodule OctridevOpenai.Assistants do
       {:ok, message_object} =
         OctridevOpenai.Assistants.modify_message(client, "thread-1", "message-1", %{})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_message(
           Client.t(),
           String.t(),
@@ -691,6 +754,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `modify_message/5`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_message!(
           Client.t(),
           String.t(),
@@ -703,10 +767,14 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Deletes a message from a thread. Provide both identifiers to select the thread
-  and the message to remove; the response confirms the deletion.
+  Deletes a message from a thread. Use `thread_id` and `message_id` to identify
+  the thread and the message to remove. This operation is closing down and will
+  be removed on August 26, 2026.
 
-  Deletes a message.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Deletes a message.
 
   ## Arguments
 
@@ -717,6 +785,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, message} = OctridevOpenai.Assistants.delete_message(client, "thread-1", "message-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_message(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, DeleteMessageResponse.t()} | {:error, Error.t()}
   def delete_message(%Client{} = client, thread_id, message_id, opts \\ []) do
@@ -730,6 +799,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `delete_message/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_message!(Client.t(), String.t(), String.t(), Client.call_options()) :: DeleteMessageResponse.t()
   def delete_message!(%Client{} = client, thread_id, message_id, opts \\ []) do
     client |> delete_message(thread_id, message_id, opts) |> Error.unwrap!()
@@ -745,12 +815,14 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Lists runs belonging to a thread. Use `order` to sort runs by creation time
-  and `after` or `before` to navigate through the results. The returned run
-  statuses show whether each run is queued, active, completed, or in another
-  state.
+  Lists runs belonging to a thread. Use `limit`, `order`, `after`, and `before`
+  to control the page size, sort order, and cursor position. The Assistants API
+  shut down on August 26, 2026; migrate to Responses and Conversations.
 
-  Returns a list of runs belonging to a thread.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Returns a list of runs belonging to a thread.
 
   ## Arguments
 
@@ -775,6 +847,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, runs} = OctridevOpenai.Assistants.list_runs(client, "thread-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_runs(Client.t(), String.t(), list_runs_options()) :: {:ok, ListRunsResponse.t()} | {:error, Error.t()}
   def list_runs(%Client{} = client, thread_id, opts \\ []) do
     opts = Client.validate!(opts, [:limit, :order, :after, :before, :request_options])
@@ -790,6 +863,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `list_runs/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_runs!(Client.t(), String.t(), list_runs_options()) :: ListRunsResponse.t()
   def list_runs!(%Client{} = client, thread_id, opts \\ []) do
     client |> list_runs(thread_id, opts) |> Error.unwrap!()
@@ -820,12 +894,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Creates a run on a thread using the specified assistant. Supply `assistant_id`
-  and optionally override the assistant’s model, instructions, tools, or
-  generation settings for this run. If the run requires tool outputs, submit
-  them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+  Creates a run for a thread using the specified assistant. Supply
+  `assistant_id` and optionally configure instructions, tools, sampling, or
+  additional messages for this run. The Assistants API shut down on August 26,
+  2026; migrate to Responses and Conversations.
 
-  Create a run.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a run.
 
   ## Arguments
 
@@ -847,6 +924,7 @@ defmodule OctridevOpenai.Assistants do
       {:ok, run_object} =
         OctridevOpenai.Assistants.create_run(client, "thread-1", %{assistant_id: "assistant-1"})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_run(Client.t(), String.t(), CreateRunRequest.t() | CreateRunRequest.params(), create_run_options()) ::
           {:ok, RunObject.t()} | {:error, Error.t()}
   def create_run(%Client{} = client, thread_id, params, opts \\ []) do
@@ -863,6 +941,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `create_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_run!(Client.t(), String.t(), CreateRunRequest.t() | CreateRunRequest.params(), create_run_options()) ::
           RunObject.t()
   def create_run!(%Client{} = client, thread_id, params, opts \\ []) do
@@ -876,12 +955,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Creates a run on a thread using the specified assistant. Supply `assistant_id`
-  and optionally override the assistant’s model, instructions, tools, or
-  generation settings for this run. If the run requires tool outputs, submit
-  them with POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs.
+  Creates a run for a thread using the specified assistant. Supply
+  `assistant_id` and optionally configure instructions, tools, sampling, or
+  additional messages for this run. The Assistants API shut down on August 26,
+  2026; migrate to Responses and Conversations.
 
-  Create a run.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Create a run.
 
   ## Arguments
 
@@ -904,6 +986,7 @@ defmodule OctridevOpenai.Assistants do
       |> OctridevOpenai.Assistants.create_run_stream!("thread-1", %{assistant_id: "assistant-1"})
       |> Enum.each(&IO.inspect/1)
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_run_stream!(
           Client.t(),
           String.t(),
@@ -925,10 +1008,14 @@ defmodule OctridevOpenai.Assistants do
 
   @doc """
   Retrieves a run associated with a thread. Use the thread and run IDs to
-  inspect the run’s current status, timestamps, and any required action or
-  error.
+  identify the run and inspect its current status and execution details. The
+  Assistants API shut down on August 26, 2026; migrate to Responses and
+  Conversations.
 
-  Retrieves a run.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Retrieves a run.
 
   ## Arguments
 
@@ -941,6 +1028,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, run_object} = OctridevOpenai.Assistants.get_run(client, "thread-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run(Client.t(), String.t(), String.t(), Client.call_options()) :: {:ok, RunObject.t()} | {:error, Error.t()}
   def get_run(%Client{} = client, thread_id, run_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -953,17 +1041,22 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `get_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run!(Client.t(), String.t(), String.t(), Client.call_options()) :: RunObject.t()
   def get_run!(%Client{} = client, thread_id, run_id, opts \\ []) do
     client |> get_run(thread_id, run_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Updates the metadata attached to a run. Send the key-value pairs you want
-  associated with the run; the metadata object supports up to 16 pairs, with
-  string values and keys of up to 64 characters.
+  Updates the metadata attached to a run. Send the metadata object to replace
+  the run's current metadata; keys can be up to 64 characters and values up to
+  512 characters. The Assistants API shut down on August 26, 2026; migrate to
+  Responses and Conversations.
 
-  Modifies a run.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Modifies a run.
 
   ## Arguments
 
@@ -978,6 +1071,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, run_object} = OctridevOpenai.Assistants.modify_run(client, "thread-1", "run-1", %{})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_run(
           Client.t(),
           String.t(),
@@ -997,6 +1091,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `modify_run/5`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec modify_run!(
           Client.t(),
           String.t(),
@@ -1009,11 +1104,15 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Cancels a run that is in progress on a thread. Use this operation when you
-  need to stop the run before it completes; the returned run object reports its
-  current status.
+  Cancels a run that is currently in progress. Provide the thread and run IDs to
+  identify the run; runs in other states cannot be cancelled through this
+  operation. The Assistants API shut down on August 26, 2026; migrate to
+  Responses and Conversations.
 
-  Cancels a run that is `in_progress`.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Cancels a run that is `in_progress`.
 
   ## Arguments
 
@@ -1024,6 +1123,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, run_object} = OctridevOpenai.Assistants.cancel_run(client, "thread-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_run(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, RunObject.t()} | {:error, Error.t()}
   def cancel_run(%Client{} = client, thread_id, run_id, opts \\ []) do
@@ -1037,6 +1137,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `cancel_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_run!(Client.t(), String.t(), String.t(), Client.call_options()) :: RunObject.t()
   def cancel_run!(%Client{} = client, thread_id, run_id, opts \\ []) do
     client |> cancel_run(thread_id, run_id, opts) |> Error.unwrap!()
@@ -1053,10 +1154,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Lists the steps belonging to a run on a thread. Use cursor parameters to page
-  through the steps, and set `order` to control their order by creation time.
+  Lists the execution steps belonging to a run. Use `limit`, `order`, `after`,
+  and `before` to control the page size, sort order, and cursor position;
+  `include[]` can request file search result content. The Assistants API shut
+  down on August 26, 2026; migrate to Responses and Conversations.
 
-  Returns a list of run steps belonging to a run.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Returns a list of run steps belonging to a run.
 
   ## Arguments
 
@@ -1088,6 +1194,7 @@ defmodule OctridevOpenai.Assistants do
 
       {:ok, run_steps} = OctridevOpenai.Assistants.list_run_steps(client, "thread-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list_run_steps(Client.t(), String.t(), String.t(), list_run_steps_options()) ::
           {:ok, ListRunStepsResponse.t()} | {:error, Error.t()}
   def list_run_steps(%Client{} = client, thread_id, run_id, opts \\ []) do
@@ -1108,6 +1215,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `list_run_steps/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list_run_steps!(Client.t(), String.t(), String.t(), list_run_steps_options()) :: ListRunStepsResponse.t()
   def list_run_steps!(%Client{} = client, thread_id, run_id, opts \\ []) do
     client |> list_run_steps(thread_id, run_id, opts) |> Error.unwrap!()
@@ -1139,10 +1247,15 @@ defmodule OctridevOpenai.Assistants do
         ]
 
   @doc """
-  Retrieves a specific step from a run on a thread. Use `include[]` to request
-  file search result content when the step contains file search tool calls.
+  Retrieves an execution step from a run. Use the thread, run, and step IDs to
+  identify the step, and include file search result content with `include[]`
+  when needed. The Assistants API shut down on August 26, 2026; migrate to
+  Responses and Conversations.
 
-  Retrieves a run step.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — Retrieves a run step.
 
   ## Arguments
 
@@ -1164,6 +1277,7 @@ defmodule OctridevOpenai.Assistants do
       {:ok, run_step_object} =
         OctridevOpenai.Assistants.get_run_step(client, "thread-1", "run-1", "step-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_step(Client.t(), String.t(), String.t(), String.t(), get_run_step_options()) ::
           {:ok, RunStepObject.t()} | {:error, Error.t()}
   def get_run_step(%Client{} = client, thread_id, run_id, step_id, opts \\ []) do
@@ -1181,20 +1295,25 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `get_run_step/5`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_step!(Client.t(), String.t(), String.t(), String.t(), get_run_step_options()) :: RunStepObject.t()
   def get_run_step!(%Client{} = client, thread_id, run_id, step_id, opts \\ []) do
     client |> get_run_step(thread_id, run_id, step_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Submits tool outputs for a run that is waiting for tool results. Provide the
-  outputs for all completed tool calls in one request so the run can continue.
-  Set `stream` to receive run events as server-sent events.
+  Submits completed tool call outputs to a run that is waiting for tool results.
+  Submit every output in one request, using the tool call IDs from the run's
+  required action. The Assistants API shut down on August 26, 2026; migrate to
+  Responses and Conversations.
 
-  When a run has the `status: "requires_action"` and `required_action.type` is
-  `submit_tool_outputs`, this endpoint can be used to submit the outputs from
-  the tool calls once they're all completed. All outputs must be submitted in a
-  single request.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — When a run has the `status: "requires_action"` and
+  `required_action.type` is `submit_tool_outputs`, this endpoint can be used to
+  submit the outputs from the tool calls once they're all completed. All outputs
+  must be submitted in a single request.
 
   ## Arguments
 
@@ -1212,6 +1331,7 @@ defmodule OctridevOpenai.Assistants do
           tool_outputs: [%{}]
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec submit_tool_outputs_to_run(
           Client.t(),
           String.t(),
@@ -1233,6 +1353,7 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc "Same as `submit_tool_outputs_to_run/5`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec submit_tool_outputs_to_run!(
           Client.t(),
           String.t(),
@@ -1245,14 +1366,18 @@ defmodule OctridevOpenai.Assistants do
   end
 
   @doc """
-  Submits tool outputs for a run that is waiting for tool results. Provide the
-  outputs for all completed tool calls in one request so the run can continue.
-  Set `stream` to receive run events as server-sent events.
+  Submits completed tool call outputs to a run that is waiting for tool results.
+  Submit every output in one request, using the tool call IDs from the run's
+  required action. The Assistants API shut down on August 26, 2026; migrate to
+  Responses and Conversations.
 
-  When a run has the `status: "requires_action"` and `required_action.type` is
-  `submit_tool_outputs`, this endpoint can be used to submit the outputs from
-  the tool calls once they're all completed. All outputs must be submitted in a
-  single request.
+  The Assistants API shut down on August 26, 2026. [Migrate to Responses and
+  Conversations](https://developers.openai.com/api/docs/assistants/migration).
+
+  Historical operation — When a run has the `status: "requires_action"` and
+  `required_action.type` is `submit_tool_outputs`, this endpoint can be used to
+  submit the outputs from the tool calls once they're all completed. All outputs
+  must be submitted in a single request.
 
   ## Arguments
 
@@ -1271,6 +1396,7 @@ defmodule OctridevOpenai.Assistants do
       })
       |> Enum.each(&IO.inspect/1)
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec submit_tool_outputs_to_run_stream!(
           Client.t(),
           String.t(),

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProgramToolCallCallerParam do
   @moduledoc """
-  The program tool call caller param object of the API.
-
   ## Fields
 
     * `:type` - The caller type. Always `program`.

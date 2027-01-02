@@ -20,10 +20,9 @@ defmodule OctridevOpenai.Invites do
   @type list_options :: [limit: integer(), after: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Lists organization invites and their status, role, and project access details.
-  Use `limit` to control the number of results and `after` to continue from an
-  invite ID. The response includes `has_more` and cursor IDs to help you
-  paginate.
+  Lists invites in the organization. Use `after` to continue from an invite
+  cursor and `limit` to control the number of invites returned per request;
+  archived invite status is represented in the results.
 
   Returns a list of invites in the organization.
 
@@ -82,6 +81,12 @@ defmodule OctridevOpenai.Invites do
   Create an invite for a user to the organization. The invite must be accepted
   by the user before they have access to the organization.
 
+  Admin API keys currently cannot create invites with `role=owner`, even if the
+  key has all permissions and was created by an organization owner. To invite an
+  organization owner, use the [Members
+  page](https://platform.openai.com/settings/organization/team) while signed in
+  as an organization owner.
+
   ## Arguments
 
     * `params` - the fields of `OctridevOpenai.Models.InviteRequest`, as a map or as that
@@ -113,9 +118,8 @@ defmodule OctridevOpenai.Invites do
   end
 
   @doc """
-  Retrieves an organization invite by its identifier. Use `invite_id` to select
-  the invite whose email address, role, status, and project access you need to
-  inspect.
+  Retrieves an invite from the organization. Use `invite_id` to identify the
+  invite whose recipient, status, role, and project access details you need.
 
   Retrieves an invite.
 

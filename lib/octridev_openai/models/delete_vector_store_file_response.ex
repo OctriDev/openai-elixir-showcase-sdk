@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeleteVectorStoreFileResponse do
-  @moduledoc """
-  The delete vector store file response object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:deleted`
-    * `:object`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           id: String.t(),
           deleted: boolean(),
-          object: :"vector_store.file.deleted" | String.t(),
+          object: :"vector_store.file.deleted",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :deleted, :object]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :deleted, :object, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"vector_store.file.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +23,11 @@ defmodule OctridevOpenai.Models.DeleteVectorStoreFileResponse do
     [
       id: [type: :string, required: true],
       deleted: [type: :boolean, required: true],
-      object: [type: {:enum, :open, [:"vector_store.file.deleted"]}, required: true]
+      object: [
+        type: {:enum, :strict, [:"vector_store.file.deleted"]},
+        default: :"vector_store.file.deleted",
+        required: true
+      ]
     ]
   end
 

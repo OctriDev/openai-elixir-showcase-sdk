@@ -47,13 +47,13 @@ defmodule OctridevOpenai.Models.CreateChatCompletionStreamResponse do
           obfuscation: String.t() | nil,
           service_tier: ServiceTier.t() | nil,
           system_fingerprint: String.t() | nil,
-          object: :"chat.completion.chunk" | String.t(),
+          object: :"chat.completion.chunk",
           usage: CompletionUsage.t() | nil,
           moderation: ChatCompletionModeration.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :choices, :created, :model, :object]
+  @enforce_keys [:id, :choices, :created, :model]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
@@ -63,9 +63,9 @@ defmodule OctridevOpenai.Models.CreateChatCompletionStreamResponse do
     :obfuscation,
     :service_tier,
     :system_fingerprint,
-    :object,
     :usage,
     :moderation,
+    object: :"chat.completion.chunk",
     additional_properties: %{}
   ]
 
@@ -82,7 +82,7 @@ defmodule OctridevOpenai.Models.CreateChatCompletionStreamResponse do
       obfuscation: [type: :string],
       service_tier: [type: {:nullable, ServiceTier}],
       system_fingerprint: [type: :string],
-      object: [type: {:enum, :open, [:"chat.completion.chunk"]}, required: true],
+      object: [type: {:enum, :strict, [:"chat.completion.chunk"]}, default: :"chat.completion.chunk", required: true],
       usage: [type: {:nullable, CompletionUsage}],
       moderation: [type: {:nullable, ChatCompletionModeration}]
     ]

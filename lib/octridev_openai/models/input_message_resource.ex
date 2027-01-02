@@ -3,33 +3,35 @@
 
 defmodule OctridevOpenai.Models.InputMessageResource do
   @moduledoc """
-  The input message resource object of the API.
+  A message input to the model with a role indicating instruction following
+  hierarchy. Instructions given with the `developer` or `system` role take
+  precedence over instructions given with the `user` role.
 
   ## Fields
 
+    * `:id` - The unique ID of the message input.
     * `:type` - The type of the message input. Always set to `message`.
     * `:role` - The role of the message input. One of `user`, `system`, or `developer`.
     * `:status` - The status of item. One of `in_progress`, `completed`, or `incomplete`.
       Populated when items are returned via API.
     * `:content`
-    * `:id` - The unique ID of the message input.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.InputContent
+  alias OctridevOpenai.Models.ReturnedInputContent
 
   @type t :: %__MODULE__{
+          id: String.t(),
           type: :message,
           role: :user | :system | :developer | String.t(),
           status: :in_progress | :completed | :incomplete | String.t() | nil,
-          content: [InputContent.t()],
-          id: String.t(),
+          content: [ReturnedInputContent.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:role, :content, :id]
+  @enforce_keys [:id, :role, :content]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:role, :status, :content, :id, type: :message, additional_properties: %{}]
+  defstruct [:id, :role, :status, :content, type: :message, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,11 +39,11 @@ defmodule OctridevOpenai.Models.InputMessageResource do
 
   defp fields do
     [
+      id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
       role: [type: {:enum, :open, [:user, :system, :developer]}, required: true],
       status: [type: {:enum, :open, [:in_progress, :completed, :incomplete]}],
-      content: [type: {:list, InputContent}, required: true],
-      id: [type: :string, required: true]
+      content: [type: {:list, ReturnedInputContent}, required: true]
     ]
   end
 

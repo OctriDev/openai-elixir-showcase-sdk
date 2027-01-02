@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DecisionInputText do
   @moduledoc """
-  The decision input text object of the API.
-
   ## Fields
 
     * `:type`

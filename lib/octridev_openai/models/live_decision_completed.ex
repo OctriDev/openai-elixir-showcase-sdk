@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionCompleted do
   @moduledoc """
-  The live decision completed object of the API.
-
   ## Fields
 
     * `:type`
@@ -16,12 +14,12 @@ defmodule OctridevOpenai.Models.LiveDecisionCompleted do
   alias OctridevOpenai.Models.DecisionResponse
 
   @type t :: %__MODULE__{
-          type: :"decision.completed" | String.t(),
+          type: :"decision.completed",
           decision: DecisionResponse.t()
         }
 
-  @enforce_keys [:type, :decision]
-  defstruct [:type, :decision]
+  @enforce_keys [:decision]
+  defstruct [:decision, type: :"decision.completed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +27,7 @@ defmodule OctridevOpenai.Models.LiveDecisionCompleted do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:"decision.completed"]}, required: true],
+      type: [type: {:enum, :strict, [:"decision.completed"]}, default: :"decision.completed", required: true],
       decision: [type: DecisionResponse, required: true]
     ]
   end

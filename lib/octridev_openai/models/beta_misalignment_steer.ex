@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaMisalignmentSteer do
   @moduledoc """
-  The beta misalignment steer object of the API.
-
   ## Fields
 
     * `:message` - The public continuation instruction.

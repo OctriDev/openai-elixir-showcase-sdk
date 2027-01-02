@@ -9,17 +9,43 @@ defmodule OctridevOpenai.Models.ResponsesClientEvent do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{ResponsesClientEventResponseCreate, ResponseSteerEvent}
 
-  @type t :: ResponsesClientEventResponseCreate.t() | ResponseSteerEvent.t() | map()
+  alias OctridevOpenai.Models.{
+    ResponseContentPartBufferAppendEvent,
+    ResponseContentPartBufferCreateEvent,
+    ResponseContentPartBufferDeleteEvent,
+    ResponsesClientEventResponseCreate,
+    ResponseSteerEvent
+  }
+
+  @type t ::
+          ResponsesClientEventResponseCreate.t()
+          | ResponseSteerEvent.t()
+          | ResponseContentPartBufferCreateEvent.t()
+          | ResponseContentPartBufferAppendEvent.t()
+          | ResponseContentPartBufferDeleteEvent.t()
+          | map()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [ResponsesClientEventResponseCreate, ResponseSteerEvent],
+    {:union,
+     [
+       ResponsesClientEventResponseCreate,
+       ResponseSteerEvent,
+       ResponseContentPartBufferCreateEvent,
+       ResponseContentPartBufferAppendEvent,
+       ResponseContentPartBufferDeleteEvent
+     ],
      [
        tag: "type",
-       mapping: %{"response.create" => ResponsesClientEventResponseCreate, "response.steer" => ResponseSteerEvent},
+       mapping: %{
+         "response.create" => ResponsesClientEventResponseCreate,
+         "response.steer" => ResponseSteerEvent,
+         "content_part_buffer.create" => ResponseContentPartBufferCreateEvent,
+         "content_part_buffer.append" => ResponseContentPartBufferAppendEvent,
+         "content_part_buffer.delete" => ResponseContentPartBufferDeleteEvent
+       },
        open: true
      ]}
   end

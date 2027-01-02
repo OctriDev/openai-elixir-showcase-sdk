@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA.Audio.Output do
   @moduledoc """
-  The output object of the API.
-
   ## Fields
 
     * `:format` - The format of the output audio.
@@ -13,8 +11,9 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA.Audio.Output do
       `marin`, and `cedar`. You may also provide a custom voice object with an
       `id`, for example `{ "id": "voice_1234" }`. Voice cannot be changed
       during the session once the model has responded with audio at least
-      once. Custom voices must be created from audio samples. We recommend
-      `marin` and `cedar` for best quality.
+      once. Custom voices must be created from audio samples. Voices created
+      from text prompts are supported only in Live. We recommend `marin` and
+      `cedar` for best quality.
     * `:speed` - The speed of the model's spoken response as a multiple of the original
       speed. 1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the
       maximum speed. This value can only be changed in between model turns,

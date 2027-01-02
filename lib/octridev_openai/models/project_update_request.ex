@@ -3,10 +3,11 @@
 
 defmodule OctridevOpenai.Models.ProjectUpdateRequest do
   @moduledoc """
-  The project update request object of the API.
-
   ## Fields
 
+    * `:access_programs` - Access settings for an existing project. Omit this field to keep the
+      current settings. Send changes to `external_key_id` in a separate
+      request.
     * `:name` - The updated name of the project, this name appears in reports.
     * `:external_key_id` - External key ID to associate with the project.
     * `:geography` - Deprecated. Geography for the project. Deprecated: use `residency` when
@@ -15,8 +16,10 @@ defmodule OctridevOpenai.Models.ProjectUpdateRequest do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.UpdateProjectAccessProgramsParam
 
   @type t :: %__MODULE__{
+          access_programs: UpdateProjectAccessProgramsParam.t() | nil,
           name: String.t() | nil | :not_given,
           external_key_id: String.t() | nil | :not_given,
           geography: String.t() | nil | :not_given
@@ -24,12 +27,14 @@ defmodule OctridevOpenai.Models.ProjectUpdateRequest do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:access_programs) =>
+            UpdateProjectAccessProgramsParam.t() | UpdateProjectAccessProgramsParam.params(),
           optional(:name) => String.t() | nil,
           optional(:external_key_id) => String.t() | nil,
           optional(:geography) => String.t() | nil
         }
 
-  defstruct name: :not_given, external_key_id: :not_given, geography: :not_given
+  defstruct [:access_programs, name: :not_given, external_key_id: :not_given, geography: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,6 +42,7 @@ defmodule OctridevOpenai.Models.ProjectUpdateRequest do
 
   defp fields do
     [
+      access_programs: [type: UpdateProjectAccessProgramsParam],
       name: [type: {:nullable, :string}],
       external_key_id: [type: {:nullable, :string}],
       geography: [type: {:nullable, :string}]

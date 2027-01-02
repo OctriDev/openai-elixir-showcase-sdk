@@ -11,6 +11,7 @@ defmodule OctridevOpenai.Models.SessionEventError do
     * `:event_id` - The unique ID of the event.
     * `:session_id` - The ID of the session associated with the event.
     * `:error` - The error that occurred.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -21,12 +22,13 @@ defmodule OctridevOpenai.Models.SessionEventError do
           event_id: String.t(),
           session_id: String.t(),
           error: SessionErrorResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:event_id, :session_id, :error]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:event_id, :session_id, :error, type: :error, additional_properties: %{}]
+  defstruct [:event_id, :session_id, :error, :obfuscation, type: :error, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +39,8 @@ defmodule OctridevOpenai.Models.SessionEventError do
       type: [type: {:enum, :strict, [:error]}, default: :error, required: true],
       event_id: [type: :string, required: true],
       session_id: [type: :string, required: true],
-      error: [type: SessionErrorResource, required: true]
+      error: [type: SessionErrorResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

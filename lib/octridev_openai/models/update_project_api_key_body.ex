@@ -3,10 +3,9 @@
 
 defmodule OctridevOpenai.Models.UpdateProjectApiKeyBody do
   @moduledoc """
-  The update project api key body object of the API.
-
   ## Fields
 
+    * `:spend_limit`
     * `:expires_in_seconds` - Number of seconds from this request until the API key expires. Must
       comply with the organization and project expiry policies. Expired keys
       cannot be updated. Retrying resets the expiry relative to the new
@@ -19,19 +18,23 @@ defmodule OctridevOpenai.Models.UpdateProjectApiKeyBody do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.UpdateProjectKeySpendLimitParams
 
   @type t :: %__MODULE__{
+          spend_limit: UpdateProjectKeySpendLimitParams.t() | nil | :not_given,
           expires_in_seconds: integer() | nil,
           scopes: [String.t()] | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:spend_limit) =>
+            UpdateProjectKeySpendLimitParams.t() | UpdateProjectKeySpendLimitParams.params() | nil,
           optional(:expires_in_seconds) => integer(),
           optional(:scopes) => [String.t()]
         }
 
-  defstruct [:expires_in_seconds, :scopes]
+  defstruct [:expires_in_seconds, :scopes, spend_limit: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,6 +42,7 @@ defmodule OctridevOpenai.Models.UpdateProjectApiKeyBody do
 
   defp fields do
     [
+      spend_limit: [type: {:nullable, UpdateProjectKeySpendLimitParams}],
       expires_in_seconds: [type: :integer, min: 1, max: 31_536_000],
       scopes: [type: {:list, :string}]
     ]

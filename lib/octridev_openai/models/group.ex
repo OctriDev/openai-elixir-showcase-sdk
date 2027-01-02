@@ -17,7 +17,7 @@ defmodule OctridevOpenai.Models.Group do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :group | String.t(),
+          object: :group,
           id: String.t(),
           name: String.t(),
           created_at: integer(),
@@ -25,9 +25,9 @@ defmodule OctridevOpenai.Models.Group do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :created_at, :scim_managed]
+  @enforce_keys [:id, :name, :created_at, :scim_managed]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :created_at, :scim_managed, additional_properties: %{}]
+  defstruct [:id, :name, :created_at, :scim_managed, object: :group, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +35,7 @@ defmodule OctridevOpenai.Models.Group do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:group]}, required: true],
+      object: [type: {:enum, :strict, [:group]}, default: :group, required: true],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       created_at: [type: :integer, required: true],

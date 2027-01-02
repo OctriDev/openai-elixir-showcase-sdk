@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.VectorStoreFileObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"vector_store.file" | String.t(),
+          object: :"vector_store.file",
           usage_bytes: integer(),
           created_at: integer(),
           vector_store_id: String.t(),
@@ -44,11 +44,10 @@ defmodule OctridevOpenai.Models.VectorStoreFileObject do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :usage_bytes, :created_at, :vector_store_id, :status, :last_error]
+  @enforce_keys [:id, :usage_bytes, :created_at, :vector_store_id, :status, :last_error]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :usage_bytes,
     :created_at,
     :vector_store_id,
@@ -56,6 +55,7 @@ defmodule OctridevOpenai.Models.VectorStoreFileObject do
     :last_error,
     :chunking_strategy,
     :attributes,
+    object: :"vector_store.file",
     additional_properties: %{}
   ]
 
@@ -66,7 +66,7 @@ defmodule OctridevOpenai.Models.VectorStoreFileObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"vector_store.file"]}, required: true],
+      object: [type: {:enum, :strict, [:"vector_store.file"]}, default: :"vector_store.file", required: true],
       usage_bytes: [type: :integer, required: true],
       created_at: [type: :integer, required: true],
       vector_store_id: [type: :string, required: true],

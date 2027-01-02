@@ -2,33 +2,23 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputContentPartsItem do
-  @moduledoc """
-  The decision input content parts item object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{DecisionInputImage, DecisionInputOutputText, DecisionInputRefusal, DecisionInputText}
+  alias OctridevOpenai.Models.{DecisionInputImage, DecisionInputJson, DecisionInputText}
 
-  @type t ::
-          DecisionInputText.t()
-          | DecisionInputImage.t()
-          | DecisionInputOutputText.t()
-          | DecisionInputRefusal.t()
-          | map()
+  @type t :: DecisionInputText.t() | DecisionInputImage.t() | DecisionInputJson.t() | map()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [DecisionInputText, DecisionInputImage, DecisionInputOutputText, DecisionInputRefusal],
+    {:union, [DecisionInputText, DecisionInputImage, DecisionInputJson],
      [
        tag: "type",
        mapping: %{
          "input_text" => DecisionInputText,
          "input_image" => DecisionInputImage,
-         "output_text" => DecisionInputOutputText,
-         "refusal" => DecisionInputRefusal
+         "input_json" => DecisionInputJson
        },
        open: true
      ]}

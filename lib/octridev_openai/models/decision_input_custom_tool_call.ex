@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputCustomToolCall do
-  @moduledoc """
-  The decision input custom tool call object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:call_id`
-    * `:namespace`
-    * `:name`
-    * `:input`
-    * `:status`
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FunctionCallStatusParam
 

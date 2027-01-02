@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseAudioDelta do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.output_audio.delta" | String.t(),
+          type: :"response.output_audio.delta",
           response_id: String.t(),
           item_id: String.t(),
           output_index: integer(),
@@ -28,8 +28,16 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseAudioDelta do
           delta: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :delta]
-  defstruct [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :delta]
+  @enforce_keys [:event_id, :response_id, :item_id, :output_index, :content_index, :delta]
+  defstruct [
+    :event_id,
+    :response_id,
+    :item_id,
+    :output_index,
+    :content_index,
+    :delta,
+    type: :"response.output_audio.delta"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +46,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseAudioDelta do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.output_audio.delta"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.output_audio.delta"]},
+        default: :"response.output_audio.delta",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionNamedToolChoiceCustom.Custom do
   @moduledoc """
-  The custom object of the API.
-
   ## Fields
 
     * `:name` - The name of the custom tool to call.

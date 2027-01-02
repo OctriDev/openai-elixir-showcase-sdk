@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionMessageToolCallChunk do
   @moduledoc """
-  The chat completion message tool call chunk object of the API.
-
   ## Fields
 
     * `:index`
@@ -19,14 +17,14 @@ defmodule OctridevOpenai.Models.ChatCompletionMessageToolCallChunk do
   @type t :: %__MODULE__{
           index: integer(),
           id: String.t() | nil,
-          type: :function | String.t() | nil,
+          type: :function | nil,
           function: Models.ChatCompletionMessageToolCallChunk.Function.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:index]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:index, :id, :type, :function, additional_properties: %{}]
+  defstruct [:index, :id, :function, type: :function, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +34,7 @@ defmodule OctridevOpenai.Models.ChatCompletionMessageToolCallChunk do
     [
       index: [type: :integer, required: true],
       id: [type: :string],
-      type: [type: {:enum, :open, [:function]}],
+      type: [type: {:enum, :strict, [:function]}, default: :function],
       function: [type: Models.ChatCompletionMessageToolCallChunk.Function]
     ]
   end

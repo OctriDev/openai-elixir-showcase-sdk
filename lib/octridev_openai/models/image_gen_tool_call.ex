@@ -17,11 +17,12 @@ defmodule OctridevOpenai.Models.ImageGenToolCall do
     * `:action`
     * `:background`
     * `:output_format`
+    * `:svg_usage`
     * `:revised_prompt`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{ImageBackground, ImageGenActionEnum, ImageGenToolCallError, ImageOutputFormat}
+  alias OctridevOpenai.Models.{ImageBackground, ImageGenActionEnum, ImageGenToolCallError, ImageOutputFormat, SvgUsage}
 
   @type t :: %__MODULE__{
           type: :image_generation_call,
@@ -34,6 +35,7 @@ defmodule OctridevOpenai.Models.ImageGenToolCall do
           action: ImageGenActionEnum.t() | nil | :not_given,
           background: ImageBackground.t() | nil | :not_given,
           output_format: ImageOutputFormat.t() | nil | :not_given,
+          svg_usage: SvgUsage.t() | nil,
           revised_prompt: String.t() | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
         }
@@ -50,6 +52,7 @@ defmodule OctridevOpenai.Models.ImageGenToolCall do
           optional(:action) => ImageGenActionEnum.t() | nil,
           optional(:background) => ImageBackground.t() | nil,
           optional(:output_format) => ImageOutputFormat.t() | nil,
+          optional(:svg_usage) => SvgUsage.t() | SvgUsage.params(),
           optional(:revised_prompt) => String.t() | nil
         }
 
@@ -60,6 +63,7 @@ defmodule OctridevOpenai.Models.ImageGenToolCall do
     :status,
     :result,
     :error,
+    :svg_usage,
     type: :image_generation_call,
     size: :not_given,
     quality: :not_given,
@@ -86,6 +90,7 @@ defmodule OctridevOpenai.Models.ImageGenToolCall do
       action: [type: {:nullable, ImageGenActionEnum}],
       background: [type: {:nullable, ImageBackground}],
       output_format: [type: {:nullable, ImageOutputFormat}],
+      svg_usage: [type: SvgUsage],
       revised_prompt: [type: {:nullable, :string}]
     ]
   end

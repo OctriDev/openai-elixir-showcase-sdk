@@ -13,6 +13,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentExpired do
     * `:session_id` - The ID of the session associated with the event.
     * `:turn_id` - The ID of the turn associated with the event, when applicable.
     * `:environment` - The current environment state.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -24,6 +25,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentExpired do
           session_id: String.t(),
           turn_id: String.t() | nil,
           environment: SessionEnvironmentStateResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -34,6 +36,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentExpired do
     :session_id,
     :turn_id,
     :environment,
+    :obfuscation,
     type: :"agent.session.environment.expired",
     additional_properties: %{}
   ]
@@ -52,7 +55,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentExpired do
       event_id: [type: :string, required: true],
       session_id: [type: :string, required: true],
       turn_id: [type: {:nullable, :string}, required: true],
-      environment: [type: SessionEnvironmentStateResource, required: true]
+      environment: [type: SessionEnvironmentStateResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

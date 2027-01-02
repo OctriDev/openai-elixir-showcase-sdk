@@ -2,16 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaLogProb do
-  @moduledoc """
-  The log probability of a token.
-
-  ## Fields
-
-    * `:token`
-    * `:logprob`
-    * `:bytes`
-    * `:top_logprobs`
-  """
+  @moduledoc "The log probability of a token."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.BetaTopLogProb

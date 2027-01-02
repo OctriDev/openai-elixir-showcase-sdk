@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.FileAnnotationSource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :file | String.t(),
+          type: :file,
           filename: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :filename]
+  @enforce_keys [:filename]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :filename, additional_properties: %{}]
+  defstruct [:filename, type: :file, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.FileAnnotationSource do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:file]}, required: true],
+      type: [type: {:enum, :strict, [:file]}, default: :file, required: true],
       filename: [type: :string, required: true]
     ]
   end

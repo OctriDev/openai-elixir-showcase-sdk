@@ -22,12 +22,12 @@ defmodule OctridevOpenai.Models.WebhookResponseIncomplete do
           created_at: integer(),
           id: String.t(),
           data: Data.t(),
-          object: :event | String.t() | nil,
-          type: :"response.incomplete" | String.t()
+          object: :event | nil,
+          type: :"response.incomplete"
         }
 
-  @enforce_keys [:created_at, :id, :data, :type]
-  defstruct [:created_at, :id, :data, :object, :type]
+  @enforce_keys [:created_at, :id, :data]
+  defstruct [:created_at, :id, :data, object: :event, type: :"response.incomplete"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,8 +38,8 @@ defmodule OctridevOpenai.Models.WebhookResponseIncomplete do
       created_at: [type: :integer, required: true],
       id: [type: :string, required: true],
       data: [type: Data, required: true],
-      object: [type: {:enum, :open, [:event]}],
-      type: [type: {:enum, :open, [:"response.incomplete"]}, required: true]
+      object: [type: {:enum, :strict, [:event]}, default: :event],
+      type: [type: {:enum, :strict, [:"response.incomplete"]}, default: :"response.incomplete", required: true]
     ]
   end
 

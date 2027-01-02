@@ -7,6 +7,10 @@ defmodule OctridevOpenai.Models.SubagentResource do
 
   ## Fields
 
+    * `:usage` - Best-effort token usage across this subagent's own turns, including
+      turns after a resume. On list and retrieve, null means a subtotal is
+      unavailable. Nested subagents have their own subtotals. Session usage
+      already includes these tokens.
     * `:id` - The ID of the subagent.
     * `:object` - The object type. Always `agent.session.subagent`.
     * `:session_id` - The ID of the session that owns the subagent.
@@ -22,9 +26,10 @@ defmodule OctridevOpenai.Models.SubagentResource do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{AgentContentResource, SubagentObjectResource, SubagentStatusResource}
+  alias OctridevOpenai.Models.{AgentContentResource, SubagentObjectResource, SubagentStatusResource, TokenUsageResource}
 
   @type t :: %__MODULE__{
+          usage: TokenUsageResource.t() | nil,
           id: String.t(),
           object: SubagentObjectResource.t(),
           session_id: String.t(),
@@ -37,11 +42,11 @@ defmodule OctridevOpenai.Models.SubagentResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :session_id, :name, :instructions, :parent_agent_id, :status, :opened_at, :closed_at]
+  @enforce_keys [:id, :session_id, :name, :instructions, :parent_agent_id, :status, :opened_at, :closed_at]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :usage,
     :id,
-    :object,
     :session_id,
     :name,
     :instructions,
@@ -49,6 +54,7 @@ defmodule OctridevOpenai.Models.SubagentResource do
     :status,
     :opened_at,
     :closed_at,
+    object: :"agent.session.subagent",
     additional_properties: %{}
   ]
 
@@ -58,8 +64,9 @@ defmodule OctridevOpenai.Models.SubagentResource do
 
   defp fields do
     [
+      usage: [type: {:nullable, TokenUsageResource}],
       id: [type: :string, required: true],
-      object: [type: SubagentObjectResource, required: true],
+      object: [type: SubagentObjectResource, default: :"agent.session.subagent", required: true],
       session_id: [type: :string, required: true],
       name: [type: {:nullable, :string}, required: true],
       instructions: [type: {:nullable, {:list, AgentContentResource}}, required: true, max_items: 2000],

@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.ProjectSpendAlert do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"project.spend_alert" | String.t(),
+          object: :"project.spend_alert",
           threshold_amount: integer(),
           currency: :USD | String.t(),
           interval: :month | String.t(),
@@ -28,9 +28,17 @@ defmodule OctridevOpenai.Models.ProjectSpendAlert do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :threshold_amount, :currency, :interval, :notification_channel]
+  @enforce_keys [:id, :threshold_amount, :currency, :interval, :notification_channel]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :threshold_amount, :currency, :interval, :notification_channel, additional_properties: %{}]
+  defstruct [
+    :id,
+    :threshold_amount,
+    :currency,
+    :interval,
+    :notification_channel,
+    object: :"project.spend_alert",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +47,7 @@ defmodule OctridevOpenai.Models.ProjectSpendAlert do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"project.spend_alert"]}, required: true],
+      object: [type: {:enum, :strict, [:"project.spend_alert"]}, default: :"project.spend_alert", required: true],
       threshold_amount: [type: :integer, required: true],
       currency: [type: {:enum, :open, [:USD]}, required: true],
       interval: [type: {:enum, :open, [:month]}, required: true],

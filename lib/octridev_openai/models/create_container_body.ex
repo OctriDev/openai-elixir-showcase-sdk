@@ -3,13 +3,12 @@
 
 defmodule OctridevOpenai.Models.CreateContainerBody do
   @moduledoc """
-  The create container body object of the API.
-
   ## Fields
 
     * `:name` - Name of the container to create.
     * `:file_ids` - IDs of files to copy to the container.
-    * `:expires_after` - Container expiration time in seconds relative to the 'anchor' time.
+    * `:expires_after` - The container expires after the specified number of minutes of
+      inactivity.
     * `:skills` - An optional list of skills referenced by id or inline data.
     * `:memory_limit` - Optional memory limit for the container. Defaults to "1g".
     * `:network_policy`

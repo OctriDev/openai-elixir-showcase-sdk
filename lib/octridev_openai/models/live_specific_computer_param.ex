@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificComputerParam do
   @moduledoc """
-  The live specific computer param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `computer`.

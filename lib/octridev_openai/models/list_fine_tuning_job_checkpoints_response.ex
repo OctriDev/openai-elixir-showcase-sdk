@@ -2,33 +2,21 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ListFineTuningJobCheckpointsResponse do
-  @moduledoc """
-  The list fine tuning job checkpoints response object of the API.
-
-  ## Fields
-
-    * `:data`
-    * `:object`
-    * `:first_id`
-    * `:last_id`
-    * `:has_more`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FineTuningJobCheckpoint
 
   @type t :: %__MODULE__{
           data: [FineTuningJobCheckpoint.t()],
-          object: :list | String.t(),
+          object: :list,
           first_id: String.t() | nil,
           last_id: String.t() | nil,
           has_more: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:data, :object, :has_more]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:data, :object, :first_id, :last_id, :has_more, additional_properties: %{}]
+  defstruct [:data, :first_id, :last_id, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +25,7 @@ defmodule OctridevOpenai.Models.ListFineTuningJobCheckpointsResponse do
   defp fields do
     [
       data: [type: {:list, FineTuningJobCheckpoint}, required: true],
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       first_id: [type: {:nullable, :string}],
       last_id: [type: {:nullable, :string}],
       has_more: [type: :boolean, required: true]

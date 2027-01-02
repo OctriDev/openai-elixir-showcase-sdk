@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ValidateGraderRequest do
-  @moduledoc """
-  ValidateGraderRequest
-
-  ## Fields
-
-    * `:grader`
-  """
+  @moduledoc "ValidateGraderRequest"
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ValidateGraderRequestGrader

@@ -13,18 +13,19 @@ defmodule OctridevOpenai.Models.BetaResponseWsError do
     * `:sequence_number` - The sequence number of an error emitted by the response stream.
     * `:error` - Details about the error.
     * `:stream_id` - The WebSocket lane that emitted this event. This field is present when
-      the originating `response.create` event supplied a `stream_id`.
+      the originating client event supplied a `stream_id`.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTag, BetaErrorPayload}
+  alias OctridevOpenai.Models
+  alias OctridevOpenai.Models.BetaAgentTag
 
   @type t :: %__MODULE__{
           agent: BetaAgentTag.t() | nil,
           type: :error,
           status: integer() | nil,
           sequence_number: integer() | nil,
-          error: BetaErrorPayload.t(),
+          error: Models.BetaResponseWsError.Error.t(),
           stream_id: String.t() | nil
         }
 
@@ -41,7 +42,7 @@ defmodule OctridevOpenai.Models.BetaResponseWsError do
       type: [type: {:enum, :strict, [:error]}, default: :error, required: true],
       status: [type: :integer],
       sequence_number: [type: :integer],
-      error: [type: BetaErrorPayload, required: true],
+      error: [type: Models.BetaResponseWsError.Error, required: true],
       stream_id: [type: :string]
     ]
   end

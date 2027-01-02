@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.BetaResponseSteerRequiredInput.RequiredComputerT
   @moduledoc """
   Supply `output` using the computer tool call output input schema, including
   any required `acknowledged_safety_checks`.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
   """
 
   alias OctridevOpenai.Internal.Codec

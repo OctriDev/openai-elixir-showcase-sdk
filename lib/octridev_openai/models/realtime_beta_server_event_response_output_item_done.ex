@@ -20,14 +20,14 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseOutputItemDone do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.output_item.done" | String.t(),
+          type: :"response.output_item.done",
           response_id: String.t(),
           output_index: integer(),
           item: RealtimeConversationItem.t()
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :output_index, :item]
-  defstruct [:event_id, :type, :response_id, :output_index, :item]
+  @enforce_keys [:event_id, :response_id, :output_index, :item]
+  defstruct [:event_id, :response_id, :output_index, :item, type: :"response.output_item.done"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +36,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseOutputItemDone do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.output_item.done"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.output_item.done"]},
+        default: :"response.output_item.done",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],
       item: [type: RealtimeConversationItem, required: true]

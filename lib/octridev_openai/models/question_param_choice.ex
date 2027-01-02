@@ -14,12 +14,12 @@ defmodule OctridevOpenai.Models.QuestionParamChoice do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ChoiceOptionParam
+  alias OctridevOpenai.Models.{ChoiceOptionParam, DecisionQuestionInputPart}
 
   @type t :: %__MODULE__{
           type: :choice,
           name: String.t() | nil,
-          instructions: String.t(),
+          instructions: String.t() | [DecisionQuestionInputPart.t()] | term(),
           choices: [ChoiceOptionParam.t()]
         }
 
@@ -27,7 +27,7 @@ defmodule OctridevOpenai.Models.QuestionParamChoice do
   @type params :: %{
           optional(:type) => :choice,
           optional(:name) => String.t(),
-          required(:instructions) => String.t(),
+          required(:instructions) => String.t() | [DecisionQuestionInputPart.t()],
           required(:choices) => [ChoiceOptionParam.t() | ChoiceOptionParam.params()]
         }
 
@@ -42,7 +42,15 @@ defmodule OctridevOpenai.Models.QuestionParamChoice do
     [
       type: [type: {:enum, :strict, [:choice]}, default: :choice, required: true],
       name: [type: :string, max_length: 1_048_576],
-      instructions: [type: :string, required: true, max_length: 1_048_576],
+      instructions: [
+        type:
+          {:union,
+           [
+             {:constrained, :string, [max_length: 1_048_576]},
+             {:constrained, {:list, DecisionQuestionInputPart}, [min_items: 1, max_items: 16_384]}
+           ], []},
+        required: true
+      ],
       choices: [type: {:list, ChoiceOptionParam}, required: true, min_items: 2, max_items: 255]
     ]
   end

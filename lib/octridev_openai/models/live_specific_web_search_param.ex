@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificWebSearchParam do
   @moduledoc """
-  The live specific web search param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `web_search`.

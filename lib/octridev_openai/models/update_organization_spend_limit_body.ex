@@ -12,25 +12,30 @@ defmodule OctridevOpenai.Models.UpdateOrganizationSpendLimitBody do
       supported.
     * `:interval` - The time interval for evaluating spend against the threshold. Currently,
       only `month` is supported.
+    * `:notification_channel`
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.SpendLimitEmailNotificationChannelParams
 
   @type t :: %__MODULE__{
           threshold_amount: integer(),
           currency: :USD | String.t(),
-          interval: :month | String.t()
+          interval: :month | String.t(),
+          notification_channel: SpendLimitEmailNotificationChannelParams.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           required(:threshold_amount) => integer(),
           required(:currency) => :USD | String.t(),
-          required(:interval) => :month | String.t()
+          required(:interval) => :month | String.t(),
+          optional(:notification_channel) =>
+            SpendLimitEmailNotificationChannelParams.t() | SpendLimitEmailNotificationChannelParams.params() | nil
         }
 
   @enforce_keys [:threshold_amount, :currency, :interval]
-  defstruct [:threshold_amount, :currency, :interval]
+  defstruct [:threshold_amount, :currency, :interval, notification_channel: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +45,8 @@ defmodule OctridevOpenai.Models.UpdateOrganizationSpendLimitBody do
     [
       threshold_amount: [type: :integer, required: true, min: 1],
       currency: [type: {:enum, :open, [:USD]}, required: true],
-      interval: [type: {:enum, :open, [:month]}, required: true]
+      interval: [type: {:enum, :open, [:month]}, required: true],
+      notification_channel: [type: {:nullable, SpendLimitEmailNotificationChannelParams}]
     ]
   end
 

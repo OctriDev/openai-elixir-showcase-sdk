@@ -21,13 +21,13 @@ defmodule OctridevOpenai.Models.Embedding do
   @type t :: %__MODULE__{
           index: integer(),
           embedding: [number()] | String.t() | term(),
-          object: :embedding | String.t(),
+          object: :embedding,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:index, :embedding, :object]
+  @enforce_keys [:index, :embedding]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:index, :embedding, :object, additional_properties: %{}]
+  defstruct [:index, :embedding, object: :embedding, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.Embedding do
     [
       index: [type: :integer, required: true],
       embedding: [type: {:union, [{:list, :number}, :string], []}, required: true],
-      object: [type: {:enum, :open, [:embedding]}, required: true]
+      object: [type: {:enum, :strict, [:embedding]}, default: :embedding, required: true]
     ]
   end
 

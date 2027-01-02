@@ -7,6 +7,13 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationParam do
 
   ## Fields
 
+    * `:acknowledgement_delay_ms` - Milliseconds to wait before requesting an automatic spoken
+      acknowledgement for a delegation. The model may still speak before this
+      delay. Any commentary or thinking appended to the session cancels all
+      pending acknowledgements, including those for other delegations.
+      Defaults to 400 for Decisions sessions and 0 (request immediately) for
+      other sessions. Omission in a session update preserves the current
+      value. Updates apply to subsequent delegations.
     * `:type` - The delegation owner. Always `responses` for tasks handled by the
       Responses API.
     * `:responses` - Backend model, prompt, and tools used when the Live session delegates a
@@ -17,19 +24,13 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationParam do
   alias OctridevOpenai.Models.LiveResponsesDelegationSettingsInputParam
 
   @type t :: %__MODULE__{
+          acknowledgement_delay_ms: integer() | nil,
           type: :responses,
           responses: LiveResponsesDelegationSettingsInputParam.t()
         }
 
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:type) => :responses,
-          required(:responses) =>
-            LiveResponsesDelegationSettingsInputParam.t() | LiveResponsesDelegationSettingsInputParam.params()
-        }
-
   @enforce_keys [:responses]
-  defstruct [:responses, type: :responses]
+  defstruct [:acknowledgement_delay_ms, :responses, type: :responses]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,6 +38,7 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationParam do
 
   defp fields do
     [
+      acknowledgement_delay_ms: [type: :integer, min: 0, max: 800],
       type: [type: {:enum, :strict, [:responses]}, default: :responses, required: true],
       responses: [type: LiveResponsesDelegationSettingsInputParam, required: true]
     ]

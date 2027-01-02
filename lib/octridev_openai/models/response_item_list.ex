@@ -18,7 +18,7 @@ defmodule OctridevOpenai.Models.ResponseItemList do
   alias OctridevOpenai.Models.ItemResource
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [ItemResource.t()],
           has_more: boolean(),
           first_id: String.t(),
@@ -26,9 +26,9 @@ defmodule OctridevOpenai.Models.ResponseItemList do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more, :first_id, :last_id]
+  @enforce_keys [:data, :has_more, :first_id, :last_id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :has_more, :first_id, :last_id, additional_properties: %{}]
+  defstruct [:data, :has_more, :first_id, :last_id, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +36,7 @@ defmodule OctridevOpenai.Models.ResponseItemList do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, ItemResource}, required: true],
       has_more: [type: :boolean, required: true],
       first_id: [type: :string, required: true],

@@ -17,12 +17,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventTranscriptionSessionCreat
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"transcription_session.created" | String.t(),
+          type: :"transcription_session.created",
           session: RealtimeTranscriptionSessionCreateResponse.t()
         }
 
-  @enforce_keys [:event_id, :type, :session]
-  defstruct [:event_id, :type, :session]
+  @enforce_keys [:event_id, :session]
+  defstruct [:event_id, :session, type: :"transcription_session.created"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +31,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventTranscriptionSessionCreat
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"transcription_session.created"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"transcription_session.created"]},
+        default: :"transcription_session.created",
+        required: true
+      ],
       session: [type: RealtimeTranscriptionSessionCreateResponse, required: true]
     ]
   end

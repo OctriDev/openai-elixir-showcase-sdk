@@ -3,20 +3,14 @@
 
 defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input do
   @moduledoc """
-  The input object of the API.
-
   ## Fields
 
     * `:format`
-    * `:transcription` - Configuration for input audio transcription, defaults to off and can be
-      set to `null` to turn off once on. Input audio transcription is not
-      native to the model, since the model consumes audio directly.
-      Transcription runs asynchronously through [the /audio/transcriptions
-      endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create)
-      and should be treated as guidance of input audio content rather than
-      precisely what the model heard. The client can optionally set the
-      language and prompt for transcription, these offer additional guidance
-      to the transcription service.
+    * `:transcription` - Configure [live
+      transcription](https://developers.openai.com/api/docs/guides/realtime-transcription)
+      with `gpt-live-transcribe`. Use `languages` for expected languages and
+      `prompt` or `keywords` for context. For transcription after a committed
+      audio turn over WebSocket, use `gpt-transcribe`.
     * `:noise_reduction` - Configuration for input audio noise reduction. This can be set to `null`
       to turn off. Noise reduction filters audio added to the input audio
       buffer before it is sent to VAD and the model. Filtering the audio can
@@ -32,7 +26,7 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audi
   @type t :: %__MODULE__{
           format: RealtimeAudioFormats.t() | nil,
           transcription: AudioTranscription.t() | nil,
-          noise_reduction: NoiseReduction.t() | nil,
+          noise_reduction: NoiseReduction.t() | nil | :not_given,
           turn_detection: RealtimeTurnDetection.t() | nil | :not_given
         }
 
@@ -40,11 +34,11 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audi
   @type params :: %{
           optional(:format) => RealtimeAudioFormats.t(),
           optional(:transcription) => AudioTranscription.t() | AudioTranscription.params(),
-          optional(:noise_reduction) => NoiseReduction.t() | NoiseReduction.params(),
+          optional(:noise_reduction) => NoiseReduction.t() | NoiseReduction.params() | nil,
           optional(:turn_detection) => RealtimeTurnDetection.t() | nil
         }
 
-  defstruct [:format, :transcription, :noise_reduction, turn_detection: :not_given]
+  defstruct [:format, :transcription, noise_reduction: :not_given, turn_detection: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -54,7 +48,7 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA.Audi
     [
       format: [type: RealtimeAudioFormats],
       transcription: [type: AudioTranscription],
-      noise_reduction: [type: NoiseReduction],
+      noise_reduction: [type: {:nullable, NoiseReduction}],
       turn_detection: [type: {:nullable, RealtimeTurnDetection}]
     ]
   end

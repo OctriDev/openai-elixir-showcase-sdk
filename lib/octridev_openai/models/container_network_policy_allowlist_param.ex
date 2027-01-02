@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ContainerNetworkPolicyAllowlistParam do
   @moduledoc """
-  The container network policy allowlist param object of the API.
-
   ## Fields
 
     * `:type` - Allow outbound network access only to specified domains. Always

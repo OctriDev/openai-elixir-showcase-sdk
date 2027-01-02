@@ -24,7 +24,7 @@ defmodule OctridevOpenai.Models.BetaOutputMessage do
           agent: BetaAgentTag.t() | nil | :not_given,
           id: String.t(),
           type: :message,
-          role: :assistant | String.t(),
+          role: :assistant,
           content: [BetaOutputMessageContent.t()],
           phase: BetaMessagePhase.t() | nil | :not_given,
           status: :in_progress | :completed | :incomplete | String.t(),
@@ -36,21 +36,21 @@ defmodule OctridevOpenai.Models.BetaOutputMessage do
           optional(:agent) => BetaAgentTag.t() | BetaAgentTag.params() | nil,
           required(:id) => String.t(),
           optional(:type) => :message,
-          required(:role) => :assistant | String.t(),
+          optional(:role) => :assistant,
           required(:content) => [BetaOutputMessageContent.t()],
           optional(:phase) => BetaMessagePhase.t() | nil,
           required(:status) => :in_progress | :completed | :incomplete | String.t()
         }
 
-  @enforce_keys [:id, :role, :content, :status]
+  @enforce_keys [:id, :content, :status]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :role,
     :content,
     :status,
     agent: :not_given,
     type: :message,
+    role: :assistant,
     phase: :not_given,
     additional_properties: %{}
   ]
@@ -64,7 +64,7 @@ defmodule OctridevOpenai.Models.BetaOutputMessage do
       agent: [type: {:nullable, BetaAgentTag}],
       id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
-      role: [type: {:enum, :open, [:assistant]}, required: true],
+      role: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       content: [type: {:list, BetaOutputMessageContent}, required: true],
       phase: [type: {:nullable, BetaMessagePhase}],
       status: [type: {:enum, :open, [:in_progress, :completed, :incomplete]}, required: true]

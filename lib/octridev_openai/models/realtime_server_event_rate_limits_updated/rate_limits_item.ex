@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeServerEventRateLimitsUpdated.RateLimitsItem do
   @moduledoc """
-  The rate limits item object of the API.
-
   ## Fields
 
     * `:name` - The name of the rate limit (`requests`, `tokens`).

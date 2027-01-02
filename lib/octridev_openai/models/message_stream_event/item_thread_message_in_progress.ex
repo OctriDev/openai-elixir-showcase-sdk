@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.MessageStreamEvent.ItemThreadMessageInProgress d
   Occurs when a
   [message](https://developers.openai.com/api/docs/assistants/migration) moves
   to an `in_progress` state.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

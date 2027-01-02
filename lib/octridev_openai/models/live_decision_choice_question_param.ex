@@ -2,24 +2,13 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionChoiceQuestionParam do
-  @moduledoc """
-  The live decision choice question param object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:name`
-    * `:instructions`
-    * `:choices`
-  """
-
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.LiveDecisionChoiceParam
+  alias OctridevOpenai.Models.{LiveDecisionChoiceParam, LiveDecisionChoiceQuestionParamInstructionsItem}
 
   @type t :: %__MODULE__{
           type: :choice,
           name: String.t() | nil,
-          instructions: String.t(),
+          instructions: String.t() | [LiveDecisionChoiceQuestionParamInstructionsItem.t()] | term(),
           choices: [LiveDecisionChoiceParam.t()]
         }
 
@@ -27,7 +16,7 @@ defmodule OctridevOpenai.Models.LiveDecisionChoiceQuestionParam do
   @type params :: %{
           optional(:type) => :choice,
           optional(:name) => String.t(),
-          required(:instructions) => String.t(),
+          required(:instructions) => String.t() | [LiveDecisionChoiceQuestionParamInstructionsItem.t()],
           required(:choices) => [LiveDecisionChoiceParam.t() | LiveDecisionChoiceParam.params()]
         }
 
@@ -42,7 +31,12 @@ defmodule OctridevOpenai.Models.LiveDecisionChoiceQuestionParam do
     [
       type: [type: {:enum, :strict, [:choice]}, default: :choice, required: true],
       name: [type: :string],
-      instructions: [type: :string, required: true],
+      instructions: [
+        type:
+          {:union, [:string, {:constrained, {:list, LiveDecisionChoiceQuestionParamInstructionsItem}, [min_items: 1]}],
+           []},
+        required: true
+      ],
       choices: [type: {:list, LiveDecisionChoiceParam}, required: true, min_items: 2, max_items: 255]
     ]
   end

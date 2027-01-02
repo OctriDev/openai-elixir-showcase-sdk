@@ -3,15 +3,12 @@
 
 defmodule OctridevOpenai.Models.CreateCompletionRequest do
   @moduledoc """
-  The create completion request object of the API.
-
   ## Fields
 
-    * `:model` - ID of the model to use. You can use the [List
-      models](https://developers.openai.com/api/reference/resources/models/methods/list)
-      API to see all of your available models, or see our [Model
-      overview](https://developers.openai.com/api/docs/models) for
-      descriptions of them.
+    * `:model` - The named base models for this legacy endpoint have shut down. Use the
+      [Responses
+      API](https://developers.openai.com/api/docs/guides/migrate-to-responses)
+      for new requests.
     * `:prompt` - The prompt(s) to generate completions for, encoded as a string, array of
       strings, array of tokens, or array of token arrays. Note that
       <|endoftext|> is the document separator that the model sees during
@@ -53,10 +50,11 @@ defmodule OctridevOpenai.Models.CreateCompletionRequest do
       Python
       code](https://cookbook.openai.com/examples/how_to_count_tokens_with_tiktoken)
       for counting tokens.
-    * `:n` - How many completions to generate for each prompt. **Note:** Because this
-      parameter generates many completions, it can quickly consume your token
-      quota. Use carefully and ensure that you have reasonable settings for
-      `max_tokens` and `stop`.
+    * `:n` - How many completions to generate for each prompt. Omit `n` to generate
+      one completion per prompt. **Note:** Because this parameter generates
+      many completions, it can quickly consume your token quota. Use carefully
+      and ensure that you have reasonable settings for `max_tokens` and
+      `stop`.
     * `:presence_penalty` - Number between -2.0 and 2.0. Positive values penalize new tokens based
       on whether they appear in the text so far, increasing the model's
       likelihood to talk about new topics. [See more information about

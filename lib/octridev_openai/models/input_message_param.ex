@@ -16,20 +16,20 @@ defmodule OctridevOpenai.Models.InputMessageParam do
   alias OctridevOpenai.Models.InputContentParam
 
   @type t :: %__MODULE__{
-          type: :message | String.t() | nil,
-          role: :user | String.t(),
+          type: :message | nil,
+          role: :user,
           content: [InputContentParam.t()]
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => :message | String.t(),
-          required(:role) => :user | String.t(),
+          optional(:type) => :message,
+          optional(:role) => :user,
           required(:content) => [InputContentParam.t()]
         }
 
-  @enforce_keys [:role, :content]
-  defstruct [:type, :role, :content]
+  @enforce_keys [:content]
+  defstruct [:content, type: :message, role: :user]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,8 +37,8 @@ defmodule OctridevOpenai.Models.InputMessageParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:message]}],
-      role: [type: {:enum, :open, [:user]}, required: true],
+      type: [type: {:enum, :strict, [:message]}, default: :message],
+      role: [type: {:enum, :strict, [:user]}, default: :user, required: true],
       content: [type: {:list, InputContentParam}, required: true, max_items: 16_384]
     ]
   end

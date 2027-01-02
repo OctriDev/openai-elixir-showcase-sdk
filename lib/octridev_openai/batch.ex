@@ -9,11 +9,10 @@ defmodule OctridevOpenai.Batch do
   alias OctridevOpenai.Models.{CreateBatchRequest, ErrorResponse, ListBatchesResponse}
 
   @doc """
-  Creates and executes a batch from an uploaded file of requests. Supply the
-  required `input_file_id`, `endpoint`, and `completion_window`; the batch
-  endpoint must be one of the supported API paths, and the only supported
-  completion window is `24h`. The response includes the batch status so you can
-  track processing.
+  Creates and executes a batch of requests from an uploaded input file. Provide
+  the uploaded `input_file_id`, the shared `endpoint`, and the supported
+  `completion_window`; the input file must use JSONL format. Processing is
+  asynchronous, so use the returned batch ID to retrieve its status and results.
 
   Creates and executes a batch from an uploaded file of requests
 
@@ -56,7 +55,9 @@ defmodule OctridevOpenai.Batch do
 
   @doc """
   Lists batches created by your organization. Use `after` to continue from a
-  batch ID and `limit` to set the number of results, from 1 to 100.
+  batch ID cursor and `limit` to control the number of results per page. The
+  response includes pagination cursors and indicates whether more batches are
+  available.
 
   List your organization's batches.
 
@@ -111,8 +112,8 @@ defmodule OctridevOpenai.Batch do
   end
 
   @doc """
-  Retrieves a batch by its identifier. Use `batch_id` to inspect the batch
-  configuration, status, and available output or error file references.
+  Retrieves a batch by its identifier. Use `batch_id` to inspect the batch's
+  status, processing timestamps, endpoint, and input file details.
 
   Retrieves a batch.
 

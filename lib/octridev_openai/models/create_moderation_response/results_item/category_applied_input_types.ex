@@ -26,17 +26,17 @@ defmodule OctridevOpenai.Models.CreateModerationResponse.ResultsItem.CategoryApp
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          hate: [:text | String.t()],
-          hate_threatening: [:text | String.t()],
-          harassment: [:text | String.t()],
-          harassment_threatening: [:text | String.t()],
-          illicit: [:text | String.t()],
-          illicit_violent: [:text | String.t()],
+          hate: [:text],
+          hate_threatening: [:text],
+          harassment: [:text],
+          harassment_threatening: [:text],
+          illicit: [:text],
+          illicit_violent: [:text],
           self_harm: [:text | :image | String.t()],
           self_harm_intent: [:text | :image | String.t()],
           self_harm_instructions: [:text | :image | String.t()],
           sexual: [:text | :image | String.t()],
-          sexual_minors: [:text | String.t()],
+          sexual_minors: [:text],
           violence: [:text | :image | String.t()],
           violence_graphic: [:text | :image | String.t()],
           additional_properties: %{optional(String.t()) => term()}
@@ -81,12 +81,12 @@ defmodule OctridevOpenai.Models.CreateModerationResponse.ResultsItem.CategoryApp
 
   defp fields do
     [
-      hate: [type: {:list, {:enum, :open, [:text]}}, required: true],
-      hate_threatening: [type: {:list, {:enum, :open, [:text]}}, key: "hate/threatening", required: true],
-      harassment: [type: {:list, {:enum, :open, [:text]}}, required: true],
-      harassment_threatening: [type: {:list, {:enum, :open, [:text]}}, key: "harassment/threatening", required: true],
-      illicit: [type: {:list, {:enum, :open, [:text]}}, required: true],
-      illicit_violent: [type: {:list, {:enum, :open, [:text]}}, key: "illicit/violent", required: true],
+      hate: [type: {:list, {:enum, :strict, [:text]}}, required: true],
+      hate_threatening: [type: {:list, {:enum, :strict, [:text]}}, key: "hate/threatening", required: true],
+      harassment: [type: {:list, {:enum, :strict, [:text]}}, required: true],
+      harassment_threatening: [type: {:list, {:enum, :strict, [:text]}}, key: "harassment/threatening", required: true],
+      illicit: [type: {:list, {:enum, :strict, [:text]}}, required: true],
+      illicit_violent: [type: {:list, {:enum, :strict, [:text]}}, key: "illicit/violent", required: true],
       self_harm: [type: {:list, {:enum, :open, [:text, :image]}}, key: "self-harm", required: true],
       self_harm_intent: [type: {:list, {:enum, :open, [:text, :image]}}, key: "self-harm/intent", required: true],
       self_harm_instructions: [
@@ -95,7 +95,7 @@ defmodule OctridevOpenai.Models.CreateModerationResponse.ResultsItem.CategoryApp
         required: true
       ],
       sexual: [type: {:list, {:enum, :open, [:text, :image]}}, required: true],
-      sexual_minors: [type: {:list, {:enum, :open, [:text]}}, key: "sexual/minors", required: true],
+      sexual_minors: [type: {:list, {:enum, :strict, [:text]}}, key: "sexual/minors", required: true],
       violence: [type: {:list, {:enum, :open, [:text, :image]}}, required: true],
       violence_graphic: [type: {:list, {:enum, :open, [:text, :image]}}, key: "violence/graphic", required: true]
     ]

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModifyCertificateRequest do
   @moduledoc """
-  The modify certificate request object of the API.
-
   ## Fields
 
     * `:name` - The updated name for the certificate

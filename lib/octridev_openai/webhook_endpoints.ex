@@ -86,7 +86,7 @@ defmodule OctridevOpenai.WebhookEndpoints do
         OctridevOpenai.WebhookEndpoints.create(client, %{
           name: "Example Name",
           url: "https://",
-          event_types: [:"batch.completed"]
+          event_types: [:"health.alert.triggered"]
         })
   """
   @spec create(
@@ -274,7 +274,9 @@ defmodule OctridevOpenai.WebhookEndpoints do
   ## Example
 
       {:ok, webhook_endpoint_test_result_resource} =
-        OctridevOpenai.WebhookEndpoints.test(client, "whe_123", %{event_type: :"batch.completed"})
+        OctridevOpenai.WebhookEndpoints.test(client, "whe_123", %{
+          event_type: :"health.alert.triggered"
+        })
   """
   @spec test(
           Client.t(),

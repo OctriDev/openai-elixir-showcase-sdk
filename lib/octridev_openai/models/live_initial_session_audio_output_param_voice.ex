@@ -15,37 +15,54 @@ defmodule OctridevOpenai.Models.LiveInitialSessionAudioOutputParamVoice do
 
   @type t ::
           String.t()
+          | :aabha
           | :alloy
           | :ash
+          | :bailin
           | :ballad
           | :beacon
           | :bossa
           | :brise
+          | :calandria
           | :cedar
           | :cinder
+          | :compas
           | :coral
           | :delta
+          | :destello
           | :echo
           | :flitz
           | :gleam
+          | :halo
           | :harema
+          | :hornero
           | :juni
+          | :lino
+          | :luciernaga
           | :marin
           | :meridian
+          | :nader
           | :nira
           | :noeul
           | :nuri
+          | :orkun
+          | :pearl
           | :quartz
           | :ripple
           | :sage
+          | :sandeul
+          | :senda
           | :shida
           | :shimmer
           | :sillage
           | :stone
+          | :tanyang
           | :tempo
           | :verse
           | :vesper
           | :willow
+          | :yaz
+          | :yomna
           | LiveCustomVoiceParam.t()
           | term()
 
@@ -57,37 +74,54 @@ defmodule OctridevOpenai.Models.LiveInitialSessionAudioOutputParamVoice do
        :string,
        {:enum, :open,
         [
+          :aabha,
           :alloy,
           :ash,
+          :bailin,
           :ballad,
           :beacon,
           :bossa,
           :brise,
+          :calandria,
           :cedar,
           :cinder,
+          :compas,
           :coral,
           :delta,
+          :destello,
           :echo,
           :flitz,
           :gleam,
+          :halo,
           :harema,
+          :hornero,
           :juni,
+          :lino,
+          :luciernaga,
           :marin,
           :meridian,
+          :nader,
           :nira,
           :noeul,
           :nuri,
+          :orkun,
+          :pearl,
           :quartz,
           :ripple,
           :sage,
+          :sandeul,
+          :senda,
           :shida,
           :shimmer,
           :sillage,
           :stone,
+          :tanyang,
           :tempo,
           :verse,
           :vesper,
-          :willow
+          :willow,
+          :yaz,
+          :yomna
         ]},
        LiveCustomVoiceParam
      ], []}

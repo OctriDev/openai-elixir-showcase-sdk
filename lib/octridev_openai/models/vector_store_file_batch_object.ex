@@ -26,7 +26,7 @@ defmodule OctridevOpenai.Models.VectorStoreFileBatchObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"vector_store.file_batch" | String.t(),
+          object: :"vector_store.file_batch",
           created_at: integer(),
           vector_store_id: String.t(),
           status: :in_progress | :completed | :cancelled | :failed | String.t(),
@@ -34,9 +34,17 @@ defmodule OctridevOpenai.Models.VectorStoreFileBatchObject do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :vector_store_id, :status, :file_counts]
+  @enforce_keys [:id, :created_at, :vector_store_id, :status, :file_counts]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :created_at, :vector_store_id, :status, :file_counts, additional_properties: %{}]
+  defstruct [
+    :id,
+    :created_at,
+    :vector_store_id,
+    :status,
+    :file_counts,
+    object: :"vector_store.file_batch",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -45,7 +53,11 @@ defmodule OctridevOpenai.Models.VectorStoreFileBatchObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"vector_store.file_batch"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"vector_store.file_batch"]},
+        default: :"vector_store.file_batch",
+        required: true
+      ],
       created_at: [type: :integer, required: true],
       vector_store_id: [type: :string, required: true],
       status: [type: {:enum, :open, [:in_progress, :completed, :cancelled, :failed]}, required: true],

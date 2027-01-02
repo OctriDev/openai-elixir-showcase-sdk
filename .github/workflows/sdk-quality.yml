@@ -31,7 +31,7 @@ jobs:
   format:
     name: Format
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: write
       actions: write
@@ -113,7 +113,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     needs: format
     if: ${{ always() && needs.format.outputs.handed_off != 'true' }}
     steps:
@@ -144,7 +144,7 @@ jobs:
   compile:
     name: Compile
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     needs: format
     if: ${{ always() && needs.format.outputs.handed_off != 'true' }}
     steps:
@@ -175,7 +175,7 @@ jobs:
   native_tests:
     name: Native and mock-server tests
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     needs: format
     if: ${{ always() && needs.format.outputs.handed_off != 'true' }}
     steps:
@@ -206,7 +206,7 @@ jobs:
   package:
     name: Package
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     needs: format
     if: ${{ always() && needs.format.outputs.handed_off != 'true' }}
     steps:

@@ -12,6 +12,9 @@ defmodule OctridevOpenai.Models.BetaResponsesServerEvent do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    BetaResponseContentPartBufferAppendedEvent,
+    BetaResponseContentPartBufferCreatedEvent,
+    BetaResponseContentPartBufferDeletedEvent,
     BetaResponseInjectCreatedEvent,
     BetaResponseInjectFailedEvent,
     BetaResponseSteerAcceptedEvent,
@@ -146,6 +149,9 @@ defmodule OctridevOpenai.Models.BetaResponsesServerEvent do
           | BetaResponseSteerFailedEvent.t()
           | BetaResponseInjectCreatedEvent.t()
           | BetaResponseInjectFailedEvent.t()
+          | BetaResponseContentPartBufferCreatedEvent.t()
+          | BetaResponseContentPartBufferAppendedEvent.t()
+          | BetaResponseContentPartBufferDeletedEvent.t()
           | term()
 
   @doc false
@@ -216,7 +222,10 @@ defmodule OctridevOpenai.Models.BetaResponsesServerEvent do
        BetaResponseSteerPendingEvent,
        BetaResponseSteerFailedEvent,
        BetaResponseInjectCreatedEvent,
-       BetaResponseInjectFailedEvent
+       BetaResponseInjectFailedEvent,
+       BetaResponseContentPartBufferCreatedEvent,
+       BetaResponseContentPartBufferAppendedEvent,
+       BetaResponseContentPartBufferDeletedEvent
      ],
      [
        tag: "type",
@@ -226,7 +235,10 @@ defmodule OctridevOpenai.Models.BetaResponsesServerEvent do
          "response.steer.pending" => BetaResponseSteerPendingEvent,
          "response.steer.failed" => BetaResponseSteerFailedEvent,
          "response.inject.created" => BetaResponseInjectCreatedEvent,
-         "response.inject.failed" => BetaResponseInjectFailedEvent
+         "response.inject.failed" => BetaResponseInjectFailedEvent,
+         "content_part_buffer.created" => BetaResponseContentPartBufferCreatedEvent,
+         "content_part_buffer.appended" => BetaResponseContentPartBufferAppendedEvent,
+         "content_part_buffer.deleted" => BetaResponseContentPartBufferDeletedEvent
        }
      ]}
   end

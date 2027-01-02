@@ -3,30 +3,33 @@
 
 defmodule OctridevOpenai.Models.BetaPromptCacheBreakpointConfig do
   @moduledoc """
-  Marks the exact end of a reusable prompt prefix. The breakpoint inherits its
-  TTL from the request's `prompt_cache_options.ttl`; the boundary is not rounded
-  to a token block.
+  Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the
+  breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is
+  not rounded to a token block.
 
   ## Fields
 
     * `:mode` - The breakpoint mode. Always `explicit`.
+    * `:ttl` - The minimum lifetime of this cache breakpoint. Defaults to the request
+      TTL.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          mode: :explicit | String.t(),
+          mode: :explicit,
+          ttl: :"30m" | :"12h" | String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:mode) => :explicit | String.t()
+          optional(:mode) => :explicit,
+          optional(:ttl) => :"30m" | :"12h" | String.t()
         }
 
-  @enforce_keys [:mode]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:mode, additional_properties: %{}]
+  defstruct [:ttl, mode: :explicit, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +37,8 @@ defmodule OctridevOpenai.Models.BetaPromptCacheBreakpointConfig do
 
   defp fields do
     [
-      mode: [type: {:enum, :open, [:explicit]}, required: true]
+      mode: [type: {:enum, :strict, [:explicit]}, default: :explicit, required: true],
+      ttl: [type: {:enum, :open, [:"30m", :"12h"]}]
     ]
   end
 

@@ -18,7 +18,7 @@ defmodule OctridevOpenai.Models.ProjectUser do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.project.user" | String.t(),
+          object: :"organization.project.user",
           id: String.t(),
           name: String.t() | nil,
           email: String.t() | nil,
@@ -27,9 +27,9 @@ defmodule OctridevOpenai.Models.ProjectUser do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :role, :added_at]
+  @enforce_keys [:id, :role, :added_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :email, :role, :added_at, additional_properties: %{}]
+  defstruct [:id, :name, :email, :role, :added_at, object: :"organization.project.user", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,11 @@ defmodule OctridevOpenai.Models.ProjectUser do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.user"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.user"]},
+        default: :"organization.project.user",
+        required: true
+      ],
       id: [type: :string, required: true],
       name: [type: {:nullable, :string}],
       email: [type: {:nullable, :string}],

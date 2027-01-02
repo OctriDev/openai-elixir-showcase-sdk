@@ -2,17 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.EvalGraderScoreModel.SamplingParams do
-  @moduledoc """
-  The sampling parameters for the model.
-
-  ## Fields
-
-    * `:seed`
-    * `:top_p`
-    * `:temperature`
-    * `:max_completions_tokens`
-    * `:reasoning_effort`
-  """
+  @moduledoc "The sampling parameters for the model."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ReasoningEffort

@@ -9,11 +9,6 @@ defmodule OctridevOpenai.Models.BetaResponseTextParam do
     outputs](https://developers.openai.com/api/docs/guides/text)
   - [Structured
     Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-
-  ## Fields
-
-    * `:format`
-    * `:verbosity`
   """
 
   alias OctridevOpenai.Internal.Codec

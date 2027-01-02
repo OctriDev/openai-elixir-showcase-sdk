@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.EnvironmentFileResource do
   @moduledoc """
-  A live file in an execution environment.
+  A file accepted for or present in an execution environment.
 
   ## Fields
 
@@ -16,16 +16,16 @@ defmodule OctridevOpenai.Models.EnvironmentFileResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"agent.environment.file" | String.t(),
+          object: :"agent.environment.file",
           environment_id: String.t(),
           path: String.t(),
           size_bytes: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :environment_id, :path, :size_bytes]
+  @enforce_keys [:environment_id, :path, :size_bytes]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :environment_id, :path, :size_bytes, additional_properties: %{}]
+  defstruct [:environment_id, :path, :size_bytes, object: :"agent.environment.file", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.EnvironmentFileResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"agent.environment.file"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.environment.file"]}, default: :"agent.environment.file", required: true],
       environment_id: [type: :string, required: true],
       path: [type: :string, required: true],
       size_bytes: [type: :integer, required: true, min: 0]

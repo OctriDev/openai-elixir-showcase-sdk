@@ -2,11 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaOutputItem do
-  @moduledoc """
-  The beta output item object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
 
@@ -15,10 +11,13 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
     BetaAgentMessage,
     BetaApplyPatchToolCall,
     BetaApplyPatchToolCallOutput,
+    BetaClockCall,
+    BetaClockCallOutput,
     BetaCodeInterpreterToolCall,
     BetaCompactionBody,
     BetaComputerToolCall,
     BetaComputerToolCallOutputResource,
+    BetaCurrentTimeReminder,
     BetaCustomToolCall,
     BetaCustomToolCallOutputResource,
     BetaFileSearchToolCall,
@@ -27,8 +26,6 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
     BetaFunctionToolCall,
     BetaFunctionToolCallOutputResource,
     BetaImageGenToolCall,
-    BetaLocalShellToolCall,
-    BetaLocalShellToolCallOutput,
     BetaMCPApprovalRequest,
     BetaMCPApprovalResponseResource,
     BetaMCPListTools,
@@ -38,9 +35,15 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
     BetaOutputMessage,
     BetaProgram,
     BetaProgramOutput,
+    BetaReasoningDeadline,
     BetaReasoningItem,
+    BetaResponseConfigurationUpdate,
     BetaToolSearchCall,
     BetaToolSearchOutput,
+    BetaVideoMetadataCall,
+    BetaVideoMetadataCallOutput,
+    BetaVideoReadCall,
+    BetaVideoReadCallOutput,
     BetaWebSearchToolCall
   }
 
@@ -56,6 +59,10 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
           | BetaComputerToolCall.t()
           | BetaComputerToolCallOutputResource.t()
           | BetaReasoningItem.t()
+          | BetaReasoningDeadline.t()
+          | BetaCurrentTimeReminder.t()
+          | BetaClockCall.t()
+          | BetaClockCallOutput.t()
           | BetaProgram.t()
           | BetaProgramOutput.t()
           | BetaToolSearchCall.t()
@@ -64,8 +71,6 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
           | BetaCompactionBody.t()
           | BetaImageGenToolCall.t()
           | BetaCodeInterpreterToolCall.t()
-          | BetaLocalShellToolCall.t()
-          | BetaLocalShellToolCallOutput.t()
           | BetaFunctionShellCall.t()
           | BetaFunctionShellCallOutput.t()
           | BetaApplyPatchToolCall.t()
@@ -76,6 +81,11 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
           | BetaMCPApprovalResponseResource.t()
           | BetaCustomToolCall.t()
           | BetaCustomToolCallOutputResource.t()
+          | BetaVideoMetadataCall.t()
+          | BetaVideoMetadataCallOutput.t()
+          | BetaVideoReadCall.t()
+          | BetaVideoReadCallOutput.t()
+          | BetaResponseConfigurationUpdate.t()
           | map()
 
   @doc false
@@ -94,6 +104,10 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
        BetaComputerToolCall,
        BetaComputerToolCallOutputResource,
        BetaReasoningItem,
+       BetaReasoningDeadline,
+       BetaCurrentTimeReminder,
+       BetaClockCall,
+       BetaClockCallOutput,
        BetaProgram,
        BetaProgramOutput,
        BetaToolSearchCall,
@@ -102,8 +116,6 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
        BetaCompactionBody,
        BetaImageGenToolCall,
        BetaCodeInterpreterToolCall,
-       BetaLocalShellToolCall,
-       BetaLocalShellToolCallOutput,
        BetaFunctionShellCall,
        BetaFunctionShellCallOutput,
        BetaApplyPatchToolCall,
@@ -113,7 +125,12 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
        BetaMCPApprovalRequest,
        BetaMCPApprovalResponseResource,
        BetaCustomToolCall,
-       BetaCustomToolCallOutputResource
+       BetaCustomToolCallOutputResource,
+       BetaVideoMetadataCall,
+       BetaVideoMetadataCallOutput,
+       BetaVideoReadCall,
+       BetaVideoReadCallOutput,
+       BetaResponseConfigurationUpdate
      ],
      [
        tag: "type",
@@ -129,6 +146,10 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
          "computer_call" => BetaComputerToolCall,
          "computer_call_output" => BetaComputerToolCallOutputResource,
          "reasoning" => BetaReasoningItem,
+         "reasoning_deadline" => BetaReasoningDeadline,
+         "current_time_reminder" => BetaCurrentTimeReminder,
+         "clock_call" => BetaClockCall,
+         "clock_call_output" => BetaClockCallOutput,
          "program" => BetaProgram,
          "program_output" => BetaProgramOutput,
          "tool_search_call" => BetaToolSearchCall,
@@ -137,8 +158,6 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
          "compaction" => BetaCompactionBody,
          "image_generation_call" => BetaImageGenToolCall,
          "code_interpreter_call" => BetaCodeInterpreterToolCall,
-         "local_shell_call" => BetaLocalShellToolCall,
-         "local_shell_call_output" => BetaLocalShellToolCallOutput,
          "shell_call" => BetaFunctionShellCall,
          "shell_call_output" => BetaFunctionShellCallOutput,
          "apply_patch_call" => BetaApplyPatchToolCall,
@@ -148,7 +167,12 @@ defmodule OctridevOpenai.Models.BetaOutputItem do
          "mcp_approval_request" => BetaMCPApprovalRequest,
          "mcp_approval_response" => BetaMCPApprovalResponseResource,
          "custom_tool_call" => BetaCustomToolCall,
-         "custom_tool_call_output" => BetaCustomToolCallOutputResource
+         "custom_tool_call_output" => BetaCustomToolCallOutputResource,
+         "video_metadata_call" => BetaVideoMetadataCall,
+         "video_metadata_call_output" => BetaVideoMetadataCallOutput,
+         "video_read_call" => BetaVideoReadCall,
+         "video_read_call_output" => BetaVideoReadCallOutput,
+         "configuration_update" => BetaResponseConfigurationUpdate
        },
        open: true
      ]}

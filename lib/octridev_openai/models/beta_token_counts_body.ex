@@ -3,11 +3,10 @@
 
 defmodule OctridevOpenai.Models.BetaTokenCountsBody do
   @moduledoc """
-  The beta token counts body object of the API.
-
   ## Fields
 
     * `:model`
+    * `:access_programs`
     * `:input`
     * `:previous_response_id`
     * `:tools` - An array of tools the model may call while generating a response. You
@@ -17,9 +16,11 @@ defmodule OctridevOpenai.Models.BetaTokenCountsBody do
     * `:truncation` - Deprecated. The truncation strategy to use for the model response. -
       `auto`: If the input to this Response exceeds the model's context window
       size, the model will truncate the response to fit the context window by
-      dropping items from the beginning of the conversation. - `disabled`
-      (default): If the input size will exceed the context window size for a
-      model, the request will fail with a 400 error.
+      dropping items from the beginning of the conversation. On some models,
+      trimming can begin earlier because the API subtracts the model's maximum
+      output allowance from its input limit before counting tokens. -
+      `disabled` (default): If the input size will exceed the context window
+      size for a model, the request will fail with a 400 error.
     * `:instructions`
     * `:personality` - A model-owned style preset to apply to this request. Omit this parameter
       to use the model's default style. Supported values may expand over time.
@@ -33,19 +34,21 @@ defmodule OctridevOpenai.Models.BetaTokenCountsBody do
 
   alias OctridevOpenai.Models.{
     BetaConversationParam,
-    BetaInputItem,
     BetaReasoning,
+    BetaResponseContextTool,
     BetaResponseTextParam,
-    BetaTool,
+    BetaTokenCountAccessProgramsParam,
+    BetaTokenCountsBodyInputItem,
     BetaToolChoiceParam,
     BetaTruncationEnum
   }
 
   @type t :: %__MODULE__{
           model: String.t() | nil | :not_given,
-          input: String.t() | [BetaInputItem.t()] | term() | nil | :not_given,
+          access_programs: BetaTokenCountAccessProgramsParam.t() | nil,
+          input: String.t() | [BetaTokenCountsBodyInputItem.t()] | term() | nil | :not_given,
           previous_response_id: String.t() | nil | :not_given,
-          tools: [BetaTool.t()] | nil | :not_given,
+          tools: [BetaResponseContextTool.t()] | nil | :not_given,
           text: BetaResponseTextParam.t() | nil | :not_given,
           reasoning: BetaReasoning.t() | nil | :not_given,
           truncation: BetaTruncationEnum.t() | nil,
@@ -59,9 +62,11 @@ defmodule OctridevOpenai.Models.BetaTokenCountsBody do
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:model) => String.t() | nil,
-          optional(:input) => String.t() | [BetaInputItem.t()] | nil,
+          optional(:access_programs) =>
+            BetaTokenCountAccessProgramsParam.t() | BetaTokenCountAccessProgramsParam.params(),
+          optional(:input) => String.t() | [BetaTokenCountsBodyInputItem.t()] | nil,
           optional(:previous_response_id) => String.t() | nil,
-          optional(:tools) => [BetaTool.t()] | nil,
+          optional(:tools) => [BetaResponseContextTool.t()] | nil,
           optional(:text) => BetaResponseTextParam.t() | BetaResponseTextParam.params() | nil,
           optional(:reasoning) => BetaReasoning.t() | BetaReasoning.params() | nil,
           optional(:truncation) => BetaTruncationEnum.t(),
@@ -73,6 +78,7 @@ defmodule OctridevOpenai.Models.BetaTokenCountsBody do
         }
 
   defstruct [
+    :access_programs,
     :truncation,
     :personality,
     model: :not_given,
@@ -94,17 +100,18 @@ defmodule OctridevOpenai.Models.BetaTokenCountsBody do
   defp fields do
     [
       model: [type: {:nullable, :string}],
+      access_programs: [type: BetaTokenCountAccessProgramsParam],
       input: [
         type:
           {:nullable,
            {:union,
             [
               {:constrained, :string, [max_length: 10_485_760]},
-              {:constrained, {:list, BetaInputItem}, [max_items: 131_072]}
+              {:constrained, {:list, BetaTokenCountsBodyInputItem}, [max_items: 131_072]}
             ], []}}
       ],
       previous_response_id: [type: {:nullable, :string}],
-      tools: [type: {:nullable, {:list, BetaTool}}],
+      tools: [type: {:nullable, {:list, BetaResponseContextTool}}],
       text: [type: {:nullable, BetaResponseTextParam}],
       reasoning: [type: {:nullable, BetaReasoning}],
       truncation: [type: BetaTruncationEnum],

@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.FunctionShellAction do
-  @moduledoc """
-  Execute a shell command.
-
-  ## Fields
-
-    * `:commands`
-    * `:timeout_ms`
-    * `:max_output_length`
-  """
+  @moduledoc "Execute a shell command."
 
   alias OctridevOpenai.Internal.Codec
 

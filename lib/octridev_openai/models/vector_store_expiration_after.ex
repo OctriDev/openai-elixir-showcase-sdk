@@ -16,20 +16,20 @@ defmodule OctridevOpenai.Models.VectorStoreExpirationAfter do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          anchor: :last_active_at | String.t(),
+          anchor: :last_active_at,
           days: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:anchor) => :last_active_at | String.t(),
+          optional(:anchor) => :last_active_at,
           required(:days) => integer()
         }
 
-  @enforce_keys [:anchor, :days]
+  @enforce_keys [:days]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:anchor, :days, additional_properties: %{}]
+  defstruct [:days, anchor: :last_active_at, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.VectorStoreExpirationAfter do
 
   defp fields do
     [
-      anchor: [type: {:enum, :open, [:last_active_at]}, required: true],
+      anchor: [type: {:enum, :strict, [:last_active_at]}, default: :last_active_at, required: true],
       days: [type: :integer, required: true, min: 1, max: 365]
     ]
   end

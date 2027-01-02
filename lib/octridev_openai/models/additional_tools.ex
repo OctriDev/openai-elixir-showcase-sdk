@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AdditionalTools do
   @moduledoc """
-  The additional tools object of the API.
-
   ## Fields
 
     * `:type` - The type of the item. Always `additional_tools`.
@@ -14,13 +12,13 @@ defmodule OctridevOpenai.Models.AdditionalTools do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{MessageRole, Tool}
+  alias OctridevOpenai.Models.{MessageRole, ReplayTool}
 
   @type t :: %__MODULE__{
           type: :additional_tools,
           id: String.t(),
           role: MessageRole.t(),
-          tools: [Tool.t()],
+          tools: [ReplayTool.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -37,7 +35,7 @@ defmodule OctridevOpenai.Models.AdditionalTools do
       type: [type: {:enum, :strict, [:additional_tools]}, default: :additional_tools, required: true],
       id: [type: :string, required: true],
       role: [type: MessageRole, required: true],
-      tools: [type: {:list, Tool}, required: true]
+      tools: [type: {:list, ReplayTool}, required: true]
     ]
   end
 

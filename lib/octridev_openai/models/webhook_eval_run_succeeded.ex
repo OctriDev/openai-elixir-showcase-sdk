@@ -21,12 +21,12 @@ defmodule OctridevOpenai.Models.WebhookEvalRunSucceeded do
           created_at: integer(),
           id: String.t(),
           data: Data.t(),
-          object: :event | String.t() | nil,
-          type: :"eval.run.succeeded" | String.t()
+          object: :event | nil,
+          type: :"eval.run.succeeded"
         }
 
-  @enforce_keys [:created_at, :id, :data, :type]
-  defstruct [:created_at, :id, :data, :object, :type]
+  @enforce_keys [:created_at, :id, :data]
+  defstruct [:created_at, :id, :data, object: :event, type: :"eval.run.succeeded"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,8 +37,8 @@ defmodule OctridevOpenai.Models.WebhookEvalRunSucceeded do
       created_at: [type: :integer, required: true],
       id: [type: :string, required: true],
       data: [type: Data, required: true],
-      object: [type: {:enum, :open, [:event]}],
-      type: [type: {:enum, :open, [:"eval.run.succeeded"]}, required: true]
+      object: [type: {:enum, :strict, [:event]}, default: :event],
+      type: [type: {:enum, :strict, [:"eval.run.succeeded"]}, default: :"eval.run.succeeded", required: true]
     ]
   end
 

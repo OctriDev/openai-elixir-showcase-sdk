@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.Role do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :role | String.t(),
+          object: :role,
           id: String.t(),
           name: String.t(),
           description: String.t() | nil,
@@ -30,16 +30,16 @@ defmodule OctridevOpenai.Models.Role do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :description, :permissions, :resource_type, :predefined_role]
+  @enforce_keys [:id, :name, :description, :permissions, :resource_type, :predefined_role]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :name,
     :description,
     :permissions,
     :resource_type,
     :predefined_role,
+    object: :role,
     additional_properties: %{}
   ]
 
@@ -49,7 +49,7 @@ defmodule OctridevOpenai.Models.Role do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:role]}, required: true],
+      object: [type: {:enum, :strict, [:role]}, default: :role, required: true],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       description: [type: {:nullable, :string}, required: true],

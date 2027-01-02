@@ -3,12 +3,11 @@
 
 defmodule OctridevOpenai.Models.CreateContentProvenanceBody do
   @moduledoc """
-  The create content provenance body object of the API.
-
   ## Fields
 
     * `:file` - The image or audio file to check for supported OpenAI provenance
-      signals.
+      signals. Supported image formats are PNG, JPEG, WebP, and GIF (including
+      animated GIFs).
   """
 
   alias OctridevOpenai.Internal.Codec

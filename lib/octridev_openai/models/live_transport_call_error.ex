@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveTransportCallError do
   @moduledoc """
-  The live transport call error object of the API.
-
   ## Fields
 
     * `:type`
@@ -17,14 +15,14 @@ defmodule OctridevOpenai.Models.LiveTransportCallError do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :call_error | String.t(),
+          type: :call_error,
           code: String.t(),
           message: String.t(),
           param: String.t() | nil
         }
 
-  @enforce_keys [:type, :code, :message]
-  defstruct [:type, :code, :message, :param]
+  @enforce_keys [:code, :message]
+  defstruct [:code, :message, :param, type: :call_error]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +30,7 @@ defmodule OctridevOpenai.Models.LiveTransportCallError do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:call_error]}, required: true],
+      type: [type: {:enum, :strict, [:call_error]}, default: :call_error, required: true],
       code: [type: :string, required: true],
       message: [type: :string, required: true],
       param: [type: :string]

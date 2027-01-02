@@ -4,7 +4,7 @@
 defmodule OctridevOpenai.Models.LiveSessionClosed do
   @moduledoc """
   Returned after the Live session finishes finalizing, with the close reason,
-  final session snapshot, and cumulative audio usage. A connection closing
+  final session snapshot, and cumulative Live usage. A connection closing
   without this event does not confirm successful finalization.
 
   ## Fields
@@ -19,7 +19,7 @@ defmodule OctridevOpenai.Models.LiveSessionClosed do
       or `connection_lost` for an unexpected primary or upstream
       disconnection.
     * `:session`
-    * `:usage` - The final cumulative Live audio usage after session finalization.
+    * `:usage` - The final cumulative Live usage after session finalization.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.LiveSessionClosed do
           event_id: String.t(),
           client_event_id: String.t() | nil,
           type: :"session.closed",
-          reason: :close_requested | String.t() | :expired | :content | :remote_hangup | :connection_lost | term(),
+          reason: :close_requested | :expired | :content | :remote_hangup | :connection_lost | term(),
           session: LiveSessionResourceParam.t(),
           usage: LiveSessionUsage.t()
         }
@@ -50,11 +50,11 @@ defmodule OctridevOpenai.Models.LiveSessionClosed do
         type:
           {:union,
            [
-             {:enum, :open, [:close_requested]},
-             {:enum, :open, [:expired]},
-             {:enum, :open, [:content]},
-             {:enum, :open, [:remote_hangup]},
-             {:enum, :open, [:connection_lost]}
+             {:enum, :strict, [:close_requested]},
+             {:enum, :strict, [:expired]},
+             {:enum, :strict, [:content]},
+             {:enum, :strict, [:remote_hangup]},
+             {:enum, :strict, [:connection_lost]}
            ], []},
         required: true
       ],

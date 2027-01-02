@@ -22,17 +22,17 @@ defmodule OctridevOpenai.Models.RealtimeTranslationClientSecretCreateRequest.Exp
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          anchor: :created_at | String.t() | nil,
+          anchor: :created_at | nil,
           seconds: integer() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:anchor) => :created_at | String.t(),
+          optional(:anchor) => :created_at,
           optional(:seconds) => integer()
         }
 
-  defstruct [:anchor, :seconds]
+  defstruct [:seconds, anchor: :created_at]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +40,7 @@ defmodule OctridevOpenai.Models.RealtimeTranslationClientSecretCreateRequest.Exp
 
   defp fields do
     [
-      anchor: [type: {:enum, :open, [:created_at]}],
+      anchor: [type: {:enum, :strict, [:created_at]}, default: :created_at],
       seconds: [type: :integer, min: 10, max: 7200]
     ]
   end

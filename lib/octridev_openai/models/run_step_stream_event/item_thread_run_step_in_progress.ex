@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStepStreamEvent.ItemThreadRunStepInProgress d
   Occurs when a [run
   step](https://developers.openai.com/api/docs/assistants/migration) moves to an
   `in_progress` state.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

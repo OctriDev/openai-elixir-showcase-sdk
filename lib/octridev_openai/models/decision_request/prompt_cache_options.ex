@@ -32,17 +32,17 @@ defmodule OctridevOpenai.Models.DecisionRequest.PromptCacheOptions do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          ttl: :"30m" | String.t() | nil,
+          ttl: :"30m" | nil,
           mode: :implicit | :explicit | String.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:ttl) => :"30m" | String.t(),
+          optional(:ttl) => :"30m",
           optional(:mode) => :implicit | :explicit | String.t() | nil
         }
 
-  defstruct [:ttl, mode: :not_given]
+  defstruct ttl: :"30m", mode: :not_given
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -50,7 +50,7 @@ defmodule OctridevOpenai.Models.DecisionRequest.PromptCacheOptions do
 
   defp fields do
     [
-      ttl: [type: {:enum, :open, [:"30m"]}],
+      ttl: [type: {:enum, :strict, [:"30m"]}, default: :"30m"],
       mode: [type: {:nullable, {:enum, :open, [:implicit, :explicit]}}]
     ]
   end

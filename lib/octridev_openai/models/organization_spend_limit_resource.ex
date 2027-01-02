@@ -14,23 +14,33 @@ defmodule OctridevOpenai.Models.OrganizationSpendLimitResource do
     * `:interval` - The time interval for evaluating spend against the threshold. Currently,
       only `month` is supported.
     * `:enforcement` - The current enforcement state of the hard spend limit.
+    * `:notification_channel` - Email notifications sent when the hard spend limit is reached.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.SpendLimitEnforcement
+  alias OctridevOpenai.Models.{EmailNotificationChannel, SpendLimitEnforcement}
 
   @type t :: %__MODULE__{
-          object: :"organization.spend_limit" | String.t(),
+          object: :"organization.spend_limit",
           threshold_amount: integer(),
           currency: String.t(),
           interval: String.t(),
           enforcement: SpendLimitEnforcement.t(),
+          notification_channel: EmailNotificationChannel.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :threshold_amount, :currency, :interval, :enforcement]
+  @enforce_keys [:threshold_amount, :currency, :interval, :enforcement, :notification_channel]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :threshold_amount, :currency, :interval, :enforcement, additional_properties: %{}]
+  defstruct [
+    :threshold_amount,
+    :currency,
+    :interval,
+    :enforcement,
+    :notification_channel,
+    object: :"organization.spend_limit",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,11 +48,16 @@ defmodule OctridevOpenai.Models.OrganizationSpendLimitResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.spend_limit"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.spend_limit"]},
+        default: :"organization.spend_limit",
+        required: true
+      ],
       threshold_amount: [type: :integer, required: true],
       currency: [type: :string, required: true],
       interval: [type: :string, required: true],
-      enforcement: [type: SpendLimitEnforcement, required: true]
+      enforcement: [type: SpendLimitEnforcement, required: true],
+      notification_channel: [type: EmailNotificationChannel, required: true]
     ]
   end
 

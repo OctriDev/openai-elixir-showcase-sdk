@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CompleteUploadRequest do
   @moduledoc """
-  The complete upload request object of the API.
-
   ## Fields
 
     * `:part_ids` - The ordered list of Part IDs.

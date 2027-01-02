@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VadConfig do
   @moduledoc """
-  The vad config object of the API.
-
   ## Fields
 
     * `:type` - Must be set to `server_vad` to enable manual chunking using server side

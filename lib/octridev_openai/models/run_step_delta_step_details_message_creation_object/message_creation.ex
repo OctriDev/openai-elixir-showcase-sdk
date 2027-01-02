@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RunStepDeltaStepDetailsMessageCreationObject.MessageCreation do
   @moduledoc """
-  The message creation object of the API.
-
   ## Fields
 
     * `:message_id` - The ID of the message that was created by this run step.

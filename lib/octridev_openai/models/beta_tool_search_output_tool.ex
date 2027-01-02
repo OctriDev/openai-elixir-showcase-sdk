@@ -20,7 +20,6 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutputTool do
     BetaFunctionShellToolParam,
     BetaFunctionTool,
     BetaImageGenTool,
-    BetaLocalShellToolParam,
     BetaMCPTool,
     BetaProgrammaticToolCallingParam,
     BetaToolSearchOutputNamespaceToolParam,
@@ -39,7 +38,6 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutputTool do
           | BetaCodeInterpreterTool.t()
           | BetaProgrammaticToolCallingParam.t()
           | BetaImageGenTool.t()
-          | BetaLocalShellToolParam.t()
           | BetaFunctionShellToolParam.t()
           | BetaCustomToolParam.t()
           | BetaToolSearchOutputNamespaceToolParam.t()
@@ -62,7 +60,6 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutputTool do
        BetaCodeInterpreterTool,
        BetaProgrammaticToolCallingParam,
        BetaImageGenTool,
-       BetaLocalShellToolParam,
        BetaFunctionShellToolParam,
        BetaCustomToolParam,
        BetaToolSearchOutputNamespaceToolParam,
@@ -83,7 +80,6 @@ defmodule OctridevOpenai.Models.BetaToolSearchOutputTool do
          "code_interpreter" => BetaCodeInterpreterTool,
          "programmatic_tool_calling" => BetaProgrammaticToolCallingParam,
          "image_generation" => BetaImageGenTool,
-         "local_shell" => BetaLocalShellToolParam,
          "shell" => BetaFunctionShellToolParam,
          "custom" => BetaCustomToolParam,
          "namespace" => BetaToolSearchOutputNamespaceToolParam,

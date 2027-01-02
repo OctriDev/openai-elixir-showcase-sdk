@@ -14,7 +14,8 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponseGA do
     * `:expires_at` - Expiration timestamp for the session, in seconds since epoch.
     * `:include` - Additional fields to include in server outputs. -
       `item.input_audio_transcription.logprobs`: Include logprobs for input
-      audio transcription.
+      audio transcription on supported models. Omit this option with
+      `gpt-live-transcribe`.
     * `:audio` - Configuration for input audio for the session.
   """
 

@@ -19,9 +19,9 @@ defmodule OctridevOpenai.SpendLimits do
   }
 
   @doc """
-  Retrieves the hard spend limit configured for the organization. Use this
-  operation to check the limit amount, currency, evaluation interval, and
-  enforcement state.
+  Retrieves the organization's hard spend limit. Use this operation to inspect
+  the configured threshold, currency, evaluation interval, enforcement state,
+  and notification settings.
 
   Get the organization's hard spend limit.
 
@@ -50,6 +50,12 @@ defmodule OctridevOpenai.SpendLimits do
   end
 
   @doc """
+  Creates or replaces the organization's hard spend limit. Supply
+  `threshold_amount`, `currency`, and `interval`; `notification_channel` can be
+  omitted to retain its current settings or set to null to reset to owner-only
+  notifications. The response contains the configured limit and its enforcement
+  and notification settings.
+
   Create or replace the organization's hard spend limit.
 
   ## Arguments
@@ -94,9 +100,9 @@ defmodule OctridevOpenai.SpendLimits do
   end
 
   @doc """
-  Deletes the hard spend limit configured for the organization. Use this
-  operation when the organization should no longer enforce its configured
-  spending threshold. The response confirms whether the limit was deleted.
+  Deletes the organization's hard spend limit. Use this operation when you want
+  to remove the organization-level spending threshold. The response confirms
+  whether the limit was deleted.
 
   Delete the organization's hard spend limit.
 
@@ -125,8 +131,9 @@ defmodule OctridevOpenai.SpendLimits do
   end
 
   @doc """
-  Retrieves the hard spend limit configured for a project. Use `project_id` to
-  identify the project whose limit and enforcement state you want to inspect.
+  Retrieves the hard spend limit configured for a project. Use the project
+  identifier to inspect its threshold, currency, evaluation interval,
+  enforcement state, and notification settings.
 
   Get a project's hard spend limit.
 
@@ -161,8 +168,8 @@ defmodule OctridevOpenai.SpendLimits do
 
   @doc """
   Deletes a project's hard spend limit. Use `project_id` to identify the project
-  whose configured spending threshold you want to remove. The response confirms
-  whether the limit was deleted.
+  whose spending threshold you want to remove. The response confirms whether the
+  limit was deleted.
 
   Delete a project's hard spend limit.
 
@@ -196,10 +203,10 @@ defmodule OctridevOpenai.SpendLimits do
   end
 
   @doc """
-  Creates or replaces a project's hard spend limit. Supply `threshold_amount`,
-  `currency`, and `interval` to set the spending threshold and the period used
-  to evaluate it. The response includes the resulting limit and its enforcement
-  state.
+  Creates or replaces a project's hard spend limit. Provide `threshold_amount`,
+  `currency`, and `interval`; you can also configure notification settings or
+  leave them unchanged. The response contains the resulting spend limit
+  configuration.
 
   Create or replace a project's hard spend limit.
 

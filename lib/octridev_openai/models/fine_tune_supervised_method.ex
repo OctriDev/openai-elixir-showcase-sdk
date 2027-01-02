@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.FineTuneSupervisedMethod do
-  @moduledoc """
-  Configuration for the supervised fine-tuning method.
-
-  ## Fields
-
-    * `:hyperparameters`
-  """
+  @moduledoc "Configuration for the supervised fine-tuning method."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FineTuneSupervisedHyperparameters

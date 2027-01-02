@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ContainerNetworkPolicyDomainSecretParam do
   @moduledoc """
-  The container network policy domain secret param object of the API.
-
   ## Fields
 
     * `:domain` - The domain associated with the secret.

@@ -141,8 +141,9 @@ defmodule OctridevOpenai.ProjectUserRoleAssignments do
   end
 
   @doc """
-  Retrieves a project role assigned to a user. Use `project_id`, `user_id`, and
-  `role_id` to identify the role assignment and its project context.
+  Retrieves a project role assignment for a user. Use `project_id`, `user_id`,
+  and `role_id` to identify the assignment and inspect its permissions and
+  assignment details.
 
   Retrieves a project role assigned to a user.
 

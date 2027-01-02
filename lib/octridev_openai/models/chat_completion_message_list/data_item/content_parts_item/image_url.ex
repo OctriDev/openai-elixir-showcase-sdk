@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChatCompletionMessageList.DataItem.ContentPartsItem.ImageUrl do
-  @moduledoc """
-  The image url object of the API.
-
-  ## Fields
-
-    * `:url`
-    * `:detail`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

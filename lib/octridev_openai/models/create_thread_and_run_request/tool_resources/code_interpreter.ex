@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateThreadAndRunRequest.ToolResources.CodeInterpreter do
   @moduledoc """
-  The code interpreter object of the API.
-
   ## Fields
 
     * `:file_ids` - A list of

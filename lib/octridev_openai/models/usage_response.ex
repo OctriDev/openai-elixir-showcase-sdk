@@ -2,31 +2,20 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.UsageResponse do
-  @moduledoc """
-  The usage response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-    * `:has_more`
-    * `:next_page`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.UsageTimeBucket
 
   @type t :: %__MODULE__{
-          object: :page | String.t(),
+          object: :page,
           data: [UsageTimeBucket.t()],
           has_more: boolean(),
           next_page: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more, :next_page]
+  @enforce_keys [:data, :has_more, :next_page]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :has_more, :next_page, additional_properties: %{}]
+  defstruct [:data, :has_more, :next_page, object: :page, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +23,7 @@ defmodule OctridevOpenai.Models.UsageResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:page]}, required: true],
+      object: [type: {:enum, :strict, [:page]}, default: :page, required: true],
       data: [type: {:list, UsageTimeBucket}, required: true],
       has_more: [type: :boolean, required: true],
       next_page: [type: {:nullable, :string}, required: true]

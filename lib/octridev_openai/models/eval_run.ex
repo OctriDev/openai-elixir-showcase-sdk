@@ -28,7 +28,7 @@ defmodule OctridevOpenai.Models.EvalRun do
   alias OctridevOpenai.Models.EvalRun.{PerModelUsageItem, PerTestingCriteriaResultsItem, ResultCounts}
 
   @type t :: %__MODULE__{
-          object: :"eval.run" | String.t(),
+          object: :"eval.run",
           id: String.t(),
           eval_id: String.t(),
           status: String.t(),
@@ -46,7 +46,6 @@ defmodule OctridevOpenai.Models.EvalRun do
         }
 
   @enforce_keys [
-    :object,
     :id,
     :eval_id,
     :status,
@@ -63,7 +62,6 @@ defmodule OctridevOpenai.Models.EvalRun do
   ]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :eval_id,
     :status,
@@ -77,6 +75,7 @@ defmodule OctridevOpenai.Models.EvalRun do
     :data_source,
     :metadata,
     :error,
+    object: :"eval.run",
     additional_properties: %{}
   ]
 
@@ -86,7 +85,7 @@ defmodule OctridevOpenai.Models.EvalRun do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"eval.run"]}, required: true],
+      object: [type: {:enum, :strict, [:"eval.run"]}, default: :"eval.run", required: true],
       id: [type: :string, required: true],
       eval_id: [type: :string, required: true],
       status: [type: :string, required: true],

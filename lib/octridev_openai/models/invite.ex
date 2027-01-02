@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.Invite do
   alias OctridevOpenai.Models.Invite.ProjectsItem
 
   @type t :: %__MODULE__{
-          object: :"organization.invite" | String.t(),
+          object: :"organization.invite",
           id: String.t(),
           email: String.t(),
           role: :owner | :reader | String.t(),
@@ -34,10 +34,9 @@ defmodule OctridevOpenai.Models.Invite do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :email, :role, :status, :created_at, :projects]
+  @enforce_keys [:id, :email, :role, :status, :created_at, :projects]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :email,
     :role,
@@ -46,6 +45,7 @@ defmodule OctridevOpenai.Models.Invite do
     :expires_at,
     :accepted_at,
     :projects,
+    object: :"organization.invite",
     additional_properties: %{}
   ]
 
@@ -55,7 +55,7 @@ defmodule OctridevOpenai.Models.Invite do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.invite"]}, required: true],
+      object: [type: {:enum, :strict, [:"organization.invite"]}, default: :"organization.invite", required: true],
       id: [type: :string, required: true],
       email: [type: :string, required: true],
       role: [type: {:enum, :open, [:owner, :reader]}, required: true],

@@ -21,7 +21,7 @@ defmodule OctridevOpenai.Models.SessionArtifactResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"agent.session.artifact" | String.t(),
+          object: :"agent.session.artifact",
           session_id: String.t(),
           environment_id: String.t(),
           turn_id: String.t(),
@@ -31,17 +31,17 @@ defmodule OctridevOpenai.Models.SessionArtifactResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :session_id, :environment_id, :turn_id, :path, :size_bytes, :created_at]
+  @enforce_keys [:id, :session_id, :environment_id, :turn_id, :path, :size_bytes, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :session_id,
     :environment_id,
     :turn_id,
     :path,
     :size_bytes,
     :created_at,
+    object: :"agent.session.artifact",
     additional_properties: %{}
   ]
 
@@ -52,7 +52,7 @@ defmodule OctridevOpenai.Models.SessionArtifactResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.session.artifact"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.session.artifact"]}, default: :"agent.session.artifact", required: true],
       session_id: [type: :string, required: true],
       environment_id: [type: :string, required: true],
       turn_id: [type: :string, required: true],

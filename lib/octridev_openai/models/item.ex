@@ -15,10 +15,13 @@ defmodule OctridevOpenai.Models.Item do
     AdditionalToolsItemParam,
     ApplyPatchToolCallItemParam,
     ApplyPatchToolCallOutputItemParam,
+    ClockCallItemParam,
+    ClockCallOutputItemParam,
     CodeInterpreterToolCall,
     CompactionSummaryItemParam,
     ComputerCallOutputItemParam,
     ComputerToolCall,
+    CurrentTimeReminderItemParam,
     CustomToolCall,
     CustomToolCallOutput,
     FileSearchToolCall,
@@ -28,13 +31,12 @@ defmodule OctridevOpenai.Models.Item do
     FunctionToolCall,
     ImageGenToolCall,
     InputMessage,
-    LocalShellToolCall,
-    LocalShellToolCallOutput,
     MCPApprovalRequest,
     MCPApprovalResponse,
     MCPListTools,
     MCPToolCall,
     OutputMessage,
+    ReasoningDeadlineItemParam,
     ReasoningItem,
     ResponseConfigurationUpdateItemParam,
     ToolSearchCallItemParam,
@@ -56,11 +58,13 @@ defmodule OctridevOpenai.Models.Item do
           | AdditionalToolsItemParam.t()
           | ResponseConfigurationUpdateItemParam.t()
           | ReasoningItem.t()
+          | ReasoningDeadlineItemParam.t()
+          | CurrentTimeReminderItemParam.t()
+          | ClockCallItemParam.t()
+          | ClockCallOutputItemParam.t()
           | CompactionSummaryItemParam.t()
           | ImageGenToolCall.t()
           | CodeInterpreterToolCall.t()
-          | LocalShellToolCall.t()
-          | LocalShellToolCallOutput.t()
           | FunctionShellCallItemParam.t()
           | FunctionShellCallOutputItemParam.t()
           | ApplyPatchToolCallItemParam.t()
@@ -91,11 +95,13 @@ defmodule OctridevOpenai.Models.Item do
        AdditionalToolsItemParam,
        ResponseConfigurationUpdateItemParam,
        ReasoningItem,
+       ReasoningDeadlineItemParam,
+       CurrentTimeReminderItemParam,
+       ClockCallItemParam,
+       ClockCallOutputItemParam,
        CompactionSummaryItemParam,
        ImageGenToolCall,
        CodeInterpreterToolCall,
-       LocalShellToolCall,
-       LocalShellToolCallOutput,
        FunctionShellCallItemParam,
        FunctionShellCallOutputItemParam,
        ApplyPatchToolCallItemParam,
@@ -121,11 +127,13 @@ defmodule OctridevOpenai.Models.Item do
          "additional_tools" => AdditionalToolsItemParam,
          "configuration_update" => ResponseConfigurationUpdateItemParam,
          "reasoning" => ReasoningItem,
+         "reasoning_deadline" => ReasoningDeadlineItemParam,
+         "current_time_reminder" => CurrentTimeReminderItemParam,
+         "clock_call" => ClockCallItemParam,
+         "clock_call_output" => ClockCallOutputItemParam,
          "compaction" => CompactionSummaryItemParam,
          "image_generation_call" => ImageGenToolCall,
          "code_interpreter_call" => CodeInterpreterToolCall,
-         "local_shell_call" => LocalShellToolCall,
-         "local_shell_call_output" => LocalShellToolCallOutput,
          "shell_call" => FunctionShellCallItemParam,
          "shell_call_output" => FunctionShellCallOutputItemParam,
          "apply_patch_call" => ApplyPatchToolCallItemParam,
@@ -134,7 +142,6 @@ defmodule OctridevOpenai.Models.Item do
          "mcp_approval_request" => MCPApprovalRequest,
          "mcp_approval_response" => MCPApprovalResponse,
          "mcp_call" => MCPToolCall,
-         "custom_tool_call_output" => CustomToolCallOutput,
          "custom_tool_call" => CustomToolCall
        }
      ]}

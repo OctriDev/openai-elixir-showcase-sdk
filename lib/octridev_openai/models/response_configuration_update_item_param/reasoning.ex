@@ -3,29 +3,32 @@
 
 defmodule OctridevOpenai.Models.ResponseConfigurationUpdateItemParam.Reasoning do
   @moduledoc """
-  Updates to reasoning configuration. Only effort is supported.
+  Update the reasoning settings.
 
   ## Fields
 
+    * `:experimental`
     * `:effort` - The reasoning effort to use for subsequent responses until another
       configuration update replaces it.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ReasoningEffort
+  alias OctridevOpenai.Models.{ExperimentalReasoningParam, ReasoningEffort}
 
   @type t :: %__MODULE__{
+          experimental: ExperimentalReasoningParam.t() | nil,
           effort: ReasoningEffort.t() | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:experimental) => ExperimentalReasoningParam.t() | ExperimentalReasoningParam.params(),
           optional(:effort) => ReasoningEffort.t() | nil
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct effort: :not_given, additional_properties: %{}
+  defstruct [:experimental, effort: :not_given, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,6 +36,7 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdateItemParam.Reasoning d
 
   defp fields do
     [
+      experimental: [type: ExperimentalReasoningParam],
       effort: [type: {:nullable, ReasoningEffort}]
     ]
   end

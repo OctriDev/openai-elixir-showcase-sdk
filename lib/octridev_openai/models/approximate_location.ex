@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ApproximateLocation do
   @moduledoc """
-  The approximate location object of the API.
-
   ## Fields
 
     * `:type` - The type of location approximation. Always `approximate`.
@@ -17,7 +15,7 @@ defmodule OctridevOpenai.Models.ApproximateLocation do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :approximate | String.t(),
+          type: :approximate,
           country: String.t() | nil | :not_given,
           region: String.t() | nil | :not_given,
           city: String.t() | nil | :not_given,
@@ -27,23 +25,20 @@ defmodule OctridevOpenai.Models.ApproximateLocation do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :approximate | String.t(),
+          optional(:type) => :approximate,
           optional(:country) => String.t() | nil,
           optional(:region) => String.t() | nil,
           optional(:city) => String.t() | nil,
           optional(:timezone) => String.t() | nil
         }
 
-  @enforce_keys [:type]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [
-    :type,
-    country: :not_given,
-    region: :not_given,
-    city: :not_given,
-    timezone: :not_given,
-    additional_properties: %{}
-  ]
+  defstruct type: :approximate,
+            country: :not_given,
+            region: :not_given,
+            city: :not_given,
+            timezone: :not_given,
+            additional_properties: %{}
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -51,7 +46,7 @@ defmodule OctridevOpenai.Models.ApproximateLocation do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:approximate]}, required: true],
+      type: [type: {:enum, :strict, [:approximate]}, default: :approximate, required: true],
       country: [type: {:nullable, :string}],
       region: [type: {:nullable, :string}],
       city: [type: {:nullable, :string}],

@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.TaskItem do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread_item" | String.t(),
+          object: :"chatkit.thread_item",
           created_at: integer(),
           thread_id: String.t(),
           type: :"chatkit.task",
@@ -32,16 +32,16 @@ defmodule OctridevOpenai.Models.TaskItem do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :thread_id, :task_type, :heading, :summary]
+  @enforce_keys [:id, :created_at, :thread_id, :task_type, :heading, :summary]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :task_type,
     :heading,
     :summary,
+    object: :"chatkit.thread_item",
     type: :"chatkit.task",
     additional_properties: %{}
   ]
@@ -53,7 +53,7 @@ defmodule OctridevOpenai.Models.TaskItem do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread_item"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread_item"]}, default: :"chatkit.thread_item", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:"chatkit.task"]}, default: :"chatkit.task", required: true],
