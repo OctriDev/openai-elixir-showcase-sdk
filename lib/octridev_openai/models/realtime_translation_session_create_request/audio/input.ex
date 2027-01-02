@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeTranslationSessionCreateRequest.Audio.Input do
   @moduledoc """
-  The input object of the API.
-
   ## Fields
 
     * `:transcription` - Optional source-language transcription. When configured, the server

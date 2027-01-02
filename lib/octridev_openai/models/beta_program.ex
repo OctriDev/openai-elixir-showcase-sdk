@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaProgram do
   @moduledoc """
-  The beta program object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.

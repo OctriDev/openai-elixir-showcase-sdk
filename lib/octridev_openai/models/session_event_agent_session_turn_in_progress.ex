@@ -12,6 +12,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnInProgress do
     * `:session_id` - The ID of the session associated with the event.
     * `:turn_id` - The ID of the turn associated with the event.
     * `:turn` - The turn at the time it started running.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -23,6 +24,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnInProgress do
           session_id: String.t(),
           turn_id: String.t(),
           turn: TurnResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -33,6 +35,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnInProgress do
     :session_id,
     :turn_id,
     :turn,
+    :obfuscation,
     type: :"agent.session.turn.in_progress",
     additional_properties: %{}
   ]
@@ -51,7 +54,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnInProgress do
       event_id: [type: :string, required: true],
       session_id: [type: :string, required: true],
       turn_id: [type: :string, required: true],
-      turn: [type: TurnResource, required: true]
+      turn: [type: TurnResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateTranscriptionResponseJson.LogprobsItem do
   @moduledoc """
-  The logprobs item object of the API.
-
   ## Fields
 
     * `:token` - The token in the transcription.

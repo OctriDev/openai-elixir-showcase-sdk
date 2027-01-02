@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AuditLog.IpAllowlistConfigActivated.ConfigsItem do
   @moduledoc """
-  The configs item object of the API.
-
   ## Fields
 
     * `:id` - The ID of the IP allowlist configuration.

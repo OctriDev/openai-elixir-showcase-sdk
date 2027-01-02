@@ -9,7 +9,8 @@ defmodule OctridevOpenai.Models.CreateSpeechRequestVoice do
   object with an `id`, for example `{ "id": "voice_1234" }`. Previews of the
   voices are available in the [Text to speech
   guide](https://developers.openai.com/api/docs/guides/text-to-speech#voice-options).
-  Custom voices must be created from audio samples.
+  Custom voices must be created from audio samples. Voices created from text
+  prompts are supported only in Live.
 
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.

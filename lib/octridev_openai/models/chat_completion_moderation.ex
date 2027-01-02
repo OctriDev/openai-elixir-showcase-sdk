@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChatCompletionModeration do
-  @moduledoc """
-  Moderation results or errors for the request input and generated output.
-
-  ## Fields
-
-    * `:input`
-    * `:output`
-  """
+  @moduledoc "Moderation results or errors for the request input and generated output."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{ChatCompletionModerationInput, ChatCompletionModerationOutput}

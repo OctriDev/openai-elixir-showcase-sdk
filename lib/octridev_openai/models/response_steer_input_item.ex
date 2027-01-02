@@ -3,7 +3,9 @@
 
 defmodule OctridevOpenai.Models.ResponseSteerInputItem do
   @moduledoc """
-  Response steer input item
+  `response.steer` currently accepts only user messages. The function output
+  variant is reserved for future use. Send tool results, including audio, with
+  `response.create`.
 
   A variant this release does not know is returned as the map the API sent.
   """

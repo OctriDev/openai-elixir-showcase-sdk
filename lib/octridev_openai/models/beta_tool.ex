@@ -12,6 +12,7 @@ defmodule OctridevOpenai.Models.BetaTool do
 
   alias OctridevOpenai.Models.{
     BetaApplyPatchToolParam,
+    BetaClockToolParam,
     BetaCodeInterpreterTool,
     BetaComputerTool,
     BetaComputerUsePreviewTool,
@@ -20,10 +21,10 @@ defmodule OctridevOpenai.Models.BetaTool do
     BetaFunctionShellToolParam,
     BetaFunctionTool,
     BetaImageGenTool,
-    BetaLocalShellToolParam,
     BetaMCPTool,
     BetaNamespaceToolParam,
     BetaProgrammaticToolCallingParam,
+    BetaResponseVideoReadTool,
     BetaToolSearchToolParam,
     BetaWebSearchPreviewTool,
     BetaWebSearchTool
@@ -37,15 +38,16 @@ defmodule OctridevOpenai.Models.BetaTool do
           | BetaWebSearchTool.t()
           | BetaMCPTool.t()
           | BetaCodeInterpreterTool.t()
+          | BetaClockToolParam.t()
           | BetaProgrammaticToolCallingParam.t()
           | BetaImageGenTool.t()
-          | BetaLocalShellToolParam.t()
           | BetaFunctionShellToolParam.t()
           | BetaCustomToolParam.t()
           | BetaNamespaceToolParam.t()
           | BetaToolSearchToolParam.t()
           | BetaWebSearchPreviewTool.t()
           | BetaApplyPatchToolParam.t()
+          | BetaResponseVideoReadTool.t()
           | map()
 
   @doc false
@@ -60,15 +62,16 @@ defmodule OctridevOpenai.Models.BetaTool do
        BetaWebSearchTool,
        BetaMCPTool,
        BetaCodeInterpreterTool,
+       BetaClockToolParam,
        BetaProgrammaticToolCallingParam,
        BetaImageGenTool,
-       BetaLocalShellToolParam,
        BetaFunctionShellToolParam,
        BetaCustomToolParam,
        BetaNamespaceToolParam,
        BetaToolSearchToolParam,
        BetaWebSearchPreviewTool,
-       BetaApplyPatchToolParam
+       BetaApplyPatchToolParam,
+       BetaResponseVideoReadTool
      ],
      [
        tag: "type",
@@ -81,16 +84,17 @@ defmodule OctridevOpenai.Models.BetaTool do
          "web_search_2025_08_26" => BetaWebSearchTool,
          "mcp" => BetaMCPTool,
          "code_interpreter" => BetaCodeInterpreterTool,
+         "clock" => BetaClockToolParam,
          "programmatic_tool_calling" => BetaProgrammaticToolCallingParam,
          "image_generation" => BetaImageGenTool,
-         "local_shell" => BetaLocalShellToolParam,
          "shell" => BetaFunctionShellToolParam,
          "custom" => BetaCustomToolParam,
          "namespace" => BetaNamespaceToolParam,
          "tool_search" => BetaToolSearchToolParam,
          "web_search_preview" => BetaWebSearchPreviewTool,
          "web_search_preview_2025_03_11" => BetaWebSearchPreviewTool,
-         "apply_patch" => BetaApplyPatchToolParam
+         "apply_patch" => BetaApplyPatchToolParam,
+         "video_read" => BetaResponseVideoReadTool
        },
        open: true
      ]}

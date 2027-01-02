@@ -11,21 +11,20 @@ defmodule OctridevOpenai.Models.LiveSessionResourceParamDelegation do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{LiveClientDelegationParam, LiveDecisionsDelegationParam2, LiveResponsesDelegationParam}
+  alias OctridevOpenai.Models.{LiveClientDelegationParam, LiveDecisionsDelegationParam, LiveResponsesDelegationParam}
 
-  @type t ::
-          LiveClientDelegationParam.t() | LiveResponsesDelegationParam.t() | LiveDecisionsDelegationParam2.t() | map()
+  @type t :: LiveClientDelegationParam.t() | LiveResponsesDelegationParam.t() | LiveDecisionsDelegationParam.t() | map()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [LiveClientDelegationParam, LiveResponsesDelegationParam, LiveDecisionsDelegationParam2],
+    {:union, [LiveClientDelegationParam, LiveResponsesDelegationParam, LiveDecisionsDelegationParam],
      [
        tag: "type",
        mapping: %{
          "client" => LiveClientDelegationParam,
          "responses" => LiveResponsesDelegationParam,
-         "decisions" => LiveDecisionsDelegationParam2
+         "decisions" => LiveDecisionsDelegationParam
        },
        open: true
      ]}

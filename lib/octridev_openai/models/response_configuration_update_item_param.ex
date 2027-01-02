@@ -3,24 +3,34 @@
 
 defmodule OctridevOpenai.Models.ResponseConfigurationUpdateItemParam do
   @moduledoc """
-  An update to the conversation's response configuration. The configuration
-  remains in effect for subsequent responses until it is replaced by another
-  configuration update.
+  An update to the conversation's response configuration. Supply one or more of
+  `reasoning`, `text`, and `tools`. Each setting stays in effect until a later
+  update changes it.
 
   ## Fields
 
     * `:id`
     * `:type` - The item type. Always `configuration_update`.
-    * `:reasoning` - Updates to reasoning configuration. Only effort is supported.
+    * `:reasoning` - Update the reasoning settings.
+    * `:text` - The text output configuration for subsequent responses.
+    * `:tools` - On supported models, change which tools are available from this point in
+      the conversation. Use `add` or `remove`, or both for different tools.
+      Use `replace` on its own. For an existing MCP server, use references to
+      enable or disable methods. To change the server configuration, declare a
+      new `server_label`. Keep the top-level `tools` and earlier input items
+      unchanged so the API can reuse the cached prompt prefix.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ResponseConfigurationUpdateItemParam.Reasoning
+  alias OctridevOpenai.Models.ConfigurationToolUpdate
+  alias OctridevOpenai.Models.ResponseConfigurationUpdateItemParam.{Reasoning, Text}
 
   @type t :: %__MODULE__{
           id: String.t() | nil | :not_given,
           type: :configuration_update,
           reasoning: Reasoning.t() | nil,
+          text: Text.t() | nil,
+          tools: ConfigurationToolUpdate.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -28,11 +38,13 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdateItemParam do
   @type params :: %{
           optional(:id) => String.t() | nil,
           optional(:type) => :configuration_update,
-          optional(:reasoning) => Reasoning.t() | Reasoning.params()
+          optional(:reasoning) => Reasoning.t() | Reasoning.params(),
+          optional(:text) => Text.t() | Text.params(),
+          optional(:tools) => ConfigurationToolUpdate.t()
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:reasoning, id: :not_given, type: :configuration_update, additional_properties: %{}]
+  defstruct [:reasoning, :text, :tools, id: :not_given, type: :configuration_update, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -42,7 +54,9 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdateItemParam do
     [
       id: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:configuration_update]}, default: :configuration_update, required: true],
-      reasoning: [type: Reasoning]
+      reasoning: [type: Reasoning],
+      text: [type: Text],
+      tools: [type: ConfigurationToolUpdate]
     ]
   end
 

@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.ResponseSteerRequiredInput.RequiredCustomToolCal
   @moduledoc """
   Supply `output` using the custom tool call output input schema. The original
   custom tool call supplies the tool's name.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
   """
 
   alias OctridevOpenai.Internal.Codec

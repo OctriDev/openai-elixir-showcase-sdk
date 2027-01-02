@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateModerationRequestInputItem do
   @moduledoc """
-  The create moderation request input item object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeleteContainerFileResponse do
-  @moduledoc """
-  The delete container file response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:deleted`
-    * `:id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

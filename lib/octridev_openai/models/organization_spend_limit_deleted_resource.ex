@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.OrganizationSpendLimitDeletedResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.spend_limit.deleted" | String.t(),
+          object: :"organization.spend_limit.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted]
+  @enforce_keys [:deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, additional_properties: %{}]
+  defstruct [:deleted, object: :"organization.spend_limit.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,11 @@ defmodule OctridevOpenai.Models.OrganizationSpendLimitDeletedResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.spend_limit.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.spend_limit.deleted"]},
+        default: :"organization.spend_limit.deleted",
+        required: true
+      ],
       deleted: [type: :boolean, required: true]
     ]
   end

@@ -3,8 +3,9 @@
 
 defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.TurnDetection do
   @moduledoc """
-  Configuration for turn detection. For `gpt-realtime-whisper`, this must be
-  `null`; VAD is not supported.
+  Turn detection settings. This field is `null` for `gpt-live-transcribe` and
+  `gpt-realtime-whisper` because these models do not support voice activity
+  detection.
 
   ## Fields
 

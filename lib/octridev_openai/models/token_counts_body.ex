@@ -3,11 +3,10 @@
 
 defmodule OctridevOpenai.Models.TokenCountsBody do
   @moduledoc """
-  The token counts body object of the API.
-
   ## Fields
 
     * `:model`
+    * `:access_programs`
     * `:input`
     * `:previous_response_id`
     * `:tools` - An array of tools the model may call while generating a response. You
@@ -17,9 +16,11 @@ defmodule OctridevOpenai.Models.TokenCountsBody do
     * `:truncation` - Deprecated. The truncation strategy to use for the model response. -
       `auto`: If the input to this Response exceeds the model's context window
       size, the model will truncate the response to fit the context window by
-      dropping items from the beginning of the conversation. - `disabled`
-      (default): If the input size will exceed the context window size for a
-      model, the request will fail with a 400 error.
+      dropping items from the beginning of the conversation. On some models,
+      trimming can begin earlier because the API subtracts the model's maximum
+      output allowance from its input limit before counting tokens. -
+      `disabled` (default): If the input size will exceed the context window
+      size for a model, the request will fail with a 400 error.
     * `:instructions`
     * `:personality` - A model-owned style preset to apply to this request. Omit this parameter
       to use the model's default style. Supported values may expand over time.
@@ -33,19 +34,21 @@ defmodule OctridevOpenai.Models.TokenCountsBody do
 
   alias OctridevOpenai.Models.{
     ConversationParam,
-    InputItem,
     Reasoning,
+    ResponseContextTool,
     ResponseTextParam,
-    Tool,
+    TokenCountAccessProgramsParam,
+    TokenCountsBodyInputItem,
     ToolChoiceParam,
     TruncationEnum
   }
 
   @type t :: %__MODULE__{
           model: String.t() | nil | :not_given,
-          input: String.t() | [InputItem.t()] | term() | nil | :not_given,
+          access_programs: TokenCountAccessProgramsParam.t() | nil,
+          input: String.t() | [TokenCountsBodyInputItem.t()] | term() | nil | :not_given,
           previous_response_id: String.t() | nil | :not_given,
-          tools: [Tool.t()] | nil | :not_given,
+          tools: [ResponseContextTool.t()] | nil | :not_given,
           text: ResponseTextParam.t() | nil | :not_given,
           reasoning: Reasoning.t() | nil | :not_given,
           truncation: TruncationEnum.t() | nil,
@@ -59,9 +62,10 @@ defmodule OctridevOpenai.Models.TokenCountsBody do
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:model) => String.t() | nil,
-          optional(:input) => String.t() | [InputItem.t()] | nil,
+          optional(:access_programs) => TokenCountAccessProgramsParam.t() | TokenCountAccessProgramsParam.params(),
+          optional(:input) => String.t() | [TokenCountsBodyInputItem.t()] | nil,
           optional(:previous_response_id) => String.t() | nil,
-          optional(:tools) => [Tool.t()] | nil,
+          optional(:tools) => [ResponseContextTool.t()] | nil,
           optional(:text) => ResponseTextParam.t() | ResponseTextParam.params() | nil,
           optional(:reasoning) => Reasoning.t() | Reasoning.params() | nil,
           optional(:truncation) => TruncationEnum.t(),
@@ -73,6 +77,7 @@ defmodule OctridevOpenai.Models.TokenCountsBody do
         }
 
   defstruct [
+    :access_programs,
     :truncation,
     :personality,
     model: :not_given,
@@ -94,17 +99,18 @@ defmodule OctridevOpenai.Models.TokenCountsBody do
   defp fields do
     [
       model: [type: {:nullable, :string}],
+      access_programs: [type: TokenCountAccessProgramsParam],
       input: [
         type:
           {:nullable,
            {:union,
             [
               {:constrained, :string, [max_length: 10_485_760]},
-              {:constrained, {:list, InputItem}, [max_items: 131_072]}
+              {:constrained, {:list, TokenCountsBodyInputItem}, [max_items: 131_072]}
             ], []}}
       ],
       previous_response_id: [type: {:nullable, :string}],
-      tools: [type: {:nullable, {:list, Tool}}],
+      tools: [type: {:nullable, {:list, ResponseContextTool}}],
       text: [type: {:nullable, ResponseTextParam}],
       reasoning: [type: {:nullable, Reasoning}],
       truncation: [type: TruncationEnum],

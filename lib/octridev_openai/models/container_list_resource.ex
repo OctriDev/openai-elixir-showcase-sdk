@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ContainerListResource do
   @moduledoc """
-  The container list resource object of the API.
-
   ## Fields
 
     * `:object` - The type of object returned, must be 'list'.

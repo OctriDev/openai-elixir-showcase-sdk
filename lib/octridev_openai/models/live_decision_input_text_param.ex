@@ -3,11 +3,9 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionInputTextParam do
   @moduledoc """
-  The live decision input text param object of the API.
-
   ## Fields
 
-    * `:type` - The type of the input item. Always `input_text`.
+    * `:type`
     * `:text` - The text input to the model.
   """
 
@@ -16,6 +14,12 @@ defmodule OctridevOpenai.Models.LiveDecisionInputTextParam do
   @type t :: %__MODULE__{
           type: :input_text,
           text: String.t()
+        }
+
+  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
+  @type params :: %{
+          optional(:type) => :input_text,
+          required(:text) => String.t()
         }
 
   @enforce_keys [:text]

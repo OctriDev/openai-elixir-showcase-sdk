@@ -21,9 +21,9 @@ defmodule OctridevOpenai.Files do
         ]
 
   @doc """
-  Lists uploaded files, with optional filtering, sorting, and cursor-based
-  pagination. Use `purpose` to filter the results, and use `after` with the last
-  file ID from a page to retrieve the next page.
+  Lists uploaded files, optionally filtered by purpose. Use `after` to continue
+  from a file ID, and `limit` and `order` to control the results; the response
+  includes cursor metadata.
 
   Returns a list of files.
 
@@ -83,25 +83,23 @@ defmodule OctridevOpenai.Files do
   end
 
   @doc """
-  Uploads a file for use across supported API endpoints. Send the file and its
-  `purpose` as multipart form data, and use `expires_after` when you want to set
-  an expiration policy. File uploads are limited to 512 MB per file and 2.5 TB
-  of storage per project.
+  Uploads a file for use across supported endpoints. Send the file and its
+  `purpose` as multipart form data; individual files can be up to 512 MB, and
+  each project can store up to 2.5 TB. Use the returned file ID to reference the
+  upload in other requests.
 
   Upload a file that can be used across various endpoints. Individual files can
   be up to 512 MB, and each project can store up to 2.5 TB of files in total.
   There is no organization-wide storage limit. Uploads to this endpoint are
   rate-limited to 1,000 requests per minute per authenticated user.
 
-  - The Assistants API supports files up to 2 million tokens and of specific
-    file types. See the [Assistants Tools
-    guide](https://developers.openai.com/api/docs/guides/tools) for details.
-  - The Fine-tuning API only supports `.jsonl` files. The input also has certain
-    required formats for fine-tuning
-    [chat](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data)
-    or
-    [completions](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data)
-    models.
+  - To use a PDF as [file
+    input](https://developers.openai.com/api/docs/guides/file-inputs) in the
+    Responses API, set `purpose` to `user_data`. Pass the returned `id` as the
+    `file_id` of an `input_file` content item. By default, `user_data` files
+    persist until deleted. Set `expires_after` to delete the file automatically
+    after a specified interval.
+  - Uploads with the legacy `fine-tune` purpose require a `.jsonl` file.
   - The Batch API only supports `.jsonl` files up to 200 MB in size. The input
     also has a specific required
     [format](https://developers.openai.com/api/docs/guides/batch#1-prepare-your-batch-file).
@@ -124,8 +122,9 @@ defmodule OctridevOpenai.Files do
 
       {:ok, open_ai_file} =
         OctridevOpenai.Files.create(client, %{
-          file: OctridevOpenai.Upload.from_path("report.pdf"),
-          purpose: :assistants
+          file: OctridevOpenai.Upload.from_path("file.bin"),
+          purpose: :user_data,
+          expires_after: %{anchor: "created_at", seconds: 2_592_000}
         })
   """
   @spec create(Client.t(), CreateFileRequest.t() | CreateFileRequest.params(), Client.call_options()) ::
@@ -152,8 +151,8 @@ defmodule OctridevOpenai.Files do
   end
 
   @doc """
-  Deletes a file and removes it from all vector stores. Use `file_id` to
-  identify the file to remove.
+  Deletes a file and removes it from all vector stores. Use the file ID to
+  identify the upload you want to remove.
 
   Delete a file and remove it from all vector stores.
 
@@ -182,8 +181,8 @@ defmodule OctridevOpenai.Files do
   end
 
   @doc """
-  Retrieves metadata for a specific uploaded file. Use `file_id` to identify the
-  file whose purpose, size, status, and timestamps you need.
+  Retrieves information about a specific uploaded file. Use the file ID to look
+  up its metadata, including its filename, purpose, and creation time.
 
   Returns information about a specific file.
 
@@ -215,9 +214,9 @@ defmodule OctridevOpenai.Files do
   @type download_options :: [into: Collectable.t(), request_options: Client.request_options()]
 
   @doc """
-  Retrieves the contents of a specific uploaded file. Use `file_id` to identify
-  the file, and note that some file purposes or account permissions do not allow
-  downloads.
+  Retrieves the contents of a specific uploaded file as binary data. Use the
+  file ID when you need to download a file whose purpose and account permissions
+  allow access to its contents.
 
   Returns a response containing the contents of the specified file.
 
@@ -228,14 +227,14 @@ defmodule OctridevOpenai.Files do
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
 
       {:ok, data} = OctridevOpenai.Files.download(client, "file-1")
       {:ok, _file} =
-        OctridevOpenai.Files.download(client, "file-1", into: File.stream!("report.pdf"))
+        OctridevOpenai.Files.download(client, "file-1", into: File.stream!("download.bin"))
   """
   @spec download(Client.t(), String.t(), download_options()) :: {:ok, binary() | Collectable.t()} | {:error, Error.t()}
   def download(%Client{} = client, file_id, opts \\ []) do

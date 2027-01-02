@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.LiveDecisionCreateParam do
   @moduledoc """
   Evaluate the configured questions using the current conversation and Decision
   inputs. Reusing an event_id is rejected for the lifetime of the session.
-
-  ## Fields
-
-    * `:event_id`
-    * `:type`
   """
 
   alias OctridevOpenai.Internal.Codec

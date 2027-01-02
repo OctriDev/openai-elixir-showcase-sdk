@@ -5,7 +5,11 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
   @moduledoc """
   Client event for creating a response over a persistent WebSocket connection.
   This payload uses the same top-level fields as `POST /v1/responses`, plus
-  WebSocket-only envelope metadata.
+  WebSocket-only envelope metadata and content buffer references in user
+  messages. A referenced buffer must belong to this connection and lane. The
+  server consumes it once when accepting the request; no separate commit event
+  is needed. Do not automatically resend a request after an error or connection
+  loss when acceptance is uncertain.
 
   Notes:
   - `stream` is implicit over WebSocket and should not be sent.
@@ -15,6 +19,9 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
   ## Fields
 
     * `:type` - The type of the client event. Always `response.create`.
+    * `:generate` - Whether to generate output for this response. Defaults to true when
+      omitted. Set to false to prepare request state without model output; the
+      response ID can be used as previous_response_id on a later turn.
     * `:stream_id` - The WebSocket lane for this response. Requests with the same `stream_id`
       are processed FIFO, and events for the response echo the same
       `stream_id`. `stream_id` controls routing; `previous_response_id`
@@ -36,24 +43,38 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
     * `:safety_identifier`
     * `:prompt_cache_key`
     * `:prompt_cache_retention` - Deprecated.
-    * `:prompt_cache_options`
     * `:previous_response_id`
-    * `:model` - Model ID used to generate the response, like `gpt-6-astra`. OpenAI
+    * `:model` - Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
-      compare available models.
+      compare available models. For
+      [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use
+      an explicit model ID approved for your project. Set
+      `access_programs.cyber` to match your approved access.
     * `:background`
     * `:max_tool_calls`
     * `:text`
     * `:tools`
     * `:tool_choice`
-    * `:prompt`
+    * `:prompt` - Deprecated. You can no longer use a saved prompt to create a response.
+      If the API returns HTTP 400 with `error.code` set to
+      `saved_prompts_deprecated` and `error.param` set to `prompt`, [move the
+      prompt into your
+      application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
+    * `:background_options` - Options for background execution on HTTP requests. The `2h` and `8h`
+      completion windows require `background: true`, Standard processing, and
+      `stream: false` or omitted.
     * `:access_programs`
+    * `:storage_routing`
+    * `:image`
+    * `:prompt_cache_options`
     * `:service_tier`
     * `:truncation` - Deprecated.
     * `:reasoning`
-    * `:input`
     * `:include` - Specify additional output data to include in the model response.
       Currently supported values are: - `web_search_call.action.sources`:
       Include the sources of the web search tool call. -
@@ -78,30 +99,35 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
     * `:conversation`
     * `:context_management` - Context management configuration for this request.
     * `:max_output_tokens`
+    * `:input`
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     AccessProgramsParam,
+    BackgroundOptionsParam,
     ContextManagementParam,
     ConversationParam,
+    ImageOptionsParam,
     IncludeEnum,
-    InputParam,
     ModelIdsResponses,
     ModerationParam,
     Prompt,
     Reasoning,
     ResponsePromptCacheOptionsParam,
     ResponseStreamOptions,
+    ResponsesWebSocketInput,
     ResponseTextParam,
     ServiceTierResponses,
+    StorageRoutingParam,
     Tool,
     ToolChoiceParam
   }
 
   @type t :: %__MODULE__{
           type: :"response.create",
+          generate: boolean() | nil,
           stream_id: String.t() | nil,
           metadata: %{optional(String.t()) => String.t()} | nil,
           top_logprobs: integer() | nil,
@@ -111,7 +137,6 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
           safety_identifier: String.t() | nil,
           prompt_cache_key: String.t() | nil,
           prompt_cache_retention: :in_memory | :"24h" | String.t() | nil,
-          prompt_cache_options: ResponsePromptCacheOptionsParam.t() | nil,
           previous_response_id: String.t() | nil,
           model: ModelIdsResponses.t() | nil,
           background: boolean() | nil,
@@ -120,11 +145,14 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
           tools: [Tool.t()] | nil,
           tool_choice: ToolChoiceParam.t() | nil,
           prompt: Prompt.t() | nil,
+          background_options: BackgroundOptionsParam.t() | nil,
           access_programs: AccessProgramsParam.t() | nil,
+          storage_routing: StorageRoutingParam.t() | nil,
+          image: ImageOptionsParam.t() | nil,
+          prompt_cache_options: ResponsePromptCacheOptionsParam.t() | nil,
           service_tier: ServiceTierResponses.t() | nil,
           truncation: :auto | :disabled | String.t() | nil,
           reasoning: Reasoning.t() | nil,
-          input: InputParam.t() | nil,
           include: [IncludeEnum.t()] | nil,
           parallel_tool_calls: boolean() | nil,
           store: boolean() | nil,
@@ -134,10 +162,12 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
           stream_options: ResponseStreamOptions.t() | nil,
           conversation: ConversationParam.t() | nil,
           context_management: [ContextManagementParam.t()] | nil,
-          max_output_tokens: integer() | nil
+          max_output_tokens: integer() | nil,
+          input: ResponsesWebSocketInput.t() | nil
         }
 
   defstruct [
+    :generate,
     :stream_id,
     :metadata,
     :top_logprobs,
@@ -147,7 +177,6 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
     :safety_identifier,
     :prompt_cache_key,
     :prompt_cache_retention,
-    :prompt_cache_options,
     :previous_response_id,
     :model,
     :background,
@@ -156,11 +185,14 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
     :tools,
     :tool_choice,
     :prompt,
+    :background_options,
     :access_programs,
+    :storage_routing,
+    :image,
+    :prompt_cache_options,
     :service_tier,
     :truncation,
     :reasoning,
-    :input,
     :include,
     :parallel_tool_calls,
     :store,
@@ -171,6 +203,7 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
     :conversation,
     :context_management,
     :max_output_tokens,
+    :input,
     type: :"response.create"
   ]
 
@@ -181,6 +214,7 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
   defp fields do
     [
       type: [type: {:enum, :strict, [:"response.create"]}, default: :"response.create", required: true],
+      generate: [type: :boolean],
       stream_id: [type: :string, min_length: 1, max_length: 256, pattern: ~r/^[A-Za-z0-9_.-]+\z/u],
       metadata: [type: {:nullable, {:map, :string}}],
       top_logprobs: [type: :integer, min: 0, max: 20],
@@ -190,7 +224,6 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       prompt_cache_key: [type: {:nullable, :string}],
       prompt_cache_retention: [type: {:nullable, {:enum, :open, [:in_memory, :"24h"]}}],
-      prompt_cache_options: [type: ResponsePromptCacheOptionsParam],
       previous_response_id: [type: {:nullable, :string}],
       model: [type: ModelIdsResponses],
       background: [type: {:nullable, :boolean}],
@@ -199,11 +232,14 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
       tools: [type: {:list, Tool}],
       tool_choice: [type: ToolChoiceParam],
       prompt: [type: {:nullable, Prompt}],
+      background_options: [type: BackgroundOptionsParam],
       access_programs: [type: AccessProgramsParam],
+      storage_routing: [type: {:nullable, StorageRoutingParam}],
+      image: [type: ImageOptionsParam],
+      prompt_cache_options: [type: ResponsePromptCacheOptionsParam],
       service_tier: [type: {:nullable, ServiceTierResponses}],
       truncation: [type: {:nullable, {:enum, :open, [:auto, :disabled]}}],
       reasoning: [type: {:nullable, Reasoning}],
-      input: [type: InputParam],
       include: [type: {:nullable, {:list, IncludeEnum}}],
       parallel_tool_calls: [type: {:nullable, :boolean}],
       store: [type: {:nullable, :boolean}],
@@ -213,7 +249,8 @@ defmodule OctridevOpenai.Models.ResponsesClientEventResponseCreate do
       stream_options: [type: {:nullable, ResponseStreamOptions}],
       conversation: [type: {:nullable, ConversationParam}],
       context_management: [type: {:nullable, {:list, ContextManagementParam}}, min_items: 1],
-      max_output_tokens: [type: {:nullable, :integer}, min: 16]
+      max_output_tokens: [type: {:nullable, :integer}, min: 16],
+      input: [type: ResponsesWebSocketInput]
     ]
   end
 

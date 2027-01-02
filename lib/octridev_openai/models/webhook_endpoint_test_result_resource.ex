@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.WebhookEndpointTestResultResource do
   @moduledoc """
-  The webhook endpoint test result resource object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always webhook_endpoint.test.
@@ -18,7 +16,7 @@ defmodule OctridevOpenai.Models.WebhookEndpointTestResultResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"webhook_endpoint.test" | String.t(),
+          object: :"webhook_endpoint.test",
           webhook_endpoint_id: String.t(),
           event_type: String.t(),
           status_code: integer(),
@@ -26,9 +24,16 @@ defmodule OctridevOpenai.Models.WebhookEndpointTestResultResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :webhook_endpoint_id, :event_type, :status_code, :success]
+  @enforce_keys [:webhook_endpoint_id, :event_type, :status_code]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :webhook_endpoint_id, :event_type, :status_code, :success, additional_properties: %{}]
+  defstruct [
+    :webhook_endpoint_id,
+    :event_type,
+    :status_code,
+    object: :"webhook_endpoint.test",
+    success: true,
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,11 +41,11 @@ defmodule OctridevOpenai.Models.WebhookEndpointTestResultResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"webhook_endpoint.test"]}, required: true],
+      object: [type: {:enum, :strict, [:"webhook_endpoint.test"]}, default: :"webhook_endpoint.test", required: true],
       webhook_endpoint_id: [type: :string, required: true],
       event_type: [type: :string, required: true],
       status_code: [type: :integer, required: true],
-      success: [type: {:enum, :open, [true]}, required: true]
+      success: [type: {:enum, :strict, [true]}, default: true, required: true]
     ]
   end
 

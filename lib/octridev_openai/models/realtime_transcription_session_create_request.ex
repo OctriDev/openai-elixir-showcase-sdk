@@ -7,9 +7,11 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequest do
 
   ## Fields
 
-    * `:turn_detection` - Configuration for turn detection. Can be set to `null` to turn off.
-      Server VAD means that the model will detect the start and end of speech
-      based on audio volume and respond at the end of user speech.
+    * `:turn_detection` - Set `turn_detection` to `null` to disable voice activity detection
+      (VAD). On a session update, omitting this field preserves the current
+      setting for models that support VAD. Switching to `gpt-live-transcribe`
+      disables VAD even when you omit this field. Server VAD detects when
+      speech starts and stops based on audio volume.
     * `:input_audio_noise_reduction` - Configuration for input audio noise reduction. This can be set to `null`
       to turn off. Noise reduction filters audio added to the input audio
       buffer before it is sent to VAD and the model. Filtering the audio can

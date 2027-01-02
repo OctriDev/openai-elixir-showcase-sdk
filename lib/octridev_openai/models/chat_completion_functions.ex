@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionFunctions do
   @moduledoc """
-  The chat completion functions object of the API.
-
   ## Fields
 
     * `:description` - A description of what the function does, used by the model to choose

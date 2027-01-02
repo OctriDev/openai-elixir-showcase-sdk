@@ -23,7 +23,7 @@ defmodule OctridevOpenai.Models.ProjectRateLimit do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"project.rate_limit" | String.t(),
+          object: :"project.rate_limit",
           id: String.t(),
           model: String.t(),
           max_requests_per_1_minute: integer(),
@@ -35,10 +35,9 @@ defmodule OctridevOpenai.Models.ProjectRateLimit do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :model, :max_requests_per_1_minute, :max_tokens_per_1_minute]
+  @enforce_keys [:id, :model, :max_requests_per_1_minute, :max_tokens_per_1_minute]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :model,
     :max_requests_per_1_minute,
@@ -47,6 +46,7 @@ defmodule OctridevOpenai.Models.ProjectRateLimit do
     :max_audio_megabytes_per_1_minute,
     :max_requests_per_1_day,
     :batch_1_day_max_input_tokens,
+    object: :"project.rate_limit",
     additional_properties: %{}
   ]
 
@@ -56,7 +56,7 @@ defmodule OctridevOpenai.Models.ProjectRateLimit do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"project.rate_limit"]}, required: true],
+      object: [type: {:enum, :strict, [:"project.rate_limit"]}, default: :"project.rate_limit", required: true],
       id: [type: :string, required: true],
       model: [type: :string, required: true],
       max_requests_per_1_minute: [type: :integer, required: true],

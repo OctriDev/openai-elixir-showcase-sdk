@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProgramOutput do
   @moduledoc """
-  The program output object of the API.
-
   ## Fields
 
     * `:type` - The type of the item. Always `program_output`.

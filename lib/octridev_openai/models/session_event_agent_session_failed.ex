@@ -10,6 +10,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionFailed do
     * `:type` - The type of the object. Always `agent.session.failed`.
     * `:event_id` - The unique ID of the event.
     * `:session` - The failed session.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -19,12 +20,13 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionFailed do
           type: :"agent.session.failed",
           event_id: String.t(),
           session: SessionResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:event_id, :session]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:event_id, :session, type: :"agent.session.failed", additional_properties: %{}]
+  defstruct [:event_id, :session, :obfuscation, type: :"agent.session.failed", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +36,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionFailed do
     [
       type: [type: {:enum, :strict, [:"agent.session.failed"]}, default: :"agent.session.failed", required: true],
       event_id: [type: :string, required: true],
-      session: [type: SessionResource, required: true]
+      session: [type: SessionResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

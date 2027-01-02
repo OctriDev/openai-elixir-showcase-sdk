@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallArgumentsD
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.mcp_call_arguments.delta" | String.t(),
+          type: :"response.mcp_call_arguments.delta",
           response_id: String.t(),
           item_id: String.t(),
           output_index: integer(),
@@ -28,8 +28,16 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallArgumentsD
           obfuscation: String.t() | nil
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :item_id, :output_index, :delta]
-  defstruct [:event_id, :type, :response_id, :item_id, :output_index, :delta, :obfuscation]
+  @enforce_keys [:event_id, :response_id, :item_id, :output_index, :delta]
+  defstruct [
+    :event_id,
+    :response_id,
+    :item_id,
+    :output_index,
+    :delta,
+    :obfuscation,
+    type: :"response.mcp_call_arguments.delta"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +46,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallArgumentsD
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.mcp_call_arguments.delta"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.mcp_call_arguments.delta"]},
+        default: :"response.mcp_call_arguments.delta",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],

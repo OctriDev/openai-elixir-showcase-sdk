@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.AgentResource do
   @moduledoc """
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   ## Fields
 
@@ -13,6 +13,7 @@ defmodule OctridevOpenai.Models.AgentResource do
     * `:updated_at` - The Unix timestamp, in seconds, when the agent was last updated.
     * `:name` - A human-readable name for the agent, or null if it is unnamed.
     * `:metadata` - Custom string key-value pairs attached to the agent.
+    * `:default_environment` - The agent's default environment, or null if no default is saved.
     * `:model` - The requested model name used for inference.
     * `:reasoning` - The resolved reasoning configuration, including the model default for an
       omitted effort.
@@ -21,11 +22,16 @@ defmodule OctridevOpenai.Models.AgentResource do
     * `:instructions` - Custom instructions appended to the agent's default base instructions.
     * `:tools` - Tools available to the agent.
     * `:multi_agent`
+    * `:compaction` - The effective context compaction settings.
+    * `:experimental` - The effective experimental settings for the agent.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AgentEnvironmentResource,
+    CompactionResource,
+    ExperimentalConfigResource,
     MultiAgentConfigResource,
     PersistedAgentToolResource,
     ReasoningResource,
@@ -35,11 +41,12 @@ defmodule OctridevOpenai.Models.AgentResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :agent | String.t(),
+          object: :agent,
           created_at: integer(),
           updated_at: integer(),
           name: String.t() | nil,
           metadata: %{optional(String.t()) => String.t()},
+          default_environment: AgentEnvironmentResource.t() | nil,
           model: String.t(),
           reasoning: ReasoningResource.t(),
           text: TextResource.t(),
@@ -47,12 +54,13 @@ defmodule OctridevOpenai.Models.AgentResource do
           instructions: String.t() | nil,
           tools: [PersistedAgentToolResource.t()],
           multi_agent: MultiAgentConfigResource.t(),
+          compaction: CompactionResource.t() | nil,
+          experimental: ExperimentalConfigResource.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [
     :id,
-    :object,
     :created_at,
     :updated_at,
     :name,
@@ -68,11 +76,11 @@ defmodule OctridevOpenai.Models.AgentResource do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :updated_at,
     :name,
     :metadata,
+    :default_environment,
     :model,
     :reasoning,
     :text,
@@ -80,6 +88,9 @@ defmodule OctridevOpenai.Models.AgentResource do
     :instructions,
     :tools,
     :multi_agent,
+    :compaction,
+    :experimental,
+    object: :agent,
     additional_properties: %{}
   ]
 
@@ -90,18 +101,21 @@ defmodule OctridevOpenai.Models.AgentResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:agent]}, required: true],
+      object: [type: {:enum, :strict, [:agent]}, default: :agent, required: true],
       created_at: [type: :integer, required: true],
       updated_at: [type: :integer, required: true],
       name: [type: {:nullable, :string}, required: true],
       metadata: [type: {:map, :string}, required: true],
+      default_environment: [type: {:nullable, AgentEnvironmentResource}],
       model: [type: :string, required: true],
       reasoning: [type: ReasoningResource, required: true],
       text: [type: TextResource, required: true],
       service_tier: [type: ServiceTierResource, required: true],
       instructions: [type: {:nullable, :string}, required: true],
       tools: [type: {:list, PersistedAgentToolResource}, required: true, max_items: 2000],
-      multi_agent: [type: MultiAgentConfigResource, required: true]
+      multi_agent: [type: MultiAgentConfigResource, required: true],
+      compaction: [type: CompactionResource],
+      experimental: [type: ExperimentalConfigResource]
     ]
   end
 

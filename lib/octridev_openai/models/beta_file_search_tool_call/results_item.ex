@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaFileSearchToolCall.ResultsItem do
   @moduledoc """
-  The results item object of the API.
-
   ## Fields
 
     * `:file_id` - The unique ID of the file.

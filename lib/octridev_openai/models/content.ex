@@ -10,13 +10,13 @@ defmodule OctridevOpenai.Models.Content do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{InputContent, OutputContent}
+  alias OctridevOpenai.Models.{OutputContent, ReturnedInputContent}
 
-  @type t :: InputContent.t() | OutputContent.t() | term()
+  @type t :: ReturnedInputContent.t() | OutputContent.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [InputContent, OutputContent], []}
+    {:union, [ReturnedInputContent, OutputContent], []}
   end
 end

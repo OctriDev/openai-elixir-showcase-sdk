@@ -32,10 +32,10 @@ defmodule OctridevOpenai.Evals do
         ]
 
   @doc """
-  Lists evaluations for a project. Use `after` to continue from a previous
-  result and set `order` and `order_by` to control how evaluations are sorted.
-
   List evaluations for a project.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Options
 
@@ -50,6 +50,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval_list} = OctridevOpenai.Evals.list(client)
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec list(Client.t(), list_options()) :: {:ok, EvalList.t()} | {:error, Error.t()}
   def list(%Client{} = client, opts \\ []) do
     opts = Client.validate!(opts, [:after, :limit, :order, :order_by, :request_options])
@@ -64,6 +65,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `list/2`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec list!(Client.t(), list_options()) :: EvalList.t()
   def list!(%Client{} = client, opts \\ []) do
     client |> list(opts) |> Error.unwrap!()
@@ -88,11 +90,11 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc """
-  Creates an evaluation with a data source configuration and testing criteria
-  for assessing model performance. Supply `data_source_config` to define the
-  evaluation data and `testing_criteria` to specify the graders; `name` and
-  `metadata` are optional. Run the evaluation against models and model
-  configurations by creating an evaluation run.
+  Creates an evaluation definition that you can use to test model performance
+  with configured data sources and testing criteria. Provide
+  `data_source_config` to define the evaluation data schema and
+  `testing_criteria` to specify its graders; you can add a name and metadata.
+  This operation is closing down and will be removed on November 30, 2026.
 
   Create the structure of an evaluation that can be used to test a model's
   performance. An evaluation is a set of testing criteria and the config for a
@@ -101,6 +103,9 @@ defmodule OctridevOpenai.Evals do
   parameters. We support several types of graders and datasources. For more
   information, see the [Evals
   guide](https://developers.openai.com/api/docs/guides/evals).
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -131,6 +136,7 @@ defmodule OctridevOpenai.Evals do
           ]
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create(Client.t(), CreateEvalRequest.t() | CreateEvalRequest.params(), Client.call_options()) ::
           {:ok, Eval.t()} | {:error, Error.t()}
   def create(%Client{} = client, params, opts \\ []) do
@@ -143,17 +149,17 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `create/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create!(Client.t(), CreateEvalRequest.t() | CreateEvalRequest.params(), Client.call_options()) :: Eval.t()
   def create!(%Client{} = client, params, opts \\ []) do
     client |> create(params, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Retrieves an evaluation by its identifier. Use this endpoint to inspect the
-  evaluation's name, data source configuration, and testing criteria before
-  creating a run or updating the evaluation.
-
   Get an evaluation by ID.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -163,6 +169,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval} = OctridevOpenai.Evals.get(client, "eval-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get(Client.t(), String.t(), Client.call_options()) :: {:ok, Eval.t()} | {:error, Error.t()}
   def get(%Client{} = client, eval_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -174,17 +181,21 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `get/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get!(Client.t(), String.t(), Client.call_options()) :: Eval.t()
   def get!(%Client{} = client, eval_id, opts \\ []) do
     client |> get(eval_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Updates an evaluation's name or metadata. Supply either or both fields to
-  change the corresponding evaluation properties; the request does not replace
-  the data source configuration or testing criteria.
+  Updates the name or metadata of an existing evaluation. Supply either or both
+  fields to change the corresponding evaluation properties. This operation is
+  closing down and will be removed on November 30, 2026.
 
   Update certain properties of an evaluation.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -196,6 +207,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval} = OctridevOpenai.Evals.update(client, "eval-1", %{name: "Example Name"})
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec update(Client.t(), String.t(), UpdateEvalRequest.t() | UpdateEvalRequest.params(), Client.call_options()) ::
           {:ok, Eval.t()} | {:error, Error.t()}
   def update(%Client{} = client, eval_id, params, opts \\ []) do
@@ -211,6 +223,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `update/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec update!(Client.t(), String.t(), UpdateEvalRequest.t() | UpdateEvalRequest.params(), Client.call_options()) ::
           Eval.t()
   def update!(%Client{} = client, eval_id, params, opts \\ []) do
@@ -218,10 +231,10 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc """
-  Deletes an evaluation. Use this operation to remove an evaluation that you no
-  longer need; deletion is unavailable while the evaluation has unfinished runs.
-
   Delete an evaluation.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -231,6 +244,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval} = OctridevOpenai.Evals.delete(client, "eval-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec delete(Client.t(), String.t(), Client.call_options()) :: {:ok, DeleteEvalResponse.t()} | {:error, Error.t()}
   def delete(%Client{} = client, eval_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -244,6 +258,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `delete/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec delete!(Client.t(), String.t(), Client.call_options()) :: DeleteEvalResponse.t()
   def delete!(%Client{} = client, eval_id, opts \\ []) do
     client |> delete(eval_id, opts) |> Error.unwrap!()
@@ -259,12 +274,10 @@ defmodule OctridevOpenai.Evals do
         ]
 
   @doc """
-  Lists runs for a specified evaluation, with optional cursor pagination,
-  ordering, and status filtering. Use `after` to continue from a run in a
-  previous response, and use `status` to limit results to runs in a particular
-  state.
-
   Get a list of runs for an evaluation.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -283,6 +296,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval_run_list} = OctridevOpenai.Evals.get_runs(client, "eval-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_runs(Client.t(), String.t(), get_runs_options()) :: {:ok, EvalRunList.t()} | {:error, Error.t()}
   def get_runs(%Client{} = client, eval_id, opts \\ []) do
     opts = Client.validate!(opts, [:after, :limit, :order, :status, :request_options])
@@ -302,6 +316,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `get_runs/3`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_runs!(Client.t(), String.t(), get_runs_options()) :: EvalRunList.t()
   def get_runs!(%Client{} = client, eval_id, opts \\ []) do
     client |> get_runs(eval_id, opts) |> Error.unwrap!()
@@ -327,13 +342,17 @@ defmodule OctridevOpenai.Evals do
 
   @doc """
   Creates and starts a run for an evaluation using a specified data source and
-  model configuration. The run's data source is validated against the schema
-  defined by the evaluation; provide `data_source` in one of the supported
-  formats. Use the returned run identifier to monitor the evaluation run.
+  model configuration. Provide `data_source` with a source configuration that
+  matches the schema defined by the evaluation; you can also set a run name and
+  metadata. This operation is closing down and will be removed on November 30,
+  2026.
 
   Kicks off a new run for a given evaluation, specifying the data source, and
   what model configuration to use to test. The datasource will be validated
   against the schema specified in the config of the evaluation.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -351,6 +370,7 @@ defmodule OctridevOpenai.Evals do
           }
         })
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec create_run(
           Client.t(),
           String.t(),
@@ -370,6 +390,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `create_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec create_run!(
           Client.t(),
           String.t(),
@@ -381,11 +402,10 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc """
-  Retrieves a specific run for an evaluation. Use this endpoint to inspect the
-  run's status, results, report URL, and usage details after creating or
-  canceling a run.
-
   Get an evaluation run by ID.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -396,6 +416,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval_run} = OctridevOpenai.Evals.get_run(client, "eval-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run(Client.t(), String.t(), String.t(), Client.call_options()) :: {:ok, EvalRun.t()} | {:error, Error.t()}
   def get_run(%Client{} = client, eval_id, run_id, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
@@ -410,16 +431,17 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `get_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run!(Client.t(), String.t(), String.t(), Client.call_options()) :: EvalRun.t()
   def get_run!(%Client{} = client, eval_id, run_id, opts \\ []) do
     client |> get_run(eval_id, run_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Deletes a run from an evaluation. Use this endpoint to remove a finished run;
-  a run cannot be deleted while it is still in progress.
-
   Delete an eval run.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -430,6 +452,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval_run} = OctridevOpenai.Evals.delete_run(client, "eval-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_run(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, DeleteEvalRunResponse.t()} | {:error, Error.t()}
   def delete_run(%Client{} = client, eval_id, run_id, opts \\ []) do
@@ -445,16 +468,17 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `delete_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec delete_run!(Client.t(), String.t(), String.t(), Client.call_options()) :: DeleteEvalRunResponse.t()
   def delete_run!(%Client{} = client, eval_id, run_id, opts \\ []) do
     client |> delete_run(eval_id, run_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Cancels an ongoing evaluation run. Use this endpoint to stop a run that is
-  still in progress; the response contains the canceled run object.
-
   Cancel an ongoing evaluation run.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -465,6 +489,7 @@ defmodule OctridevOpenai.Evals do
 
       {:ok, eval_run} = OctridevOpenai.Evals.cancel_run(client, "eval-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_run(Client.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, EvalRun.t()} | {:error, Error.t()}
   def cancel_run(%Client{} = client, eval_id, run_id, opts \\ []) do
@@ -478,6 +503,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `cancel_run/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec cancel_run!(Client.t(), String.t(), String.t(), Client.call_options()) :: EvalRun.t()
   def cancel_run!(%Client{} = client, eval_id, run_id, opts \\ []) do
     client |> cancel_run(eval_id, run_id, opts) |> Error.unwrap!()
@@ -493,12 +519,10 @@ defmodule OctridevOpenai.Evals do
         ]
 
   @doc """
-  Lists output items for a specific evaluation run, with optional cursor
-  pagination, status filtering, and timestamp ordering. Use `after` to continue
-  from a previous response and `status` to view only passing or failing output
-  items.
-
   Get a list of output items for an evaluation run.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -520,6 +544,7 @@ defmodule OctridevOpenai.Evals do
       {:ok, eval_run_output_item_list} =
         OctridevOpenai.Evals.get_run_output_items(client, "eval-1", "run-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_output_items(Client.t(), String.t(), String.t(), get_run_output_items_options()) ::
           {:ok, EvalRunOutputItemList.t()} | {:error, Error.t()}
   def get_run_output_items(%Client{} = client, eval_id, run_id, opts \\ []) do
@@ -539,6 +564,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `get_run_output_items/4`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_output_items!(Client.t(), String.t(), String.t(), get_run_output_items_options()) ::
           EvalRunOutputItemList.t()
   def get_run_output_items!(%Client{} = client, eval_id, run_id, opts \\ []) do
@@ -566,11 +592,10 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc """
-  Retrieves a specific output item from an evaluation run. Use `eval_id`,
-  `run_id`, and `output_item_id` to identify the evaluation, run, and item whose
-  grader results and sample you need.
-
   Get an evaluation run output item by ID.
+
+  The Evals API shut down on November 30, 2026. [Migrate to
+  Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
   ## Arguments
 
@@ -583,6 +608,7 @@ defmodule OctridevOpenai.Evals do
       {:ok, eval_run_output_item} =
         OctridevOpenai.Evals.get_run_output_item(client, "eval-1", "run-1", "output_item-1")
   """
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_output_item(Client.t(), String.t(), String.t(), String.t(), Client.call_options()) ::
           {:ok, EvalRunOutputItem.t()} | {:error, Error.t()}
   def get_run_output_item(%Client{} = client, eval_id, run_id, output_item_id, opts \\ []) do
@@ -599,6 +625,7 @@ defmodule OctridevOpenai.Evals do
   end
 
   @doc "Same as `get_run_output_item/5`, but returns the result or raises the error."
+  @deprecated "The API marks this operation as deprecated"
   @spec get_run_output_item!(Client.t(), String.t(), String.t(), String.t(), Client.call_options()) ::
           EvalRunOutputItem.t()
   def get_run_output_item!(%Client{} = client, eval_id, run_id, output_item_id, opts \\ []) do

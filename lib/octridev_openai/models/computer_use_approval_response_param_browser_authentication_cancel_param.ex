@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam do
-  @moduledoc """
-  The computer use approval response param browser authentication cancel param object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:action`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

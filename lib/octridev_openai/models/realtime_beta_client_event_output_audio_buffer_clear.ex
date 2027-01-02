@@ -20,11 +20,10 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventOutputAudioBufferClear do
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"output_audio_buffer.clear" | String.t()
+          type: :"output_audio_buffer.clear"
         }
 
-  @enforce_keys [:type]
-  defstruct [:event_id, :type]
+  defstruct [:event_id, type: :"output_audio_buffer.clear"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +32,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventOutputAudioBufferClear do
   defp fields do
     [
       event_id: [type: :string],
-      type: [type: {:enum, :open, [:"output_audio_buffer.clear"]}, required: true]
+      type: [
+        type: {:enum, :strict, [:"output_audio_buffer.clear"]},
+        default: :"output_audio_buffer.clear",
+        required: true
+      ]
     ]
   end
 

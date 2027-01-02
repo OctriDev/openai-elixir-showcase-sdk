@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.BetaResponseReasoningSummaryPartAddedEvent.Part 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :summary_text | String.t(),
+          type: :summary_text,
           text: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :text]
+  @enforce_keys [:text]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :text, additional_properties: %{}]
+  defstruct [:text, type: :summary_text, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.BetaResponseReasoningSummaryPartAddedEvent.Part 
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:summary_text]}, required: true],
+      type: [type: {:enum, :strict, [:summary_text]}, default: :summary_text, required: true],
       text: [type: :string, required: true]
     ]
   end

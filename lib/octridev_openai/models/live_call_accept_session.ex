@@ -3,15 +3,18 @@
 
 defmodule OctridevOpenai.Models.LiveCallAcceptSession do
   @moduledoc """
-  Startup configuration for accepting an incoming Live SIP call. Follow the
-  [Live prompting
-  guide](https://developers.openai.com/api/docs/guides/live-prompting) when
-  writing frontend and backend instructions.
+  Model and startup configuration for the Live session that answers the incoming
+  SIP call.
 
   ## Fields
 
     * `:model` - The Live model to use for the accepted call.
+    * `:safety_identifier`
     * `:instructions`
+    * `:speech_eagerness` - How readily the model starts speaking during a pause. Defaults to
+      `medium`. With `low`, the model gives the caller more time to continue
+      speaking. With `high`, the model may reply sooner or interrupt a caller
+      who pauses to think. Immutable after startup.
     * `:audio` - Startup audio output configuration. SIP negotiates the media format;
       audio.format is only accepted for primary WebSockets. Voice cannot
       change after startup.
@@ -23,33 +26,55 @@ defmodule OctridevOpenai.Models.LiveCallAcceptSession do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{Delegation, LiveDecisionTriggerInputParam, LiveInitialItem, LiveMediaSessionAudioParam}
+
+  alias OctridevOpenai.Models.{
+    DelegationRequest,
+    LiveDecisionTriggerInputParam,
+    LiveInitialItem,
+    LiveMediaSessionAudioParam,
+    LiveSpeechEagerness
+  }
 
   @type t :: %__MODULE__{
           model: String.t(),
+          safety_identifier: String.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
+          speech_eagerness: LiveSpeechEagerness.t() | nil,
           audio: LiveMediaSessionAudioParam.t() | nil,
-          delegation: Delegation.t() | nil | :not_given,
+          delegation: DelegationRequest.t() | nil | :not_given,
           triggers: [LiveDecisionTriggerInputParam.t()] | nil,
           store: boolean() | nil,
           input: [LiveInitialItem.t()] | nil,
-          type: :live | String.t()
+          type: :live
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           required(:model) => String.t(),
+          optional(:safety_identifier) => String.t() | nil,
           optional(:instructions) => String.t() | nil,
+          optional(:speech_eagerness) => LiveSpeechEagerness.t(),
           optional(:audio) => LiveMediaSessionAudioParam.t() | LiveMediaSessionAudioParam.params(),
-          optional(:delegation) => Delegation.t() | nil,
+          optional(:delegation) => DelegationRequest.t() | nil,
           optional(:triggers) => [LiveDecisionTriggerInputParam.t() | LiveDecisionTriggerInputParam.params()],
           optional(:store) => boolean(),
           optional(:input) => [LiveInitialItem.t()],
-          required(:type) => :live | String.t()
+          optional(:type) => :live
         }
 
-  @enforce_keys [:model, :type]
-  defstruct [:model, :audio, :triggers, :store, :input, :type, instructions: :not_given, delegation: :not_given]
+  @enforce_keys [:model]
+  defstruct [
+    :model,
+    :speech_eagerness,
+    :audio,
+    :triggers,
+    :store,
+    :input,
+    safety_identifier: :not_given,
+    instructions: :not_given,
+    delegation: :not_given,
+    type: :live
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -58,13 +83,15 @@ defmodule OctridevOpenai.Models.LiveCallAcceptSession do
   defp fields do
     [
       model: [type: :string, required: true, min_length: 1],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
       instructions: [type: {:nullable, :string}],
+      speech_eagerness: [type: LiveSpeechEagerness],
       audio: [type: LiveMediaSessionAudioParam],
-      delegation: [type: {:nullable, Delegation}],
+      delegation: [type: {:nullable, DelegationRequest}],
       triggers: [type: {:list, LiveDecisionTriggerInputParam}, max_items: 2],
       store: [type: :boolean],
       input: [type: {:list, LiveInitialItem}, max_items: 128],
-      type: [type: {:enum, :open, [:live]}, required: true]
+      type: [type: {:enum, :strict, [:live]}, default: :live, required: true]
     ]
   end
 

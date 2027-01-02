@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaDeleteResponseResponse do
-  @moduledoc """
-  The beta delete response response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:deleted`
-    * `:id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"response.deleted" | String.t(),
+          object: :"response.deleted",
           deleted: boolean(),
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted, :id]
+  @enforce_keys [:deleted, :id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, :id, additional_properties: %{}]
+  defstruct [:deleted, :id, object: :"response.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +21,7 @@ defmodule OctridevOpenai.Models.BetaDeleteResponseResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"response.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"response.deleted"]}, default: :"response.deleted", required: true],
       deleted: [type: :boolean, required: true],
       id: [type: :string, required: true]
     ]

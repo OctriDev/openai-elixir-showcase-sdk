@@ -8,7 +8,11 @@ defmodule OctridevOpenai.Models.AuditLog.ProjectUpdated do
   ## Fields
 
     * `:id` - The project ID.
-    * `:changes_requested` - The payload used to update the project.
+    * `:changes_requested` - The payload used to update the project. For Daybreak access changes made
+      in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are
+      the new boolean settings. Enabling Daybreak Red also enables Daybreak
+      Blue. Compare each value with the same field in the event's `previous`
+      object to see what changed.
   """
 
   alias OctridevOpenai.Internal.Codec

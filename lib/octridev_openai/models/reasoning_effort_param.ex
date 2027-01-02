@@ -3,7 +3,9 @@
 
 defmodule OctridevOpenai.Models.ReasoningEffortParam do
   @moduledoc """
-  The amount of reasoning effort the model should use.
+  The amount of reasoning effort the model should use. Use `persistent` on
+  supported models in V2 sessions to keep working without a fixed reasoning
+  budget. This mode does not set a deadline.
 
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
@@ -11,12 +13,12 @@ defmodule OctridevOpenai.Models.ReasoningEffortParam do
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :none | :minimal | :low | :medium | :high | :xhigh | :max | String.t()
+  @type t :: :none | :minimal | :low | :medium | :high | :xhigh | :max | :persistent | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:none, :minimal, :low, :medium, :high, :xhigh, :max]
+    [:none, :minimal, :low, :medium, :high, :xhigh, :max, :persistent]
   end
 
   @doc false

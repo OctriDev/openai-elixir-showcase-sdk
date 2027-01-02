@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.CreateContainerBody.ExpiresAfter do
   @moduledoc """
-  Container expiration time in seconds relative to the 'anchor' time.
+  The container expires after the specified number of minutes of inactivity.
 
   ## Fields
 

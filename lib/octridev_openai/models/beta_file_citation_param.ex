@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaFileCitationParam do
   @moduledoc """
-  The beta file citation param object of the API.
-
   ## Fields
 
     * `:type` - The citation type. Always `file_citation`.

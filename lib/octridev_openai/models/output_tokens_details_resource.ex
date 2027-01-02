@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.OutputTokensDetailsResource do
-  @moduledoc """
-  The output tokens details resource object of the API.
-
-  ## Fields
-
-    * `:reasoning_tokens`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

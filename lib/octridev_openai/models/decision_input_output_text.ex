@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputOutputText do
-  @moduledoc """
-  The decision input output text object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:text`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

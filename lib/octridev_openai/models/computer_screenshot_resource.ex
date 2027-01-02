@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.ComputerScreenshotResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :computer_screenshot | String.t(),
+          type: :computer_screenshot,
           image_url: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :image_url]
+  @enforce_keys [:image_url]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :image_url, additional_properties: %{}]
+  defstruct [:image_url, type: :computer_screenshot, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.ComputerScreenshotResource do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:computer_screenshot]}, required: true],
+      type: [type: {:enum, :strict, [:computer_screenshot]}, default: :computer_screenshot, required: true],
       image_url: [type: :string, required: true]
     ]
   end

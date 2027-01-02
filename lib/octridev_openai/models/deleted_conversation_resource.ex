@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeletedConversationResource do
-  @moduledoc """
-  The deleted conversation resource object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:deleted`
-    * `:id`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"conversation.deleted" | String.t(),
+          object: :"conversation.deleted",
           deleted: boolean(),
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted, :id]
+  @enforce_keys [:deleted, :id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, :id, additional_properties: %{}]
+  defstruct [:deleted, :id, object: :"conversation.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +21,7 @@ defmodule OctridevOpenai.Models.DeletedConversationResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"conversation.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"conversation.deleted"]}, default: :"conversation.deleted", required: true],
       deleted: [type: :boolean, required: true],
       id: [type: :string, required: true]
     ]

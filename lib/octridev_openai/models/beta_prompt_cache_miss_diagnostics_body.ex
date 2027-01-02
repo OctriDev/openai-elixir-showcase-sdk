@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaPromptCacheMissDiagnosticsBody do
   @moduledoc """
-  The beta prompt cache miss diagnostics body object of the API.
-
   ## Fields
 
     * `:type`

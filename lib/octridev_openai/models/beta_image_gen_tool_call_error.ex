@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaImageGenToolCallError do
   @moduledoc """
-  The beta image gen tool call error object of the API.
-
   ## Fields
 
     * `:code`

@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStepStreamEvent.ItemThreadRunStepCompleted do
   Occurs when a [run
   step](https://developers.openai.com/api/docs/assistants/migration) is
   completed.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

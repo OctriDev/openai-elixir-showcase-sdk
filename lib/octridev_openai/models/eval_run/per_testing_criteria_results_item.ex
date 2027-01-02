@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.EvalRun.PerTestingCriteriaResultsItem do
   @moduledoc """
-  The per testing criteria results item object of the API.
-
   ## Fields
 
     * `:testing_criteria` - A description of the testing criteria.

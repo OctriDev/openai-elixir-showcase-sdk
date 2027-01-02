@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemFunctionCallOutput do
 
   @type t :: %__MODULE__{
           id: String.t() | nil,
-          object: :"realtime.item" | String.t() | nil,
+          object: :"realtime.item" | nil,
           type: :function_call_output,
           status: :completed | :incomplete | :in_progress | String.t() | nil,
           call_id: String.t(),
@@ -30,7 +30,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemFunctionCallOutput do
         }
 
   @enforce_keys [:call_id, :output]
-  defstruct [:id, :object, :status, :call_id, :output, type: :function_call_output]
+  defstruct [:id, :status, :call_id, :output, object: :"realtime.item", type: :function_call_output]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +39,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemFunctionCallOutput do
   defp fields do
     [
       id: [type: :string],
-      object: [type: {:enum, :open, [:"realtime.item"]}],
+      object: [type: {:enum, :strict, [:"realtime.item"]}, default: :"realtime.item"],
       type: [type: {:enum, :strict, [:function_call_output]}, default: :function_call_output, required: true],
       status: [type: {:enum, :open, [:completed, :incomplete, :in_progress]}],
       call_id: [type: :string, required: true],

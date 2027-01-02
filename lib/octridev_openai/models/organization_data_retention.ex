@@ -14,7 +14,7 @@ defmodule OctridevOpenai.Models.OrganizationDataRetention do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.data_retention" | String.t(),
+          object: :"organization.data_retention",
           type:
             :zero_data_retention
             | :modified_abuse_monitoring
@@ -24,9 +24,9 @@ defmodule OctridevOpenai.Models.OrganizationDataRetention do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :type]
+  @enforce_keys [:type]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :type, additional_properties: %{}]
+  defstruct [:type, object: :"organization.data_retention", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,11 @@ defmodule OctridevOpenai.Models.OrganizationDataRetention do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.data_retention"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.data_retention"]},
+        default: :"organization.data_retention",
+        required: true
+      ],
       type: [
         type:
           {:enum, :open,

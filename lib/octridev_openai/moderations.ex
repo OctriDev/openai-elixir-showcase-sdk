@@ -9,13 +9,13 @@ defmodule OctridevOpenai.Moderations do
 
   alias OctridevOpenai.{Client, Error}
   alias OctridevOpenai.Internal.Operation
-  alias OctridevOpenai.Models.{CreateModerationRequest, CreateModerationResponse, ErrorResponse}
+  alias OctridevOpenai.Models.{CreateModerationRequest, CreateModerationResponseValue, ErrorResponse}
 
   @doc """
-  Classifies text and image inputs for potentially harmful content. Supply
-  `input` as a string, an array of strings, or supported multimodal input;
-  `model` defaults to `omni-moderation-latest`. Use the returned results to
-  review moderation flags, categories, and category scores.
+  Classifies text and/or image inputs to assess whether they are potentially
+  harmful. Supply `input` as a string, an array of strings, or an array of
+  multimodal input objects; `model` defaults to `omni-moderation-latest`. The
+  response includes a moderation result for the submitted input.
 
   Classifies if text and/or image inputs are potentially harmful. Learn more in
   the [moderation
@@ -28,11 +28,11 @@ defmodule OctridevOpenai.Moderations do
 
   ## Example
 
-      {:ok, moderation} =
-        OctridevOpenai.Moderations.create(client, %{input: "I want to kill them."})
+      {:ok, create_moderation_response_value} =
+        OctridevOpenai.Moderations.create(client, %{input: "...text to classify goes here..."})
   """
   @spec create(Client.t(), CreateModerationRequest.t() | CreateModerationRequest.params(), Client.call_options()) ::
-          {:ok, CreateModerationResponse.t()} | {:error, Error.t()}
+          {:ok, CreateModerationResponseValue.t()} | {:error, Error.t()}
   def create(%Client{} = client, params, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
 
@@ -47,12 +47,12 @@ defmodule OctridevOpenai.Moderations do
       }
     )
     |> Operation.json(params, CreateModerationRequest, required: true)
-    |> Operation.run(client, {:json, CreateModerationResponse}, opts[:request_options])
+    |> Operation.run(client, {:json, CreateModerationResponseValue}, opts[:request_options])
   end
 
   @doc "Same as `create/3`, but returns the result or raises the error."
   @spec create!(Client.t(), CreateModerationRequest.t() | CreateModerationRequest.params(), Client.call_options()) ::
-          CreateModerationResponse.t()
+          CreateModerationResponseValue.t()
   def create!(%Client{} = client, params, opts \\ []) do
     client |> create(params, opts) |> Error.unwrap!()
   end

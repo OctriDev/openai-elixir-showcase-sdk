@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.OpenAIFile do
           created_at: integer(),
           expires_at: integer() | nil,
           filename: String.t(),
-          object: :file | String.t(),
+          object: :file,
           purpose:
             :assistants
             | :assistants_output
@@ -49,7 +49,7 @@ defmodule OctridevOpenai.Models.OpenAIFile do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :bytes, :created_at, :filename, :object, :purpose, :status]
+  @enforce_keys [:id, :bytes, :created_at, :filename, :purpose, :status]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
@@ -57,10 +57,10 @@ defmodule OctridevOpenai.Models.OpenAIFile do
     :created_at,
     :expires_at,
     :filename,
-    :object,
     :purpose,
     :status,
     :status_details,
+    object: :file,
     additional_properties: %{}
   ]
 
@@ -75,7 +75,7 @@ defmodule OctridevOpenai.Models.OpenAIFile do
       created_at: [type: :integer, required: true],
       expires_at: [type: :integer],
       filename: [type: :string, required: true],
-      object: [type: {:enum, :open, [:file]}, required: true],
+      object: [type: {:enum, :strict, [:file]}, default: :file, required: true],
       purpose: [
         type:
           {:enum, :open,

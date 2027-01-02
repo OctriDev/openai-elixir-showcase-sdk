@@ -19,14 +19,14 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionCreated do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :event | String.t(),
+          object: :event,
           created_at: integer(),
-          type: :"agent.session.created" | String.t(),
+          type: :"agent.session.created",
           data: AgentSessionCreatedPayloadResource.t()
         }
 
-  @enforce_keys [:id, :object, :created_at, :type, :data]
-  defstruct [:id, :object, :created_at, :type, :data]
+  @enforce_keys [:id, :created_at, :data]
+  defstruct [:id, :created_at, :data, object: :event, type: :"agent.session.created"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,9 +35,9 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionCreated do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:event]}, required: true],
+      object: [type: {:enum, :strict, [:event]}, default: :event, required: true],
       created_at: [type: :integer, required: true],
-      type: [type: {:enum, :open, [:"agent.session.created"]}, required: true],
+      type: [type: {:enum, :strict, [:"agent.session.created"]}, default: :"agent.session.created", required: true],
       data: [type: AgentSessionCreatedPayloadResource, required: true]
     ]
   end

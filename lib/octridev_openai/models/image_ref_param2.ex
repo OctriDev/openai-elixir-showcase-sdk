@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ImageRefParam2 do
   @moduledoc """
-  The image ref param2 object of the API.
-
   ## Fields
 
     * `:image_url` - A fully qualified URL or base64-encoded data URL.

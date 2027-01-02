@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunExpired do
   @moduledoc """
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) expires.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

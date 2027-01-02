@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModifyThreadRequest do
   @moduledoc """
-  The modify thread request object of the API.
-
   ## Fields
 
     * `:tool_resources` - A set of resources that are made available to the assistant's tools in

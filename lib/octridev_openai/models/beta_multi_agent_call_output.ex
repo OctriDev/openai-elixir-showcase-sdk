@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaMultiAgentCallOutput do
   @moduledoc """
-  The beta multi agent call output object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.

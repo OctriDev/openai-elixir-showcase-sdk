@@ -22,12 +22,12 @@ defmodule OctridevOpenai.Models.WebhookResponseCompleted do
           created_at: integer(),
           id: String.t(),
           data: Data.t(),
-          object: :event | String.t() | nil,
-          type: :"response.completed" | String.t()
+          object: :event | nil,
+          type: :"response.completed"
         }
 
-  @enforce_keys [:created_at, :id, :data, :type]
-  defstruct [:created_at, :id, :data, :object, :type]
+  @enforce_keys [:created_at, :id, :data]
+  defstruct [:created_at, :id, :data, object: :event, type: :"response.completed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,8 +38,8 @@ defmodule OctridevOpenai.Models.WebhookResponseCompleted do
       created_at: [type: :integer, required: true],
       id: [type: :string, required: true],
       data: [type: Data, required: true],
-      object: [type: {:enum, :open, [:event]}],
-      type: [type: {:enum, :open, [:"response.completed"]}, required: true]
+      object: [type: {:enum, :strict, [:event]}, default: :event],
+      type: [type: {:enum, :strict, [:"response.completed"]}, default: :"response.completed", required: true]
     ]
   end
 

@@ -19,16 +19,16 @@ defmodule OctridevOpenai.Models.VaultResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :vault | String.t(),
+          object: :vault,
           name: String.t() | nil,
           metadata: %{optional(String.t()) => String.t()},
           created_at: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :name, :metadata, :created_at]
+  @enforce_keys [:id, :name, :metadata, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :name, :metadata, :created_at, additional_properties: %{}]
+  defstruct [:id, :name, :metadata, :created_at, object: :vault, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.VaultResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:vault]}, required: true],
+      object: [type: {:enum, :strict, [:vault]}, default: :vault, required: true],
       name: [type: {:nullable, :string}, required: true],
       metadata: [type: {:map, :string}, required: true],
       created_at: [type: :integer, required: true]

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaInlineSkillParam do
   @moduledoc """
-  The beta inline skill param object of the API.
-
   ## Fields
 
     * `:type` - Defines an inline skill for this request.

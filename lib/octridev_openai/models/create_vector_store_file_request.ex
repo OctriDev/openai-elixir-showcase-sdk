@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateVectorStoreFileRequest do
   @moduledoc """
-  The create vector store file request object of the API.
-
   ## Fields
 
     * `:file_id` - A [File](https://developers.openai.com/api/reference/resources/files) ID

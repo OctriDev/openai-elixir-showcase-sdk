@@ -28,9 +28,8 @@ defmodule OctridevOpenai.GroupUsers do
 
   @doc """
   Lists the users assigned to a group. Use `after` to continue from the last
-  user's identifier in a previous response, and use `limit` and `order` to
-  control the page size and sort order. The response indicates whether more
-  users are available and provides the cursor for the next page.
+  user ID in a previous response, and use `limit` and `order` to control the
+  page size and sort direction.
 
   Lists the users assigned to a group.
 
@@ -97,9 +96,9 @@ defmodule OctridevOpenai.GroupUsers do
   end
 
   @doc """
-  Adds a user to a group in the organization. Supply the user's identifier in
-  `user_id` to specify the membership to create. The response confirms the added
-  user and the group they were added to.
+  Adds a user to a group in the organization. Provide the user’s ID in `user_id`
+  and identify the target group with `group_id`. A 200 response confirms the
+  group and user IDs associated with the membership.
 
   Adds a user to a group.
 
@@ -143,9 +142,8 @@ defmodule OctridevOpenai.GroupUsers do
   end
 
   @doc """
-  Retrieves a user's membership details for a group. Provide both `group_id` and
-  `user_id` to identify the membership to inspect. The response includes the
-  user's name, email, profile picture, account type, and service-account status.
+  Retrieves a user who belongs to an organization group. Use `group_id` and
+  `user_id` to identify the group membership to inspect.
 
   Retrieves a user in a group.
 
@@ -180,9 +178,9 @@ defmodule OctridevOpenai.GroupUsers do
   end
 
   @doc """
-  Removes a user's membership from a group. Supply `group_id` and `user_id` to
-  identify the group membership to remove. The response confirms whether the
-  membership was deleted.
+  Removes a user’s membership from a group in the organization. Use `group_id`
+  and `user_id` to identify the group membership to remove. A 200 response
+  confirms that the membership was deleted.
 
   Removes a user from a group.
 

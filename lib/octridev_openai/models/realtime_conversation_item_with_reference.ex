@@ -40,7 +40,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemWithReference do
   @type t :: %__MODULE__{
           id: String.t() | nil,
           type: :message | :function_call | :function_call_output | String.t() | nil,
-          object: :"realtime.item" | String.t() | nil,
+          object: :"realtime.item" | nil,
           status: :completed | :incomplete | :in_progress | String.t() | nil,
           role: :user | :assistant | :system | String.t() | nil,
           content: [ContentItem.t()] | nil,
@@ -50,7 +50,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemWithReference do
           output: String.t() | nil
         }
 
-  defstruct [:id, :type, :object, :status, :role, :content, :call_id, :name, :arguments, :output]
+  defstruct [:id, :type, :status, :role, :content, :call_id, :name, :arguments, :output, object: :"realtime.item"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -60,7 +60,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemWithReference do
     [
       id: [type: :string],
       type: [type: {:enum, :open, [:message, :function_call, :function_call_output]}],
-      object: [type: {:enum, :open, [:"realtime.item"]}],
+      object: [type: {:enum, :strict, [:"realtime.item"]}, default: :"realtime.item"],
       status: [type: {:enum, :open, [:completed, :incomplete, :in_progress]}],
       role: [type: {:enum, :open, [:user, :assistant, :system]}],
       content: [type: {:list, ContentItem}],

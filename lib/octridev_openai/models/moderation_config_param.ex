@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ModerationConfigParam do
-  @moduledoc """
-  The moderation policy for the response input.
-
-  ## Fields
-
-    * `:mode`
-  """
+  @moduledoc "The moderation policy for the response input."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ModerationMode

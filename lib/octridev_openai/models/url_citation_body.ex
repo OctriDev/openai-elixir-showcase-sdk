@@ -9,8 +9,11 @@ defmodule OctridevOpenai.Models.UrlCitationBody do
 
     * `:type` - The type of the URL citation. Always `url_citation`.
     * `:url` - The URL of the web resource.
-    * `:start_index` - The index of the first character of the URL citation in the message.
-    * `:end_index` - The index of the last character of the URL citation in the message.
+    * `:start_index` - Where the citation starts in this part's `text`. Count Unicode code
+      points from zero.
+    * `:end_index` - The position immediately after the citation in this part's `text`. Count
+      Unicode code points from zero. If the citation ends the part,
+      `end_index` equals the length of `text` in code points.
     * `:title` - The title of the web resource.
   """
 

@@ -15,18 +15,18 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest.WebSearchOptions.Use
   alias OctridevOpenai.Models.WebSearchLocation
 
   @type t :: %__MODULE__{
-          type: :approximate | String.t(),
+          type: :approximate,
           approximate: WebSearchLocation.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :approximate | String.t(),
+          optional(:type) => :approximate,
           required(:approximate) => WebSearchLocation.t() | WebSearchLocation.params()
         }
 
-  @enforce_keys [:type, :approximate]
-  defstruct [:type, :approximate]
+  @enforce_keys [:approximate]
+  defstruct [:approximate, type: :approximate]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest.WebSearchOptions.Use
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:approximate]}, required: true],
+      type: [type: {:enum, :strict, [:approximate]}, default: :approximate, required: true],
       approximate: [type: WebSearchLocation, required: true]
     ]
   end

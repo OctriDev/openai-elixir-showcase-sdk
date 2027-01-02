@@ -19,9 +19,9 @@ defmodule OctridevOpenai.Models.FineTuningJob.Hyperparameters do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          batch_size: :auto | String.t() | integer() | term() | nil,
-          learning_rate_multiplier: :auto | String.t() | number() | term() | nil,
-          n_epochs: :auto | String.t() | integer() | term() | nil,
+          batch_size: :auto | integer() | term() | nil,
+          learning_rate_multiplier: :auto | number() | term() | nil,
+          n_epochs: :auto | integer() | term() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -35,12 +35,12 @@ defmodule OctridevOpenai.Models.FineTuningJob.Hyperparameters do
   defp fields do
     [
       batch_size: [
-        type: {:nullable, {:union, [{:enum, :open, [:auto]}, {:constrained, :integer, [min: 1, max: 256]}], []}}
+        type: {:nullable, {:union, [{:enum, :strict, [:auto]}, {:constrained, :integer, [min: 1, max: 256]}], []}}
       ],
       learning_rate_multiplier: [
-        type: {:union, [{:enum, :open, [:auto]}, {:constrained, :number, [greater_than: 0]}], []}
+        type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :number, [greater_than: 0]}], []}
       ],
-      n_epochs: [type: {:union, [{:enum, :open, [:auto]}, {:constrained, :integer, [min: 1, max: 50]}], []}]
+      n_epochs: [type: {:union, [{:enum, :strict, [:auto]}, {:constrained, :integer, [min: 1, max: 50]}], []}]
     ]
   end
 

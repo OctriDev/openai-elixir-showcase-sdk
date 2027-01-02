@@ -9,7 +9,9 @@ defmodule OctridevOpenai.Models.LiveWebRTCTransport do
   ## Fields
 
     * `:type` - The transport used for the Live session. Always `webrtc`.
-    * `:sdp` - Session Description Protocol message for the WebRTC connection.
+    * `:sdp` - SDP offer in the request or SDP answer in the response. The offer must
+      include audio. For video input, include a video media section with H.264
+      enabled in the initial offer.
   """
 
   alias OctridevOpenai.Internal.Codec

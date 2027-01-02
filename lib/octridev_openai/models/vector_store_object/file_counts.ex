@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreObject.FileCounts do
   @moduledoc """
-  The file counts object of the API.
-
   ## Fields
 
     * `:in_progress` - The number of files that are currently being processed.

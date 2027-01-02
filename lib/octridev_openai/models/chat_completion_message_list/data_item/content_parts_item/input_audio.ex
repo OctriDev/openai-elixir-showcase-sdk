@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChatCompletionMessageList.DataItem.ContentPartsItem.InputAudio do
-  @moduledoc """
-  The input audio object of the API.
-
-  ## Fields
-
-    * `:data`
-    * `:format`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

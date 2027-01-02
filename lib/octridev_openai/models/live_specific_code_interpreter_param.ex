@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificCodeInterpreterParam do
   @moduledoc """
-  The live specific code interpreter param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `code_interpreter`.

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.MessageContentImageUrlObject.ImageUrl do
   @moduledoc """
-  The image url object of the API.
-
   ## Fields
 
     * `:url` - The external URL of the image, must be a supported image types: jpeg,

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FineTuneChatCompletionRequestAssistantMessage do
   @moduledoc """
-  The fine tune chat completion request assistant message object of the API.
-
   ## Fields
 
     * `:weight` - Controls whether the assistant message is trained against (0 or 1)

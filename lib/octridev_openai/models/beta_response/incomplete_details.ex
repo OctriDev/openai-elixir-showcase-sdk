@@ -16,7 +16,14 @@ defmodule OctridevOpenai.Models.BetaResponse.IncompleteDetails do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          reason: :max_output_tokens | :max_messages | :content_filter | :steered | String.t() | nil,
+          reason:
+            :max_output_tokens
+            | :max_messages
+            | :content_filter
+            | :steered
+            | :reasoning_deadline_exceeded
+            | String.t()
+            | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -29,7 +36,10 @@ defmodule OctridevOpenai.Models.BetaResponse.IncompleteDetails do
 
   defp fields do
     [
-      reason: [type: {:enum, :open, [:max_output_tokens, :max_messages, :content_filter, :steered]}]
+      reason: [
+        type:
+          {:enum, :open, [:max_output_tokens, :max_messages, :content_filter, :steered, :reasoning_deadline_exceeded]}
+      ]
     ]
   end
 

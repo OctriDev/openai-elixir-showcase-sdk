@@ -13,7 +13,7 @@ defmodule OctridevOpenai.Models.EasyInputMessage do
 
     * `:role` - The role of the message input. One of `user`, `assistant`, `system`, or
       `developer`.
-    * `:content` - Text, image, or audio input to the model, used to generate a response.
+    * `:content` - Text, image, or file input to the model, used to generate a response.
       Can also contain previous assistant responses.
     * `:phase`
     * `:type` - The type of the message input. Always `message`.

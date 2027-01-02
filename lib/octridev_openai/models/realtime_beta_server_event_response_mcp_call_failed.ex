@@ -17,13 +17,13 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallFailed do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.mcp_call.failed" | String.t(),
+          type: :"response.mcp_call.failed",
           output_index: integer(),
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :output_index, :item_id]
-  defstruct [:event_id, :type, :output_index, :item_id]
+  @enforce_keys [:event_id, :output_index, :item_id]
+  defstruct [:event_id, :output_index, :item_id, type: :"response.mcp_call.failed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseMCPCallFailed do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.mcp_call.failed"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.mcp_call.failed"]},
+        default: :"response.mcp_call.failed",
+        required: true
+      ],
       output_index: [type: :integer, required: true],
       item_id: [type: :string, required: true]
     ]

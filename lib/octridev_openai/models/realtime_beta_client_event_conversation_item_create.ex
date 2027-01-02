@@ -29,13 +29,13 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventConversationItemCreate do
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"conversation.item.create" | String.t(),
+          type: :"conversation.item.create",
           previous_item_id: String.t() | nil,
           item: RealtimeConversationItem.t()
         }
 
-  @enforce_keys [:type, :item]
-  defstruct [:event_id, :type, :previous_item_id, :item]
+  @enforce_keys [:item]
+  defstruct [:event_id, :previous_item_id, :item, type: :"conversation.item.create"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -44,7 +44,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventConversationItemCreate do
   defp fields do
     [
       event_id: [type: :string, max_length: 512],
-      type: [type: {:enum, :open, [:"conversation.item.create"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.create"]},
+        default: :"conversation.item.create",
+        required: true
+      ],
       previous_item_id: [type: :string],
       item: [type: RealtimeConversationItem, required: true]
     ]

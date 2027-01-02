@@ -10,9 +10,9 @@ defmodule OctridevOpenai.Models.CreateSessionInputParam do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.InputMessageParam
+  alias OctridevOpenai.Models.CreateSessionItemParam
 
-  @type t :: String.t() | [InputMessageParam.t()] | term()
+  @type t :: String.t() | [CreateSessionItemParam.t()] | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.CreateSessionInputParam do
     {:union,
      [
        {:constrained, :string, [min_length: 1, max_length: 1_048_576]},
-       {:constrained, {:list, InputMessageParam}, [max_items: 16_384]}
+       {:constrained, {:list, CreateSessionItemParam}, [max_items: 16_384]}
      ], []}
   end
 end

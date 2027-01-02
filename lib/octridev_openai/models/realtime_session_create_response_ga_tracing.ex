@@ -18,11 +18,11 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGATracing do
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RealtimeSessionCreateResponseGATracing.TracingConfiguration
 
-  @type t :: :auto | String.t() | TracingConfiguration.t() | term()
+  @type t :: :auto | TracingConfiguration.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [{:enum, :open, [:auto]}, TracingConfiguration], []}
+    {:union, [{:enum, :strict, [:auto]}, TracingConfiguration], []}
   end
 end

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaFunctionToolCallResource do
   @moduledoc """
-  The beta function tool call resource object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.

@@ -23,8 +23,10 @@ defmodule OctridevOpenai.Conversations do
   @type create_items_options :: [include: [IncludeEnum.t()], request_options: Client.request_options()]
 
   @doc """
-  Adds items to a conversation. Supply up to 20 items in `items`; a compaction
-  trigger, if included, must be the final item in the request.
+  Creates items in a conversation, including messages and other supported
+  conversation item types. Supply the items in `items`, and use `include` to
+  request supported additional output data. You can add up to 20 items in one
+  request.
 
   Create items in a conversation with the given ID.
 
@@ -88,9 +90,9 @@ defmodule OctridevOpenai.Conversations do
         ]
 
   @doc """
-  Lists the items in a conversation. Use `after` to continue from an item ID,
-  `limit` to control the number of results, and `order` to choose the direction
-  of the results.
+  Lists items in a conversation. Use `order` to choose the item order and
+  `include` to request supported additional output data. Use `after` with an
+  item ID to continue listing from a previous result.
 
   List all items for a conversation with the given ID.
 
@@ -171,8 +173,9 @@ defmodule OctridevOpenai.Conversations do
   @type get_item_options :: [include: [IncludeEnum.t()], request_options: Client.request_options()]
 
   @doc """
-  Retrieves a single item from a conversation. Use `conversation_id` and
-  `item_id` to identify the conversation and the item you want to inspect.
+  Retrieves one item from a conversation. Use `conversation_id` and `item_id` to
+  identify the item, and use `include` to request supported additional output
+  data. The response contains the requested conversation item.
 
   Get a single item from a conversation with the given IDs.
 
@@ -216,7 +219,8 @@ defmodule OctridevOpenai.Conversations do
 
   @doc """
   Deletes an item from a conversation. Use `conversation_id` and `item_id` to
-  identify the item to remove.
+  identify the conversation-item pair to remove. The response returns the
+  conversation object.
 
   Delete an item from a conversation with the given IDs.
 
@@ -251,9 +255,9 @@ defmodule OctridevOpenai.Conversations do
   end
 
   @doc """
-  Creates a conversation that can include metadata and initial context items.
-  Use `items` to seed the conversation with up to 20 items; metadata can store
-  additional key-value information.
+  Creates a conversation with optional initial context items, metadata, and a
+  safety identifier. Use `items` to seed the conversation with up to 20 items
+  and `safety_identifier` to provide a stable identifier for safety monitoring.
 
   Create a conversation.
 
@@ -265,9 +269,7 @@ defmodule OctridevOpenai.Conversations do
   ## Example
 
       {:ok, conversation_resource} =
-        OctridevOpenai.Conversations.create(client, %{
-          items: [%{"role" => "user", "content" => [%{"type" => "input_text", "text" => "text"}]}]
-        })
+        OctridevOpenai.Conversations.create(client, %{safety_identifier: "safety_identifier"})
   """
   @spec create(Client.t(), CreateConversationBody.t() | CreateConversationBody.params() | nil, Client.call_options()) ::
           {:ok, ConversationResource.t()} | {:error, Error.t()}
@@ -290,8 +292,9 @@ defmodule OctridevOpenai.Conversations do
   end
 
   @doc """
-  Retrieves a conversation by its identifier. Use `conversation_id` to get the
-  conversation's metadata and creation time.
+  Retrieves a conversation by its identifier. Use `conversation_id` to identify
+  the conversation you want to inspect, and use the returned metadata and
+  creation time to understand its current record.
 
   Get a conversation
 
@@ -353,9 +356,9 @@ defmodule OctridevOpenai.Conversations do
   end
 
   @doc """
-  Updates the metadata associated with a conversation. Supply the complete
-  `metadata` value to replace the conversation's existing metadata, or use
-  `null` to clear it.
+  Updates the metadata attached to a conversation. Send `metadata` to replace
+  the conversation's metadata with an object or clear it with null; you can omit
+  the request body when no update is needed.
 
   Update a conversation
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateCompletionResponse.ChoicesItem do
   @moduledoc """
-  The choices item object of the API.
-
   ## Fields
 
     * `:finish_reason` - The reason the model stopped generating tokens. This will be `stop` if

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateMessageRequest.AttachmentsItem do
   @moduledoc """
-  The attachments item object of the API.
-
   ## Fields
 
     * `:file_id` - The ID of the file to attach to the message.

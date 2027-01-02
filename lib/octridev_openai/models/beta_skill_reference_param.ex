@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaSkillReferenceParam do
   @moduledoc """
-  The beta skill reference param object of the API.
-
   ## Fields
 
     * `:type` - References a skill created with the /v1/skills endpoint.

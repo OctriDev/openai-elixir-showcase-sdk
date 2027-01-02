@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseTextDelta do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.output_text.delta" | String.t(),
+          type: :"response.output_text.delta",
           response_id: String.t(),
           item_id: String.t(),
           output_index: integer(),
@@ -28,8 +28,16 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseTextDelta do
           delta: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :delta]
-  defstruct [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :delta]
+  @enforce_keys [:event_id, :response_id, :item_id, :output_index, :content_index, :delta]
+  defstruct [
+    :event_id,
+    :response_id,
+    :item_id,
+    :output_index,
+    :content_index,
+    :delta,
+    type: :"response.output_text.delta"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +46,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseTextDelta do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.output_text.delta"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.output_text.delta"]},
+        default: :"response.output_text.delta",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],

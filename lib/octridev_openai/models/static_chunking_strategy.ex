@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.StaticChunkingStrategy do
   @moduledoc """
-  The static chunking strategy object of the API.
-
   ## Fields
 
     * `:max_chunk_size_tokens` - The maximum number of tokens in each chunk. The default value is `800`.

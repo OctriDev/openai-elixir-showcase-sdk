@@ -15,7 +15,7 @@ defmodule OctridevOpenai.Models.SpendAlertNotificationChannel do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :email | String.t(),
+          type: :email,
           recipients: [String.t()],
           subject_prefix: String.t() | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
@@ -23,14 +23,14 @@ defmodule OctridevOpenai.Models.SpendAlertNotificationChannel do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :email | String.t(),
+          optional(:type) => :email,
           required(:recipients) => [String.t()],
           optional(:subject_prefix) => String.t() | nil
         }
 
-  @enforce_keys [:type, :recipients]
+  @enforce_keys [:recipients]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :recipients, subject_prefix: :not_given, additional_properties: %{}]
+  defstruct [:recipients, type: :email, subject_prefix: :not_given, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +38,7 @@ defmodule OctridevOpenai.Models.SpendAlertNotificationChannel do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:email]}, required: true],
+      type: [type: {:enum, :strict, [:email]}, default: :email, required: true],
       recipients: [type: {:list, :string}, required: true],
       subject_prefix: [type: {:nullable, :string}]
     ]

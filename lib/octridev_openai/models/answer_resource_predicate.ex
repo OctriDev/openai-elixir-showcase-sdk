@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AnswerResourcePredicate do
   @moduledoc """
-  The answer resource predicate object of the API.
-
   ## Fields
 
     * `:type` - The type of the object. Always `predicate`.

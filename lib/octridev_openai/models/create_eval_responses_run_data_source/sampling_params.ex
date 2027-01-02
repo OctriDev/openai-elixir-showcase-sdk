@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource.SamplingParams do
   @moduledoc """
-  The sampling params object of the API.
-
   ## Fields
 
     * `:reasoning_effort`
@@ -38,7 +36,7 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource.SamplingParams 
   alias OctridevOpenai.Models.{ReasoningEffort, Tool}
 
   @type t :: %__MODULE__{
-          reasoning_effort: ReasoningEffort.t() | nil | :not_given,
+          reasoning_effort: ReasoningEffort.t() | nil,
           temperature: number() | nil,
           max_completion_tokens: integer() | nil,
           top_p: number() | nil,
@@ -48,26 +46,15 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource.SamplingParams 
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:reasoning_effort) => ReasoningEffort.t() | nil,
-          optional(:temperature) => number(),
-          optional(:max_completion_tokens) => integer(),
-          optional(:top_p) => number(),
-          optional(:seed) => integer(),
-          optional(:tools) => [Tool.t()],
-          optional(:text) => Text.t() | Text.params()
-        }
-
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :reasoning_effort,
     :temperature,
     :max_completion_tokens,
     :top_p,
     :seed,
     :tools,
     :text,
-    reasoning_effort: :not_given,
     additional_properties: %{}
   ]
 

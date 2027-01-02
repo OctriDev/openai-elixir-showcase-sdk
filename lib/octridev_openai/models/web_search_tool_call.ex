@@ -13,16 +13,18 @@ defmodule OctridevOpenai.Models.WebSearchToolCall do
     * `:type` - The type of the web search tool call. Always `web_search_call`.
     * `:status` - The status of the web search tool call.
     * `:action`
+    * `:results`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{WebSearchCallStatus, WebSearchToolCallAction}
+  alias OctridevOpenai.Models.{WebSearchCallStatus, WebSearchResult, WebSearchToolCallAction}
 
   @type t :: %__MODULE__{
           id: String.t(),
           type: :web_search_call,
           status: WebSearchCallStatus.t(),
           action: WebSearchToolCallAction.t() | nil,
+          results: [WebSearchResult.t()] | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -31,12 +33,13 @@ defmodule OctridevOpenai.Models.WebSearchToolCall do
           required(:id) => String.t(),
           optional(:type) => :web_search_call,
           required(:status) => WebSearchCallStatus.t(),
-          optional(:action) => WebSearchToolCallAction.t()
+          optional(:action) => WebSearchToolCallAction.t(),
+          optional(:results) => [WebSearchResult.t()] | nil
         }
 
   @enforce_keys [:id, :status]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :status, :action, type: :web_search_call, additional_properties: %{}]
+  defstruct [:id, :status, :action, type: :web_search_call, results: :not_given, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -47,7 +50,8 @@ defmodule OctridevOpenai.Models.WebSearchToolCall do
       id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:web_search_call]}, default: :web_search_call, required: true],
       status: [type: WebSearchCallStatus, required: true],
-      action: [type: WebSearchToolCallAction]
+      action: [type: WebSearchToolCallAction],
+      results: [type: {:nullable, {:list, WebSearchResult}}]
     ]
   end
 

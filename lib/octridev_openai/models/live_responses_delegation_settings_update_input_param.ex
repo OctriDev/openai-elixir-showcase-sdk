@@ -33,40 +33,26 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationSettingsUpdateInputParam 
 
   @type t :: %__MODULE__{
           model: String.t() | nil,
-          instructions: String.t() | nil | :not_given,
-          max_output_tokens: integer() | nil | :not_given,
-          service_tier: LiveResponsesServiceTier.t() | nil | :not_given,
-          reasoning: LiveDelegationReasoningInputParam.t() | nil | :not_given,
-          text: LiveDelegationTextInputParam.t() | nil | :not_given,
+          instructions: String.t() | nil,
+          max_output_tokens: integer() | nil,
+          service_tier: LiveResponsesServiceTier.t() | nil,
+          reasoning: LiveDelegationReasoningInputParam.t() | nil,
+          text: LiveDelegationTextInputParam.t() | nil,
           tools: [LiveResponsesDelegationSettingsUpdateInputParamToolsItem.t()] | nil,
           tool_choice: LiveResponsesDelegationSettingsUpdateInputParamToolChoice.t() | nil,
-          parallel_tool_calls: boolean() | nil | :not_given
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:model) => String.t(),
-          optional(:instructions) => String.t() | nil,
-          optional(:max_output_tokens) => integer() | nil,
-          optional(:service_tier) => LiveResponsesServiceTier.t() | nil,
-          optional(:reasoning) =>
-            LiveDelegationReasoningInputParam.t() | LiveDelegationReasoningInputParam.params() | nil,
-          optional(:text) => LiveDelegationTextInputParam.t() | LiveDelegationTextInputParam.params() | nil,
-          optional(:tools) => [LiveResponsesDelegationSettingsUpdateInputParamToolsItem.t()],
-          optional(:tool_choice) => LiveResponsesDelegationSettingsUpdateInputParamToolChoice.t(),
-          optional(:parallel_tool_calls) => boolean() | nil
+          parallel_tool_calls: boolean() | nil
         }
 
   defstruct [
     :model,
+    :instructions,
+    :max_output_tokens,
+    :service_tier,
+    :reasoning,
+    :text,
     :tools,
     :tool_choice,
-    instructions: :not_given,
-    max_output_tokens: :not_given,
-    service_tier: :not_given,
-    reasoning: :not_given,
-    text: :not_given,
-    parallel_tool_calls: :not_given
+    :parallel_tool_calls
   ]
 
   @doc false

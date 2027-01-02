@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaComputerToolCallOutputResource do
   @moduledoc """
-  The beta computer tool call output resource object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.

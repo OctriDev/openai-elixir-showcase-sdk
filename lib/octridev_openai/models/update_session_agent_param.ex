@@ -3,19 +3,23 @@
 
 defmodule OctridevOpenai.Models.UpdateSessionAgentParam do
   @moduledoc """
-  Model settings that can change after session creation.
+  Agent settings that can change after session creation.
 
   ## Fields
 
+    * `:tools` - Replaces the session tools. Functions and MCP servers change on the next
+      model call. Built-in tools change by the next turn. Omit to keep the
+      current tools, or pass null or an empty array to clear them.
     * `:model` - The model for subsequent turns. Omit to keep the current model.
     * `:reasoning` - Reasoning settings to update. Omit to keep the current effort.
     * `:service_tier` - Omit to keep the current tier. Null resets it to auto.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{ServiceTierParam, UpdateSessionReasoningParam}
+  alias OctridevOpenai.Models.{AgentToolConfigParam, ServiceTierParam, UpdateSessionReasoningParam}
 
   @type t :: %__MODULE__{
+          tools: [AgentToolConfigParam.t()] | nil | :not_given,
           model: String.t() | nil,
           reasoning: UpdateSessionReasoningParam.t() | nil,
           service_tier: ServiceTierParam.t() | nil | :not_given
@@ -23,12 +27,13 @@ defmodule OctridevOpenai.Models.UpdateSessionAgentParam do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:tools) => [AgentToolConfigParam.t()] | nil,
           optional(:model) => String.t(),
           optional(:reasoning) => UpdateSessionReasoningParam.t() | UpdateSessionReasoningParam.params(),
           optional(:service_tier) => ServiceTierParam.t() | nil
         }
 
-  defstruct [:model, :reasoning, service_tier: :not_given]
+  defstruct [:model, :reasoning, tools: :not_given, service_tier: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,6 +41,7 @@ defmodule OctridevOpenai.Models.UpdateSessionAgentParam do
 
   defp fields do
     [
+      tools: [type: {:nullable, {:list, AgentToolConfigParam}}, max_items: 16_384],
       model: [type: :string, max_length: 1_048_576],
       reasoning: [type: UpdateSessionReasoningParam],
       service_tier: [type: {:nullable, ServiceTierParam}]

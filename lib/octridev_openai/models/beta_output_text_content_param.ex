@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaOutputTextContentParam do
   @moduledoc """
-  The beta output text content param object of the API.
-
   ## Fields
 
     * `:type` - The content type. Always `output_text`.
@@ -16,7 +14,7 @@ defmodule OctridevOpenai.Models.BetaOutputTextContentParam do
   alias OctridevOpenai.Models.BetaOutputTextContentParamAnnotationsItem
 
   @type t :: %__MODULE__{
-          type: :output_text | String.t(),
+          type: :output_text,
           text: String.t(),
           annotations: [BetaOutputTextContentParamAnnotationsItem.t()] | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -24,14 +22,14 @@ defmodule OctridevOpenai.Models.BetaOutputTextContentParam do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :output_text | String.t(),
+          optional(:type) => :output_text,
           required(:text) => String.t(),
           optional(:annotations) => [BetaOutputTextContentParamAnnotationsItem.t()]
         }
 
-  @enforce_keys [:type, :text]
+  @enforce_keys [:text]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :text, :annotations, additional_properties: %{}]
+  defstruct [:text, :annotations, type: :output_text, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +37,7 @@ defmodule OctridevOpenai.Models.BetaOutputTextContentParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:output_text]}, required: true],
+      type: [type: {:enum, :strict, [:output_text]}, default: :output_text, required: true],
       text: [type: :string, required: true, max_length: 10_485_760],
       annotations: [type: {:list, BetaOutputTextContentParamAnnotationsItem}]
     ]

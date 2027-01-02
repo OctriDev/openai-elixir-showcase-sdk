@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ToolSearchOutput do
   @moduledoc """
-  The tool search output object of the API.
-
   ## Fields
 
     * `:type` - The type of the item. Always `tool_search_output`.
@@ -17,14 +15,14 @@ defmodule OctridevOpenai.Models.ToolSearchOutput do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{FunctionCallOutputStatusEnum, Tool, ToolSearchExecutionType}
+  alias OctridevOpenai.Models.{FunctionCallOutputStatusEnum, ReplayTool, ToolSearchExecutionType}
 
   @type t :: %__MODULE__{
           type: :tool_search_output,
           id: String.t(),
           call_id: String.t() | nil,
           execution: ToolSearchExecutionType.t(),
-          tools: [Tool.t()],
+          tools: [ReplayTool.t()],
           status: FunctionCallOutputStatusEnum.t(),
           created_by: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
@@ -53,7 +51,7 @@ defmodule OctridevOpenai.Models.ToolSearchOutput do
       id: [type: :string, required: true],
       call_id: [type: {:nullable, :string}, required: true],
       execution: [type: ToolSearchExecutionType, required: true],
-      tools: [type: {:list, Tool}, required: true],
+      tools: [type: {:list, ReplayTool}, required: true],
       status: [type: FunctionCallOutputStatusEnum, required: true],
       created_by: [type: :string]
     ]

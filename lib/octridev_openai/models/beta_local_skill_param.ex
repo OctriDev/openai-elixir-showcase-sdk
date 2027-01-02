@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaLocalSkillParam do
   @moduledoc """
-  The beta local skill param object of the API.
-
   ## Fields
 
     * `:name` - The name of the skill.

@@ -2,34 +2,24 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionTriggerInputParam do
-  @moduledoc """
-  The live decision trigger input param object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:event_type`
-    * `:decisions`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.LiveDecisionQuestionsInputParam
 
   @type t :: %__MODULE__{
-          type: :decisions | String.t(),
+          type: :decisions,
           event_type: :"session.input_transcript.delta" | :"session.output_transcript.delta" | String.t(),
           decisions: LiveDecisionQuestionsInputParam.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :decisions | String.t(),
+          optional(:type) => :decisions,
           required(:event_type) => :"session.input_transcript.delta" | :"session.output_transcript.delta" | String.t(),
           required(:decisions) => LiveDecisionQuestionsInputParam.t() | LiveDecisionQuestionsInputParam.params()
         }
 
-  @enforce_keys [:type, :event_type, :decisions]
-  defstruct [:type, :event_type, :decisions]
+  @enforce_keys [:event_type, :decisions]
+  defstruct [:event_type, :decisions, type: :decisions]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +27,7 @@ defmodule OctridevOpenai.Models.LiveDecisionTriggerInputParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:decisions]}, required: true],
+      type: [type: {:enum, :strict, [:decisions]}, default: :decisions, required: true],
       event_type: [
         type: {:enum, :open, [:"session.input_transcript.delta", :"session.output_transcript.delta"]},
         required: true

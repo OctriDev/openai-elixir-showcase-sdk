@@ -18,7 +18,7 @@ defmodule OctridevOpenai.Models.VoiceConsentResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"audio.voice_consent" | String.t(),
+          object: :"audio.voice_consent",
           id: String.t(),
           name: String.t(),
           language: String.t(),
@@ -26,9 +26,9 @@ defmodule OctridevOpenai.Models.VoiceConsentResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :language, :created_at]
+  @enforce_keys [:id, :name, :language, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :language, :created_at, additional_properties: %{}]
+  defstruct [:id, :name, :language, :created_at, object: :"audio.voice_consent", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +36,7 @@ defmodule OctridevOpenai.Models.VoiceConsentResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"audio.voice_consent"]}, required: true],
+      object: [type: {:enum, :strict, [:"audio.voice_consent"]}, default: :"audio.voice_consent", required: true],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       language: [type: :string, required: true],

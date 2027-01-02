@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.CreateTranslationResponseJson do
-  @moduledoc """
-  The create translation response json object of the API.
-
-  ## Fields
-
-    * `:text`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

@@ -35,26 +35,33 @@ defmodule OctridevOpenai.Internal.StreamBody do
     |> server_sent_events()
     |> Stream.take_while(&(&1.data != @end_of_stream))
     |> Stream.map(fn event ->
-      if event.name == "error", do: check_error(event.data, item, response)
+      check_error(event, item, response)
       %{event | data: decode(event.data, item)}
     end)
   end
 
-  # An event called `error` ends the stream, unless the API declares it. What
+  # An event called `error` ends the stream, unless the API declares it, and so
+  # does an object with an `error` in it, unless an item has such a field. What
   # came before it would otherwise look like the whole answer.
-  defp check_error(data, {:json, type}, response), do: check_error(data, {:json, type, []}, response)
+  defp check_error(event, {:json, type}, response), do: check_error(event, {:json, type, []}, response)
 
-  defp check_error(data, {:json, type, path}, response) do
-    document =
-      case Jason.decode(data) do
-        {:ok, document} -> document
-        {:error, _reason} -> data
-      end
+  defp check_error(event, {:json, type, path}, response) do
+    if event.name == "error" or String.contains?(event.data, ~s("error")) do
+      document =
+        case Jason.decode(event.data) do
+          {:ok, document} -> document
+          {:error, _reason} -> event.data
+        end
 
-    if !Decoder.known?(dig(document, path), type), do: raise(APIError.in_stream(document, response))
+      if error?(event.name, document, type, path), do: raise(APIError.in_stream(document, response))
+    end
   end
 
-  defp check_error(_data, :text, _response), do: :ok
+  defp check_error(_event, :text, _response), do: :ok
+
+  defp error?("error", document, type, path), do: !Decoder.known?(dig(document, path), type)
+  defp error?(_name, %{"error" => %{}}, type, _path), do: !Decoder.field?(type, "error")
+  defp error?(_name, _document, _type, _path), do: false
 
   # A line ends at LF, CRLF or a lone CR, and a chunk can end inside of either.
   defp lines(chunks) do

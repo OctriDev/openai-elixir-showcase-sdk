@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaContextManagementParam do
   @moduledoc """
-  The beta context management param object of the API.
-
   ## Fields
 
     * `:type` - The context management entry type. Currently only 'compaction' is

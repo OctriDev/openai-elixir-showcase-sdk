@@ -36,10 +36,9 @@ defmodule OctridevOpenai.VectorStores do
         ]
 
   @doc """
-  Lists vector stores, which are collections of processed files that you can use
-  with the `file_search` tool. Use the cursor parameters to move forward or
-  backward through the results, and set `order` to control sorting by creation
-  time.
+  Lists vector stores, which are collections of processed files available to the
+  `file_search` tool. Use `after` or `before` to navigate the list and `limit`
+  and `order` to control the page size and sort direction.
 
   Returns a list of vector stores.
 
@@ -100,9 +99,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Creates a vector store to collect processed files for use with the
-  `file_search` tool. Supply `file_ids` to add files at creation, and optionally
-  set a name, description, expiration policy, chunking strategy, or metadata.
+  Creates a vector store for processed files that can be used by the
+  `file_search` tool. Supply `file_ids` to add files during creation, and use
+  `name`, `description`, `metadata`, or `expires_after` to configure the store.
+  The response includes the new vector store and its processing status.
 
   Create a vector store.
 
@@ -137,8 +137,8 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Retrieves a vector store by its ID. Use this operation to inspect the store's
-  status, file counts, usage, expiration details, and metadata.
+  Retrieves a vector store by its ID. Use the `vector_store_id` path parameter
+  to identify the store whose status, file counts, and other details you need.
 
   Retrieves a vector store.
 
@@ -169,9 +169,9 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Updates a vector store's name, expiration policy, or metadata. Provide only
-  the properties you want to change; omitted properties are not part of the
-  update.
+  Updates a vector store's name, metadata, or expiration policy. Send only the
+  properties you want to change, and use `vector_store_id` to select the store.
+  The response contains the updated vector store object.
 
   Modifies a vector store.
 
@@ -216,8 +216,8 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Deletes a vector store. Use this operation when you no longer need the store
-  or its associated collection of processed files.
+  Deletes a vector store. Use the `vector_store_id` path parameter to identify
+  the store to remove. The response confirms whether the store was deleted.
 
   Delete a vector store.
 
@@ -249,10 +249,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Creates a batch to attach files to a vector store for processing. Provide
-  `file_ids` or `files`, and optionally set a shared chunking strategy or shared
-  attributes when using `file_ids`. Use per-file settings in `files` when
-  different files need different attributes or chunking strategies.
+  Creates a file batch to attach files to a vector store. Provide either
+  `file_ids` for a shared batch configuration or `files` to set attributes or
+  chunking options for individual files. The response includes the batch status
+  and file counts so you can track processing.
 
   Create a vector store file batch.
 
@@ -305,8 +305,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Retrieves a file batch associated with a vector store. Use the batch status
-  and file counts to check the progress and outcome of file processing.
+  Retrieves a file batch belonging to a vector store. Provide both
+  `vector_store_id` and `batch_id` to identify the batch and its parent store.
+  The response includes the batch status and counts for files in each processing
+  state.
 
   Retrieves a vector store file batch.
 
@@ -341,9 +343,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Attempts to stop processing files in a vector store file batch as soon as
-  possible. Check the returned batch status to see whether processing has been
-  cancelled.
+  Cancels processing of a file batch in a vector store as soon as possible.
+  Identify the batch with `vector_store_id` and `batch_id`. The response returns
+  the batch's current status and file counts; cancellation is an attempt to stop
+  processing, not a guarantee that processing has not already finished.
 
   Cancel a vector store file batch. This attempts to cancel the processing of
   files in this batch as soon as possible.
@@ -389,9 +392,9 @@ defmodule OctridevOpenai.VectorStores do
         ]
 
   @doc """
-  Lists the files in a vector store file batch. Use `filter` to limit results by
-  processing status and the cursor parameters to navigate through the batch's
-  files.
+  Lists files attached to a specific vector store file batch. Use `filter` to
+  narrow results by file status and `after` or `before` to navigate the list;
+  results are ordered by creation time.
 
   Returns a list of vector store files in a batch.
 
@@ -479,9 +482,9 @@ defmodule OctridevOpenai.VectorStores do
         ]
 
   @doc """
-  Lists files attached to a vector store, with pagination and an optional status
-  filter. Use `after` or `before` to navigate the list, and `filter` to select
-  files by processing status.
+  Lists files attached to a specific vector store. Use `filter` to narrow
+  results by file status and `after` or `before` to navigate the list; results
+  are ordered by creation time.
 
   Returns a list of vector store files.
 
@@ -553,10 +556,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Creates an attachment between a file and a vector store. Supply the file's
-  `file_id` and optionally configure `chunking_strategy` or attach `attributes`;
-  use file batches for multi-file ingestion. The response includes the attached
-  file's processing status.
+  Creates a vector store file by attaching an existing File to a vector store.
+  Supply `file_id` and optionally configure `attributes` or a
+  `chunking_strategy`. The response includes the file's processing status; a
+  `completed` status indicates that the file is ready for use.
 
   Create a vector store file by attaching a
   [File](https://developers.openai.com/api/reference/resources/files) to a
@@ -610,9 +613,9 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Retrieves a file attachment and its processing details from a vector store.
-  Use `vector_store_id` and `file_id` to identify the attachment whose status
-  and configuration you need.
+  Retrieves a file association from a vector store. Use the returned status to
+  check whether file processing is complete; a `completed` status means the file
+  is ready for use.
 
   Retrieves a vector store file.
 
@@ -647,9 +650,9 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Deletes a file attachment from a vector store without deleting the underlying
-  file. Use the file deletion operation separately if you also need to delete
-  the file itself.
+  Removes a file association from a vector store without deleting the underlying
+  File. Use this operation to detach a file while keeping it available through
+  the Files API. To delete the File itself, use the file deletion operation.
 
   Delete a vector store file. This will remove the file from the vector store
   but the file itself will not be deleted. To delete the file, use the [delete
@@ -693,8 +696,9 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Updates the attributes attached to a file in a vector store. Supply
-  `attributes` to replace the file's attribute set, or use `null` to clear it.
+  Updates the attributes of a file attached to a vector store. Send `attributes`
+  as a key-value object or null to specify the new attribute value. The response
+  returns the updated vector store file object.
 
   Update attributes on a vector store file.
 
@@ -752,9 +756,9 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Retrieves parsed content from a file attached to a vector store. Use
-  `vector_store_id` and `file_id` to identify the file, then follow `next_page`
-  when `has_more` indicates that additional content pages are available.
+  Retrieves the parsed content of a file attached to a vector store. Use the
+  `next_page` value to request subsequent content pages when `has_more` is true.
+  The file content must be ready before you retrieve it.
 
   Retrieve the parsed contents of a vector store file.
 
@@ -790,10 +794,10 @@ defmodule OctridevOpenai.VectorStores do
   end
 
   @doc """
-  Searches a vector store for relevant file chunks using one or more queries and
-  optional file-attribute filters. Set `max_num_results` to control the result
-  count and `ranking_options` to configure ranking; use `next_page` to continue
-  when more results are available.
+  Searches a vector store for relevant file-content chunks using a text query
+  and optional file-attribute filters. Supply `query` as a string or a non-empty
+  array of strings, and use `max_num_results` or `ranking_options` to adjust the
+  results.
 
   Search a vector store for relevant chunks based on a query and file attributes
   filter.

@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunCancelling do
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) moves to a
   `cancelling` status.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

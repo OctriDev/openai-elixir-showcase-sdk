@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeTranslationSessionUpdateRequest.Audio.Output do
   @moduledoc """
-  The output object of the API.
-
   ## Fields
 
     * `:language` - Target language for translated output audio and transcript deltas.

@@ -3,12 +3,11 @@
 
 defmodule OctridevOpenai.Models.CreateFineTuningJobRequest do
   @moduledoc """
-  The create fine tuning job request object of the API.
-
   ## Fields
 
-    * `:model` - The name of the model to fine-tune. You can select one of the [supported
-      models](https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods).
+    * `:model` - The base model of a historical or restricted-access fine-tuning job.
+      Self-serve training ended on December 15, 2026. See the [fine-tuning
+      timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
     * `:training_file` - The ID of an uploaded file that contains training data. See [upload
       file](https://developers.openai.com/api/reference/resources/files/methods/create)
       for how to upload a file. Your dataset must be formatted as a JSONL
@@ -27,7 +26,8 @@ defmodule OctridevOpenai.Models.CreateFineTuningJobRequest do
       the `method` parameter.
     * `:suffix` - A string of up to 64 characters that will be added to your fine-tuned
       model name. For example, a `suffix` of "custom-model-name" would produce
-      a model name like `ft:gpt-4o-mini:openai:custom-model-name:7p4lURel`.
+      a model name like
+      `ft:gpt-4.1-mini-2025-04-14:openai:custom-model-name:7p4lURel`.
     * `:validation_file` - The ID of an uploaded file that contains validation data. If you provide
       this file, the data is used to generate validation metrics periodically
       during fine-tuning. These metrics can be viewed in the fine-tuning

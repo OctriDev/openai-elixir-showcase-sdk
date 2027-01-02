@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeConversationItemMessageSystem.ContentItem do
   @moduledoc """
-  The content item object of the API.
-
   ## Fields
 
     * `:type` - The content type. Always `input_text` for system messages.
@@ -14,11 +12,11 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemMessageSystem.ContentIte
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :input_text | String.t() | nil,
+          type: :input_text | nil,
           text: String.t() | nil
         }
 
-  defstruct [:type, :text]
+  defstruct [:text, type: :input_text]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -26,7 +24,7 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemMessageSystem.ContentIte
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:input_text]}],
+      type: [type: {:enum, :strict, [:input_text]}, default: :input_text],
       text: [type: :string]
     ]
   end

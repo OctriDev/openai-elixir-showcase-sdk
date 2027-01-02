@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaCreateResponse do
   @moduledoc """
-  The beta create response object of the API.
-
   ## Fields
 
     * `:metadata`
@@ -23,24 +21,38 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
     * `:safety_identifier`
     * `:prompt_cache_key`
     * `:prompt_cache_retention` - Deprecated.
-    * `:prompt_cache_options`
     * `:previous_response_id`
-    * `:model` - Model ID used to generate the response, like `gpt-6-astra`. OpenAI
+    * `:model` - Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
-      compare available models.
+      compare available models. For
+      [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use
+      an explicit model ID approved for your project. Set
+      `access_programs.cyber` to match your approved access.
     * `:background`
     * `:max_tool_calls`
     * `:text`
     * `:tools`
     * `:tool_choice`
-    * `:prompt`
+    * `:prompt` - Deprecated. You can no longer use a saved prompt to create a response.
+      If the API returns HTTP 400 with `error.code` set to
+      `saved_prompts_deprecated` and `error.param` set to `prompt`, [move the
+      prompt into your
+      application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+      Remove `prompt`, fill in the template variables, and send `model` and
+      `input` explicitly. Preserve the message roles, instructions, tools, and
+      other settings.
+    * `:background_options` - Options for background execution on HTTP requests. The `2h` and `8h`
+      completion windows require `background: true`, Standard processing, and
+      `stream: false` or omitted.
     * `:access_programs`
+    * `:storage_routing`
+    * `:image`
+    * `:prompt_cache_options`
     * `:service_tier`
     * `:truncation` - Deprecated.
     * `:reasoning`
-    * `:input`
     * `:include` - Specify additional output data to include in the model response.
       Currently supported values are: - `web_search_call.action.sources`:
       Include the sources of the web search tool call. -
@@ -66,14 +78,17 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
     * `:context_management` - Context management configuration for this request.
     * `:max_output_tokens`
     * `:multi_agent`
+    * `:input`
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
     BetaAccessProgramsParam,
+    BetaBackgroundOptionsParam,
     BetaContextManagementParam,
     BetaConversationParam,
+    BetaImageOptionsParam,
     BetaIncludeEnum,
     BetaInputParam,
     BetaModelIdsResponses,
@@ -85,8 +100,9 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
     BetaResponseStreamOptions,
     BetaResponseTextParam,
     BetaServiceTierResponses,
-    BetaTool,
-    BetaToolChoiceParam
+    BetaStorageRoutingParam,
+    BetaToolChoiceParam,
+    BetaToolRequest
   }
 
   @type t :: %__MODULE__{
@@ -98,20 +114,22 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
           safety_identifier: String.t() | nil | :not_given,
           prompt_cache_key: String.t() | nil | :not_given,
           prompt_cache_retention: :in_memory | :"24h" | String.t() | nil | :not_given,
-          prompt_cache_options: BetaResponsePromptCacheOptionsParam.t() | nil,
           previous_response_id: String.t() | nil | :not_given,
           model: BetaModelIdsResponses.t() | nil,
           background: boolean() | nil | :not_given,
           max_tool_calls: integer() | nil | :not_given,
           text: BetaResponseTextParam.t() | nil,
-          tools: [BetaTool.t()] | nil,
+          tools: [BetaToolRequest.t()] | nil,
           tool_choice: BetaToolChoiceParam.t() | nil,
           prompt: BetaPrompt.t() | nil | :not_given,
+          background_options: BetaBackgroundOptionsParam.t() | nil,
           access_programs: BetaAccessProgramsParam.t() | nil,
+          storage_routing: BetaStorageRoutingParam.t() | nil | :not_given,
+          image: BetaImageOptionsParam.t() | nil,
+          prompt_cache_options: BetaResponsePromptCacheOptionsParam.t() | nil,
           service_tier: BetaServiceTierResponses.t() | nil | :not_given,
           truncation: :auto | :disabled | String.t() | nil | :not_given,
           reasoning: BetaReasoning.t() | nil | :not_given,
-          input: BetaInputParam.t() | nil,
           include: [BetaIncludeEnum.t()] | nil | :not_given,
           parallel_tool_calls: boolean() | nil | :not_given,
           store: boolean() | nil | :not_given,
@@ -122,7 +140,8 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
           conversation: BetaConversationParam.t() | nil | :not_given,
           context_management: [BetaContextManagementParam.t()] | nil | :not_given,
           max_output_tokens: integer() | nil | :not_given,
-          multi_agent: BetaMultiAgentParam.t() | nil | :not_given
+          multi_agent: BetaMultiAgentParam.t() | nil | :not_given,
+          input: BetaInputParam.t() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
@@ -135,21 +154,23 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
           optional(:safety_identifier) => String.t() | nil,
           optional(:prompt_cache_key) => String.t() | nil,
           optional(:prompt_cache_retention) => :in_memory | :"24h" | String.t() | nil,
-          optional(:prompt_cache_options) =>
-            BetaResponsePromptCacheOptionsParam.t() | BetaResponsePromptCacheOptionsParam.params(),
           optional(:previous_response_id) => String.t() | nil,
           optional(:model) => BetaModelIdsResponses.t(),
           optional(:background) => boolean() | nil,
           optional(:max_tool_calls) => integer() | nil,
           optional(:text) => BetaResponseTextParam.t() | BetaResponseTextParam.params(),
-          optional(:tools) => [BetaTool.t()],
+          optional(:tools) => [BetaToolRequest.t()],
           optional(:tool_choice) => BetaToolChoiceParam.t(),
           optional(:prompt) => BetaPrompt.t() | BetaPrompt.params() | nil,
+          optional(:background_options) => BetaBackgroundOptionsParam.t() | BetaBackgroundOptionsParam.params(),
           optional(:access_programs) => BetaAccessProgramsParam.t() | BetaAccessProgramsParam.params(),
+          optional(:storage_routing) => BetaStorageRoutingParam.t() | BetaStorageRoutingParam.params() | nil,
+          optional(:image) => BetaImageOptionsParam.t() | BetaImageOptionsParam.params(),
+          optional(:prompt_cache_options) =>
+            BetaResponsePromptCacheOptionsParam.t() | BetaResponsePromptCacheOptionsParam.params(),
           optional(:service_tier) => BetaServiceTierResponses.t() | nil,
           optional(:truncation) => :auto | :disabled | String.t() | nil,
           optional(:reasoning) => BetaReasoning.t() | BetaReasoning.params() | nil,
-          optional(:input) => BetaInputParam.t(),
           optional(:include) => [BetaIncludeEnum.t()] | nil,
           optional(:parallel_tool_calls) => boolean() | nil,
           optional(:store) => boolean() | nil,
@@ -160,17 +181,20 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
           optional(:conversation) => BetaConversationParam.t() | nil,
           optional(:context_management) => [BetaContextManagementParam.t() | BetaContextManagementParam.params()] | nil,
           optional(:max_output_tokens) => integer() | nil,
-          optional(:multi_agent) => BetaMultiAgentParam.t() | BetaMultiAgentParam.params() | nil
+          optional(:multi_agent) => BetaMultiAgentParam.t() | BetaMultiAgentParam.params() | nil,
+          optional(:input) => BetaInputParam.t()
         }
 
   defstruct [
     :top_logprobs,
-    :prompt_cache_options,
     :model,
     :text,
     :tools,
     :tool_choice,
+    :background_options,
     :access_programs,
+    :image,
+    :prompt_cache_options,
     :input,
     metadata: :not_given,
     temperature: :not_given,
@@ -183,6 +207,7 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
     background: :not_given,
     max_tool_calls: :not_given,
     prompt: :not_given,
+    storage_routing: :not_given,
     service_tier: :not_given,
     truncation: :not_given,
     reasoning: :not_given,
@@ -213,20 +238,22 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       prompt_cache_key: [type: {:nullable, :string}],
       prompt_cache_retention: [type: {:nullable, {:enum, :open, [:in_memory, :"24h"]}}],
-      prompt_cache_options: [type: BetaResponsePromptCacheOptionsParam],
       previous_response_id: [type: {:nullable, :string}],
       model: [type: BetaModelIdsResponses],
       background: [type: {:nullable, :boolean}],
       max_tool_calls: [type: {:nullable, :integer}],
       text: [type: BetaResponseTextParam],
-      tools: [type: {:list, BetaTool}],
+      tools: [type: {:list, BetaToolRequest}],
       tool_choice: [type: BetaToolChoiceParam],
       prompt: [type: {:nullable, BetaPrompt}],
+      background_options: [type: BetaBackgroundOptionsParam],
       access_programs: [type: BetaAccessProgramsParam],
+      storage_routing: [type: {:nullable, BetaStorageRoutingParam}],
+      image: [type: BetaImageOptionsParam],
+      prompt_cache_options: [type: BetaResponsePromptCacheOptionsParam],
       service_tier: [type: {:nullable, BetaServiceTierResponses}],
       truncation: [type: {:nullable, {:enum, :open, [:auto, :disabled]}}],
       reasoning: [type: {:nullable, BetaReasoning}],
-      input: [type: BetaInputParam],
       include: [type: {:nullable, {:list, BetaIncludeEnum}}],
       parallel_tool_calls: [type: {:nullable, :boolean}],
       store: [type: {:nullable, :boolean}],
@@ -237,7 +264,8 @@ defmodule OctridevOpenai.Models.BetaCreateResponse do
       conversation: [type: {:nullable, BetaConversationParam}],
       context_management: [type: {:nullable, {:list, BetaContextManagementParam}}, min_items: 1],
       max_output_tokens: [type: {:nullable, :integer}, min: 16],
-      multi_agent: [type: {:nullable, BetaMultiAgentParam}]
+      multi_agent: [type: {:nullable, BetaMultiAgentParam}],
+      input: [type: BetaInputParam]
     ]
   end
 

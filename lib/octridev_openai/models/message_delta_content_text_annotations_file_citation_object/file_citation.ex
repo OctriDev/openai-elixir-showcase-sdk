@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.MessageDeltaContentTextAnnotationsFileCitationObject.FileCitation do
   @moduledoc """
-  The file citation object of the API.
-
   ## Fields
 
     * `:file_id` - The ID of the specific File the citation is from.

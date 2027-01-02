@@ -22,15 +22,15 @@ defmodule OctridevOpenai.Models.LiveDataChannelConfigParam do
   alias OctridevOpenai.Models.LiveAllowedServerEventParam
 
   @type t :: %__MODULE__{
-          allowed_client_events: :all | String.t() | [String.t()] | term() | nil,
-          allowed_server_events: :all | String.t() | [LiveAllowedServerEventParam.t()] | term() | nil
+          allowed_client_events: :all | [String.t()] | term() | nil,
+          allowed_server_events: :all | [LiveAllowedServerEventParam.t()] | term() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:allowed_client_events) => :all | String.t() | [String.t()],
+          optional(:allowed_client_events) => :all | [String.t()],
           optional(:allowed_server_events) =>
-            :all | String.t() | [LiveAllowedServerEventParam.t() | LiveAllowedServerEventParam.params()]
+            :all | [LiveAllowedServerEventParam.t() | LiveAllowedServerEventParam.params()]
         }
 
   defstruct [:allowed_client_events, :allowed_server_events]
@@ -45,7 +45,7 @@ defmodule OctridevOpenai.Models.LiveDataChannelConfigParam do
         type:
           {:union,
            [
-             {:enum, :open, [:all]},
+             {:enum, :strict, [:all]},
              {:constrained,
               {:list,
                {:constrained, :string,
@@ -55,7 +55,8 @@ defmodule OctridevOpenai.Models.LiveDataChannelConfigParam do
       ],
       allowed_server_events: [
         type:
-          {:union, [{:enum, :open, [:all]}, {:constrained, {:list, LiveAllowedServerEventParam}, [max_items: 256]}], []}
+          {:union, [{:enum, :strict, [:all]}, {:constrained, {:list, LiveAllowedServerEventParam}, [max_items: 256]}],
+           []}
       ]
     ]
   end

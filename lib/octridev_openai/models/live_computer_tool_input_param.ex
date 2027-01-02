@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveComputerToolInputParam do
-  @moduledoc """
-  The live computer tool input param object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

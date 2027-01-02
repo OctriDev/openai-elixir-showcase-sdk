@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionsUsagePermissionErrorResponse do
-  @moduledoc """
-  The decisions usage permission error response object of the API.
-
-  ## Fields
-
-    * `:error`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.DecisionsUsagePermissionErrorResponseError
 

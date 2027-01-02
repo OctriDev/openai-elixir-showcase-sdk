@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.EvalRunOutputItem.Sample.OutputItem do
   @moduledoc """
-  The output item object of the API.
-
   ## Fields
 
     * `:role` - The role of the message (e.g. "system", "assistant", "user").

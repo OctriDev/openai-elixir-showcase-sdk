@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.InviteRequest do
   @moduledoc """
-  The invite request object of the API.
-
   ## Fields
 
     * `:email` - Send an email to this address

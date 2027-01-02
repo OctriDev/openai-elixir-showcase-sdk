@@ -2,20 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RunGraderResponse.Metadata do
-  @moduledoc """
-  The metadata object of the API.
-
-  ## Fields
-
-    * `:name`
-    * `:type`
-    * `:errors`
-    * `:execution_time`
-    * `:scores`
-    * `:token_usage`
-    * `:sampled_model_name`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RunGraderResponse.Metadata.{Errors, TokenUsage}
 

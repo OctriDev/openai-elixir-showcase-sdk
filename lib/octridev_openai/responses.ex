@@ -34,11 +34,10 @@ defmodule OctridevOpenai.Responses do
   }
 
   @doc """
-  Creates a model response from text, image, or file input and can produce text
-  or JSON output. Provide `input` and `model`, and configure `tools` and
-  `tool_choice` when you want the model to use custom code or built-in tools.
-  Set `background` to run the response asynchronously or `stream` to receive
-  generated events as they are produced.
+  Creates a model response from text, image, or other supported inputs.
+  Configure the request body to control the model, instructions, output format,
+  and tools, or provide inputs for the model to process. A response can be
+  returned as a JSON object or as server-sent events when streaming is used.
 
   Creates a model response. Provide
   [text](https://developers.openai.com/api/docs/guides/text) or
@@ -61,7 +60,10 @@ defmodule OctridevOpenai.Responses do
   ## Example
 
       {:ok, response} =
-        OctridevOpenai.Responses.create(client, %{safety_identifier: "safety-identifier-1234"})
+        OctridevOpenai.Responses.create(client, %{
+          model: "gpt-6.2-sol",
+          input: "Write a one-sentence bedtime story about a unicorn."
+        })
   """
   @spec create(Client.t(), CreateResponse.t() | CreateResponse.params(), Client.call_options()) ::
           {:ok, Models.Response.t()} | {:error, Error.t()}
@@ -83,11 +85,10 @@ defmodule OctridevOpenai.Responses do
   end
 
   @doc """
-  Creates a model response from text, image, or file input and can produce text
-  or JSON output. Provide `input` and `model`, and configure `tools` and
-  `tool_choice` when you want the model to use custom code or built-in tools.
-  Set `background` to run the response asynchronously or `stream` to receive
-  generated events as they are produced.
+  Creates a model response from text, image, or other supported inputs.
+  Configure the request body to control the model, instructions, output format,
+  and tools, or provide inputs for the model to process. A response can be
+  returned as a JSON object or as server-sent events when streaming is used.
 
   Creates a model response. Provide
   [text](https://developers.openai.com/api/docs/guides/text) or
@@ -110,7 +111,10 @@ defmodule OctridevOpenai.Responses do
   ## Example
 
       client
-      |> OctridevOpenai.Responses.create_stream!(%{safety_identifier: "safety-identifier-1234"})
+      |> OctridevOpenai.Responses.create_stream!(%{
+        model: "gpt-6.2-sol",
+        input: "Write a one-sentence bedtime story about a unicorn."
+      })
       |> Enum.each(&IO.inspect/1)
   """
   @spec create_stream!(Client.t(), CreateResponse.t() | CreateResponse.params(), Client.call_options()) ::
@@ -136,8 +140,9 @@ defmodule OctridevOpenai.Responses do
 
   @doc """
   Retrieves a model response by its identifier. Use `include` to request
-  additional response data, or set `stream` to receive server-sent events. When
-  streaming, use `starting_after` to resume from an event sequence number.
+  additional response fields, or set `stream` to receive the response data as
+  server-sent events. You can use `starting_after` to resume event streaming
+  from a sequence number.
 
   Retrieves a model response with the given ID.
 
@@ -194,8 +199,9 @@ defmodule OctridevOpenai.Responses do
 
   @doc """
   Retrieves a model response by its identifier. Use `include` to request
-  additional response data, or set `stream` to receive server-sent events. When
-  streaming, use `starting_after` to resume from an event sequence number.
+  additional response fields, or set `stream` to receive the response data as
+  server-sent events. You can use `starting_after` to resume event streaming
+  from a sequence number.
 
   Retrieves a model response with the given ID.
 
@@ -239,9 +245,9 @@ defmodule OctridevOpenai.Responses do
   end
 
   @doc """
-  Deletes a model response by its identifier. Use this operation when you no
-  longer need to retain the response. The successful result confirms deletion
-  and includes the response identifier.
+  Deletes a model response by its identifier. Use this operation to remove a
+  response you no longer need; provide the response identifier in the path. The
+  result confirms deletion and identifies the deleted response.
 
   Deletes a model response with the given ID.
 
@@ -274,8 +280,9 @@ defmodule OctridevOpenai.Responses do
 
   @doc """
   Cancels a model response that is running in the background. Use this operation
-  when you need to stop background generation before it completes. Only
-  responses created with `background` set to `true` can be cancelled.
+  only for responses created with the `background` parameter set to `true`. The
+  response object returned includes the response's current state after the
+  cancellation request.
 
   Cancels a model response with the given ID. Only responses created with the
   `background` parameter set to `true` can be cancelled. [Learn
@@ -318,10 +325,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Lists the input items used to generate a model response. Use `limit` to set
-  the page size and `order` to choose the item order. Use `after` with an item
-  identifier to continue through the results; check `has_more` to determine
-  whether additional items are available.
+  Lists the input items used to generate a model response. Use `after` to
+  continue from an item in a previous result and `order` to choose ascending or
+  descending order. The response includes item identifiers and a `has_more` flag
+  to indicate whether additional items are available.
 
   Returns a list of input items for a given response.
 
@@ -386,10 +393,9 @@ defmodule OctridevOpenai.Responses do
   end
 
   @doc """
-  Counts the input tokens for a response request. Provide the model and any
-  input or conversation context to count, and use `input_tokens` in the result
-  to inspect the count. Do not combine `previous_response_id` with
-  `conversation`.
+  Counts the input tokens for a Responses request without generating a response.
+  Supply the request fields you want included in the count, such as `input`,
+  `instructions`, `model`, and any `tools`.
 
   Returns input token counts of the request.
 
@@ -427,10 +433,9 @@ defmodule OctridevOpenai.Responses do
   end
 
   @doc """
-  Compacts conversation input and returns a compacted response object with
-  output items and token usage. Provide the required `model` and any input or
-  conversation context to compact. Do not combine `previous_response_id` with
-  `conversation`.
+  Compacts conversation input into a compacted response object. Provide the
+  required `model` and the input or previous response context to compact
+  long-running conversations.
 
   Compact a conversation. Returns a compacted response object.
 
@@ -447,7 +452,8 @@ defmodule OctridevOpenai.Responses do
 
   ## Example
 
-      {:ok, compact_resource} = OctridevOpenai.Responses.compact(client, %{model: "gpt-6-astra"})
+      {:ok, compact_resource} =
+        OctridevOpenai.Responses.compact(client, %{model: "gpt-6.3-astra"})
   """
   @spec compact(
           Client.t(),
@@ -482,10 +488,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Creates a model response from text, image, or file input, with optional tools
-  and output configuration. Use `input`, `model`, and `tools` to control what
-  the model processes and how it generates the response. Set `background` to
-  true if you need to cancel the response later.
+  Creates a model response from text, image, file, audio, or video input, and
+  can produce text or JSON output. Supply `input` and configure `model`,
+  `instructions`, or `tools` as needed to guide generation and tool use. The
+  response includes an identifier and output items.
 
   Creates a model response. Provide
   [text](https://developers.openai.com/api/docs/guides/text) or
@@ -513,7 +519,8 @@ defmodule OctridevOpenai.Responses do
 
       {:ok, beta} =
         OctridevOpenai.Responses.beta_create(client, %{
-          safety_identifier: "safety-identifier-1234"
+          model: "gpt-6.2-sol",
+          input: "Write a one-sentence bedtime story about a unicorn."
         })
   """
   @spec beta_create(Client.t(), BetaCreateResponse.t() | BetaCreateResponse.params(), beta_create_options()) ::
@@ -544,10 +551,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Creates a model response from text, image, or file input, with optional tools
-  and output configuration. Use `input`, `model`, and `tools` to control what
-  the model processes and how it generates the response. Set `background` to
-  true if you need to cancel the response later.
+  Creates a model response from text, image, file, audio, or video input, and
+  can produce text or JSON output. Supply `input` and configure `model`,
+  `instructions`, or `tools` as needed to guide generation and tool use. The
+  response includes an identifier and output items.
 
   Creates a model response. Provide
   [text](https://developers.openai.com/api/docs/guides/text) or
@@ -575,7 +582,8 @@ defmodule OctridevOpenai.Responses do
 
       client
       |> OctridevOpenai.Responses.beta_create_stream!(%{
-        safety_identifier: "safety-identifier-1234"
+        model: "gpt-6.2-sol",
+        input: "Write a one-sentence bedtime story about a unicorn."
       })
       |> Enum.each(&IO.inspect/1)
   """
@@ -606,10 +614,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Retrieves a model response by its identifier. Use `include` to request
-  additional response data, or set `stream` to receive response events as
-  server-sent events. Use `starting_after` to begin streaming after a particular
-  event sequence number.
+  Retrieves a model response by its response ID. Use `include` to request
+  additional supported output data, or set `stream` to receive response events
+  as server-sent events. The response can include the full response object or a
+  stream of events.
 
   Retrieves a model response with the given ID.
 
@@ -668,10 +676,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Retrieves a model response by its identifier. Use `include` to request
-  additional response data, or set `stream` to receive response events as
-  server-sent events. Use `starting_after` to begin streaming after a particular
-  event sequence number.
+  Retrieves a model response by its response ID. Use `include` to request
+  additional supported output data, or set `stream` to receive response events
+  as server-sent events. The response can include the full response object or a
+  stream of events.
 
   Retrieves a model response with the given ID.
 
@@ -724,9 +732,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Deletes a model response by its identifier. Use this operation when you no
-  longer need the response to remain available. The response identifies the
-  deleted object and indicates that deletion occurred.
+  Deletes a model response identified by its response ID. Use `response_id` to
+  select the response to delete and send the beta header only when you need to
+  enable its supported feature. The result confirms deletion and identifies the
+  deleted response.
 
   Deletes a model response with the given ID.
 
@@ -770,10 +779,9 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Cancels a background model response by its identifier. Use this operation only
-  for responses created with `background` set to true; responses created without
-  background processing cannot be cancelled. The response includes the model
-  response object and its current status.
+  Cancels a model response identified by its response ID. Use this operation
+  only for responses created with `background` set to true. The result contains
+  the response object after the cancellation request.
 
   Cancels a model response with the given ID. Only responses created with the
   `background` parameter set to `true` can be cancelled. [Learn
@@ -819,9 +827,9 @@ defmodule OctridevOpenai.Responses do
 
   @doc """
   Compacts a conversation and returns a compacted response object. Provide the
-  required `model` and conversation content through `input` or
-  `previous_response_id` to produce a compacted representation. Use the result
-  to manage the context window in a long-running conversation.
+  required `model` and, when needed, conversation input, instructions, or tool
+  settings to control the compaction request. Use the compacted output and token
+  usage to manage long-running conversation context.
 
   Compact a conversation. Returns a compacted response object.
 
@@ -844,7 +852,7 @@ defmodule OctridevOpenai.Responses do
   ## Example
 
       {:ok, beta_compact_resource} =
-        OctridevOpenai.Responses.beta_compact(client, %{model: "gpt-6-astra"})
+        OctridevOpenai.Responses.beta_compact(client, %{model: "gpt-6.3-astra"})
   """
   @spec beta_compact(
           Client.t(),
@@ -884,10 +892,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Lists the input items used to generate a model response. Use `limit` to
-  control the number of returned items and `order` to choose their sequence.
-  Pass `after` with an item ID from a previous page to continue through the
-  list.
+  Lists the input items used to generate a model response. Use `response_id` to
+  select the response, and use `after`, `limit`, and `order` to paginate and
+  arrange the items. The list response includes item data and pagination
+  identifiers.
 
   Returns a list of input items for a given response.
 
@@ -963,10 +971,10 @@ defmodule OctridevOpenai.Responses do
         ]
 
   @doc """
-  Counts the input tokens for a prospective model request. Supply the model and
-  any input, tool, text, reasoning, or conversation settings whose token
-  contribution you want counted. Use the returned count to assess the request's
-  input size before generating a response.
+  Counts the input tokens for a Responses request without generating a response.
+  Supply the request configuration you plan to use, including the `model` and
+  any relevant input, tools, or conversation context. The result contains the
+  input token count.
 
   Returns input token counts of the request.
 

@@ -24,14 +24,14 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemTruncated
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.truncated" | String.t(),
+          type: :"conversation.item.truncated",
           item_id: String.t(),
           content_index: integer(),
           audio_end_ms: integer()
         }
 
-  @enforce_keys [:event_id, :type, :item_id, :content_index, :audio_end_ms]
-  defstruct [:event_id, :type, :item_id, :content_index, :audio_end_ms]
+  @enforce_keys [:event_id, :item_id, :content_index, :audio_end_ms]
+  defstruct [:event_id, :item_id, :content_index, :audio_end_ms, type: :"conversation.item.truncated"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +40,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemTruncated
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.truncated"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.truncated"]},
+        default: :"conversation.item.truncated",
+        required: true
+      ],
       item_id: [type: :string, required: true],
       content_index: [type: :integer, required: true],
       audio_end_ms: [type: :integer, required: true]

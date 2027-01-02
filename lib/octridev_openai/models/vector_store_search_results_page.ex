@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreSearchResultsPage do
   @moduledoc """
-  The vector store search results page object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always `vector_store.search_results.page`
@@ -18,7 +16,7 @@ defmodule OctridevOpenai.Models.VectorStoreSearchResultsPage do
   alias OctridevOpenai.Models.VectorStoreSearchResultItem
 
   @type t :: %__MODULE__{
-          object: :"vector_store.search_results.page" | String.t(),
+          object: :"vector_store.search_results.page",
           search_query: [String.t()],
           data: [VectorStoreSearchResultItem.t()],
           has_more: boolean(),
@@ -26,9 +24,16 @@ defmodule OctridevOpenai.Models.VectorStoreSearchResultsPage do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :search_query, :data, :has_more, :next_page]
+  @enforce_keys [:search_query, :data, :has_more, :next_page]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :search_query, :data, :has_more, :next_page, additional_properties: %{}]
+  defstruct [
+    :search_query,
+    :data,
+    :has_more,
+    :next_page,
+    object: :"vector_store.search_results.page",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +41,11 @@ defmodule OctridevOpenai.Models.VectorStoreSearchResultsPage do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"vector_store.search_results.page"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"vector_store.search_results.page"]},
+        default: :"vector_store.search_results.page",
+        required: true
+      ],
       search_query: [type: {:list, :string}, required: true],
       data: [type: {:list, VectorStoreSearchResultItem}, required: true],
       has_more: [type: :boolean, required: true],

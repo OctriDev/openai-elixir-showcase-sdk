@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChoiceProbabilityResource do
-  @moduledoc """
-  The choice probability resource object of the API.
-
-  ## Fields
-
-    * `:value`
-    * `:probability`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ChoiceValueResource
 

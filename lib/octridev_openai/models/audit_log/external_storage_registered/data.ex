@@ -7,15 +7,15 @@ defmodule OctridevOpenai.Models.AuditLog.ExternalStorageRegistered.Data do
 
   ## Fields
 
-    * `:provider` - The external storage provider configuration.
+    * `:provider`
     * `:geography` - The OpenAI geography derived from the storage region.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.Provider
+  alias OctridevOpenai.Models.AuditLogExternalStorageRegisteredDataProvider
 
   @type t :: %__MODULE__{
-          provider: Provider.t() | nil,
+          provider: AuditLogExternalStorageRegisteredDataProvider.t() | nil,
           geography: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.AuditLog.ExternalStorageRegistered.Data do
 
   defp fields do
     [
-      provider: [type: Provider],
+      provider: [type: AuditLogExternalStorageRegisteredDataProvider],
       geography: [type: :string]
     ]
   end

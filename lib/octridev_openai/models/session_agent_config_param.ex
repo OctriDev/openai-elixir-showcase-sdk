@@ -4,11 +4,13 @@
 defmodule OctridevOpenai.Models.SessionAgentConfigParam do
   @moduledoc """
   Agent configuration for a session. Omitted fields inherit from `agent_id` when
-  supplied. Supplied objects and arrays replace the whole field; null resets
-  nullable fields.
+  supplied. Supplied objects and arrays replace the whole field, except
+  experimental settings, which merge by key. Null resets nullable fields.
 
   ## Fields
 
+    * `:experimental` - Experimental settings to merge by key. Omitted settings keep their
+      current values.
     * `:model` - The model to use for the agent. The requested model name is preserved.
     * `:reasoning` - Configuration for model reasoning. Omit to keep the current settings;
       pass `null` to reset to the model's default effort.
@@ -17,8 +19,9 @@ defmodule OctridevOpenai.Models.SessionAgentConfigParam do
     * `:instructions` - Additional instructions appended to the agent's default base
       instructions. Omit to leave unchanged.
     * `:multi_agent` - Configuration for creating and coordinating subagents.
+    * `:compaction` - Context compaction settings.
     * `:tools` - Tools available to the agent. Omit to inherit, or pass null to clear
-      them. The resolved tool list must fit within 3 MiB (3,145,728 bytes) of
+      them. The resolved tool list must fit within 8 MiB (8,388,608 bytes) of
       compact UTF-8 JSON.
   """
 
@@ -26,6 +29,8 @@ defmodule OctridevOpenai.Models.SessionAgentConfigParam do
 
   alias OctridevOpenai.Models.{
     AgentToolConfigParam,
+    CompactionParam,
+    ExperimentalConfigOverridesParam,
     MultiAgentConfigCurrentParam,
     ReasoningParam,
     ServiceTierParam,
@@ -33,33 +38,39 @@ defmodule OctridevOpenai.Models.SessionAgentConfigParam do
   }
 
   @type t :: %__MODULE__{
+          experimental: ExperimentalConfigOverridesParam.t() | nil,
           model: String.t() | nil,
           reasoning: ReasoningParam.t() | nil | :not_given,
           text: TextParam.t() | nil | :not_given,
           service_tier: ServiceTierParam.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
           multi_agent: MultiAgentConfigCurrentParam.t() | nil | :not_given,
+          compaction: CompactionParam.t() | nil | :not_given,
           tools: [AgentToolConfigParam.t()] | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:experimental) => ExperimentalConfigOverridesParam.t() | ExperimentalConfigOverridesParam.params(),
           optional(:model) => String.t(),
           optional(:reasoning) => ReasoningParam.t() | ReasoningParam.params() | nil,
           optional(:text) => TextParam.t() | TextParam.params() | nil,
           optional(:service_tier) => ServiceTierParam.t() | nil,
           optional(:instructions) => String.t() | nil,
           optional(:multi_agent) => MultiAgentConfigCurrentParam.t() | MultiAgentConfigCurrentParam.params() | nil,
+          optional(:compaction) => CompactionParam.t() | CompactionParam.params() | nil,
           optional(:tools) => [AgentToolConfigParam.t()] | nil
         }
 
   defstruct [
+    :experimental,
     :model,
     reasoning: :not_given,
     text: :not_given,
     service_tier: :not_given,
     instructions: :not_given,
     multi_agent: :not_given,
+    compaction: :not_given,
     tools: :not_given
   ]
 
@@ -69,12 +80,14 @@ defmodule OctridevOpenai.Models.SessionAgentConfigParam do
 
   defp fields do
     [
+      experimental: [type: ExperimentalConfigOverridesParam],
       model: [type: :string, max_length: 1_048_576],
       reasoning: [type: {:nullable, ReasoningParam}],
       text: [type: {:nullable, TextParam}],
       service_tier: [type: {:nullable, ServiceTierParam}],
       instructions: [type: {:nullable, :string}, max_length: 1_048_576],
       multi_agent: [type: {:nullable, MultiAgentConfigCurrentParam}],
+      compaction: [type: {:nullable, CompactionParam}],
       tools: [type: {:nullable, {:list, AgentToolConfigParam}}, max_items: 16_384]
     ]
   end

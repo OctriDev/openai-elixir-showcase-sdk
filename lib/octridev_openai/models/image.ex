@@ -10,6 +10,7 @@ defmodule OctridevOpenai.Models.Image do
     * `:b64_json` - The base64-encoded JSON of the generated image. Returned by default for
       GPT image models, or when `response_format` is set to `b64_json` for
       models that support that parameter.
+    * `:encrypted_edit_state`
     * `:url` - The URL of the generated image when `response_format` is set to `url`
       for models that support that parameter. Unsupported for GPT image
       models.
@@ -21,13 +22,14 @@ defmodule OctridevOpenai.Models.Image do
 
   @type t :: %__MODULE__{
           b64_json: String.t() | nil,
+          encrypted_edit_state: String.t() | nil,
           url: String.t() | nil,
           revised_prompt: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:b64_json, :url, :revised_prompt, additional_properties: %{}]
+  defstruct [:b64_json, :encrypted_edit_state, :url, :revised_prompt, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,6 +38,7 @@ defmodule OctridevOpenai.Models.Image do
   defp fields do
     [
       b64_json: [type: :string],
+      encrypted_edit_state: [type: :string],
       url: [type: :string, format: :uri],
       revised_prompt: [type: :string]
     ]

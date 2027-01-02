@@ -22,11 +22,10 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventInputAudioBufferCommit do
 
   @type t :: %__MODULE__{
           event_id: String.t() | nil,
-          type: :"input_audio_buffer.commit" | String.t()
+          type: :"input_audio_buffer.commit"
         }
 
-  @enforce_keys [:type]
-  defstruct [:event_id, :type]
+  defstruct [:event_id, type: :"input_audio_buffer.commit"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +34,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaClientEventInputAudioBufferCommit do
   defp fields do
     [
       event_id: [type: :string],
-      type: [type: {:enum, :open, [:"input_audio_buffer.commit"]}, required: true]
+      type: [
+        type: {:enum, :strict, [:"input_audio_buffer.commit"]},
+        default: :"input_audio_buffer.commit",
+        required: true
+      ]
     ]
   end
 

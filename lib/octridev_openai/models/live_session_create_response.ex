@@ -7,11 +7,6 @@ defmodule OctridevOpenai.Models.LiveSessionCreateResponse do
   Created with an SDP answer. Outbound SIP creation returns 201 Created after
   initialization, before the callee necessarily answers, without SDP or trunk
   credentials.
-
-  ## Fields
-
-    * `:session`
-    * `:transport`
   """
 
   alias OctridevOpenai.Internal.Codec

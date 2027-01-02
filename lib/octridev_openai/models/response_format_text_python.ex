@@ -15,11 +15,10 @@ defmodule OctridevOpenai.Models.ResponseFormatTextPython do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :python | String.t()
+          type: :python
         }
 
-  @enforce_keys [:type]
-  defstruct [:type]
+  defstruct type: :python
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -27,7 +26,7 @@ defmodule OctridevOpenai.Models.ResponseFormatTextPython do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:python]}, required: true]
+      type: [type: {:enum, :strict, [:python]}, default: :python, required: true]
     ]
   end
 

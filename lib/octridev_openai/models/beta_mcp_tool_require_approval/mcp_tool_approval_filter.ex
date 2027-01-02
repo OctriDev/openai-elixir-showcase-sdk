@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.BetaMCPToolRequireApproval.MCPToolApprovalFilter
   @moduledoc """
   Specify which of the MCP server's tools require approval. Can be `always`,
   `never`, or a filter object associated with tools that require approval.
-
-  ## Fields
-
-    * `:always`
-    * `:never`
   """
 
   alias OctridevOpenai.Internal.Codec

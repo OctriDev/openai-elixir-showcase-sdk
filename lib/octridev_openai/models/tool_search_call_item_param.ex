@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ToolSearchCallItemParam do
   @moduledoc """
-  The tool search call item param object of the API.
-
   ## Fields
 
     * `:id`

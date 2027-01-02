@@ -15,10 +15,13 @@ defmodule OctridevOpenai.Models.ItemResource do
     AdditionalTools,
     ApplyPatchToolCall,
     ApplyPatchToolCallOutput,
+    ClockCall,
+    ClockCallOutput,
     CodeInterpreterToolCall,
     CompactionBody,
     ComputerToolCall,
     ComputerToolCallOutputResource,
+    CurrentTimeReminder,
     CustomToolCallOutputResource,
     CustomToolCallResource,
     FileSearchToolCall,
@@ -28,8 +31,6 @@ defmodule OctridevOpenai.Models.ItemResource do
     FunctionToolCallResource,
     ImageGenToolCall,
     InputMessageResource,
-    LocalShellToolCall,
-    LocalShellToolCallOutput,
     MCPApprovalRequest,
     MCPApprovalResponseResource,
     MCPListTools,
@@ -37,10 +38,15 @@ defmodule OctridevOpenai.Models.ItemResource do
     OutputMessage,
     Program,
     ProgramOutput,
+    ReasoningDeadline,
     ReasoningItem,
     ResponseConfigurationUpdate,
     ToolSearchCall,
     ToolSearchOutput,
+    VideoMetadataCall,
+    VideoMetadataCallOutput,
+    VideoReadCall,
+    VideoReadCallOutput,
     WebSearchToolCall
   }
 
@@ -58,13 +64,15 @@ defmodule OctridevOpenai.Models.ItemResource do
           | AdditionalTools.t()
           | ResponseConfigurationUpdate.t()
           | ReasoningItem.t()
+          | ReasoningDeadline.t()
+          | CurrentTimeReminder.t()
+          | ClockCall.t()
+          | ClockCallOutput.t()
           | Program.t()
           | ProgramOutput.t()
           | CompactionBody.t()
           | ImageGenToolCall.t()
           | CodeInterpreterToolCall.t()
-          | LocalShellToolCall.t()
-          | LocalShellToolCallOutput.t()
           | FunctionShellCall.t()
           | FunctionShellCallOutput.t()
           | ApplyPatchToolCall.t()
@@ -75,6 +83,10 @@ defmodule OctridevOpenai.Models.ItemResource do
           | MCPToolCall.t()
           | CustomToolCallResource.t()
           | CustomToolCallOutputResource.t()
+          | VideoMetadataCall.t()
+          | VideoReadCall.t()
+          | VideoMetadataCallOutput.t()
+          | VideoReadCallOutput.t()
           | term()
 
   @doc false
@@ -95,13 +107,15 @@ defmodule OctridevOpenai.Models.ItemResource do
        AdditionalTools,
        ResponseConfigurationUpdate,
        ReasoningItem,
+       ReasoningDeadline,
+       CurrentTimeReminder,
+       ClockCall,
+       ClockCallOutput,
        Program,
        ProgramOutput,
        CompactionBody,
        ImageGenToolCall,
        CodeInterpreterToolCall,
-       LocalShellToolCall,
-       LocalShellToolCallOutput,
        FunctionShellCall,
        FunctionShellCallOutput,
        ApplyPatchToolCall,
@@ -111,7 +125,11 @@ defmodule OctridevOpenai.Models.ItemResource do
        MCPApprovalResponseResource,
        MCPToolCall,
        CustomToolCallResource,
-       CustomToolCallOutputResource
+       CustomToolCallOutputResource,
+       VideoMetadataCall,
+       VideoReadCall,
+       VideoMetadataCallOutput,
+       VideoReadCallOutput
      ],
      [
        tag: "type",
@@ -127,13 +145,15 @@ defmodule OctridevOpenai.Models.ItemResource do
          "additional_tools" => AdditionalTools,
          "configuration_update" => ResponseConfigurationUpdate,
          "reasoning" => ReasoningItem,
+         "reasoning_deadline" => ReasoningDeadline,
+         "current_time_reminder" => CurrentTimeReminder,
+         "clock_call" => ClockCall,
+         "clock_call_output" => ClockCallOutput,
          "program" => Program,
          "program_output" => ProgramOutput,
          "compaction" => CompactionBody,
          "image_generation_call" => ImageGenToolCall,
          "code_interpreter_call" => CodeInterpreterToolCall,
-         "local_shell_call" => LocalShellToolCall,
-         "local_shell_call_output" => LocalShellToolCallOutput,
          "shell_call" => FunctionShellCall,
          "shell_call_output" => FunctionShellCallOutput,
          "apply_patch_call" => ApplyPatchToolCall,
@@ -143,7 +163,11 @@ defmodule OctridevOpenai.Models.ItemResource do
          "mcp_approval_response" => MCPApprovalResponseResource,
          "mcp_call" => MCPToolCall,
          "custom_tool_call" => CustomToolCallResource,
-         "custom_tool_call_output" => CustomToolCallOutputResource
+         "custom_tool_call_output" => CustomToolCallOutputResource,
+         "video_metadata_call" => VideoMetadataCall,
+         "video_read_call" => VideoReadCall,
+         "video_metadata_call_output" => VideoMetadataCallOutput,
+         "video_read_call_output" => VideoReadCallOutput
        }
      ]}
   end

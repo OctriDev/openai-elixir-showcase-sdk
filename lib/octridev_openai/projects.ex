@@ -15,6 +15,7 @@ defmodule OctridevOpenai.Projects do
     ProjectApiKey,
     ProjectApiKeyDeleteResponse,
     ProjectApiKeyListResponse,
+    ProjectApiKeyStatusFilter,
     ProjectCreateRequest,
     ProjectListResponse,
     ProjectModelPermissions,
@@ -48,9 +49,9 @@ defmodule OctridevOpenai.Projects do
         ]
 
   @doc """
-  Lists projects in the organization. Use `include_archived` to include archived
-  projects and `limit` and `after` to control and continue through the results.
-  The response includes a `has_more` flag and cursor IDs for pagination.
+  Lists projects in the organization. Use `after` to paginate through results,
+  `limit` to set the page size, and `include_archived` to include archived
+  projects.
 
   Returns a list of projects.
 
@@ -143,9 +144,8 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Retrieves a project in the organization by its identifier. Use `project_id` to
-  select the project whose name, status, and residency configuration you need to
-  inspect.
+  Retrieves a project in the organization. Use `project_id` to identify the
+  project whose configuration and status you need.
 
   Retrieves a project.
 
@@ -177,11 +177,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates a project in the organization. Supply any of `name`,
-  `external_key_id`, or `geography` to change the corresponding project value;
-  omitted fields are not specified for update. The `geography` field is retained
-  for backward compatibility, while data residency is configured with
-  `residency` when creating a project.
+  Updates a project in the organization. Supply the fields you want to change;
+  omit `access_programs` to keep its current settings, and update
+  `external_key_id` in a separate request.
 
   Modifies a project in the organization.
 
@@ -223,16 +221,21 @@ defmodule OctridevOpenai.Projects do
           limit: integer(),
           after: String.t(),
           owner_project_access: :active | :inactive | :any | String.t(),
+          status: ProjectApiKeyStatusFilter.t(),
           request_options: Client.request_options()
         ]
 
   @doc """
-  Lists API keys in an organization project. Use `owner_project_access` to
-  filter keys by their owner's effective project access, and `limit` and `after`
-  to control and continue through the results. The response includes redacted
-  key values, owner details, and a `has_more` flag for pagination.
+  Returns a list of API keys in the project. Use `status` to list active,
+  inactive, or all retained keys. Inactive keys include expired, disabled, and
+  revoked keys. Omitting `status` preserves the existing results and ordering,
+  which can include expired keys.
 
-  Returns a list of API keys in the project.
+  Status-filtered lists may take time to reflect changes, including revocations.
+  Keep filters unchanged between pages; each page is a separate read. To check a
+  known key's current retained metadata, use the retrieve endpoint with
+  `include_disabled=true`. Keys whose owner or redacted value is no longer
+  retained are omitted.
 
   ## Arguments
 
@@ -248,9 +251,14 @@ defmodule OctridevOpenai.Projects do
       include after=obj_foo in order to fetch the next page of the list.
     * `:owner_project_access` - Filter API keys by whether the owner currently has effective access to
       the project. Use `active` for owners with access, `inactive` for owners
-      without access, or `any` for all enabled project API keys. If omitted,
-      the endpoint applies its existing membership-based visibility rules,
-      which may exclude some enabled keys.
+      without access, or `any` to include retained keys whose owners have lost
+      access. This filter is independent of the key's `status`. If omitted,
+      the endpoint applies its existing membership-based visibility rules.
+    * `:status` - Filter by the credential's status, independently of its owner's project
+      access. Use `active` for enabled, unexpired keys, `inactive` for
+      expired, disabled, or revoked keys, or `all` for both. If omitted,
+      existing results and ordering are preserved, which can include expired
+      keys.
 
   ## Example
 
@@ -259,7 +267,7 @@ defmodule OctridevOpenai.Projects do
   @spec list_api_keys(Client.t(), String.t(), list_api_keys_options()) ::
           {:ok, ProjectApiKeyListResponse.t()} | {:error, Error.t()}
   def list_api_keys(%Client{} = client, project_id, opts \\ []) do
-    opts = Client.validate!(opts, [:limit, :after, :owner_project_access, :request_options])
+    opts = Client.validate!(opts, [:limit, :after, :owner_project_access, :status, :request_options])
 
     :get
     |> Operation.new("/organization/projects/{project_id}/api_keys", "listProjectApiKeys",
@@ -272,6 +280,7 @@ defmodule OctridevOpenai.Projects do
     |> Operation.query("owner_project_access", opts[:owner_project_access],
       type: {:enum, :open, [:active, :inactive, :any]}
     )
+    |> Operation.query("status", opts[:status], type: ProjectApiKeyStatusFilter)
     |> Operation.run(client, {:json, ProjectApiKeyListResponse}, opts[:request_options])
   end
 
@@ -299,27 +308,39 @@ defmodule OctridevOpenai.Projects do
     )
   end
 
-  @doc """
-  Retrieves an API key in an organization project by its identifier. Use
-  `project_id` and `api_key_id` to select the project and key whose redacted
-  value, owner access, and usage timestamps you need to inspect.
+  @typedoc "Options of `retrieve_api_key/4`."
+  @type retrieve_api_key_options :: [include_disabled: boolean(), request_options: Client.request_options()]
 
-  Retrieves an API key in the project.
+  @doc """
+  Retrieves an API key's current retained metadata in the project.
+
+  Set `include_disabled=true` to retrieve disabled or revoked keys, or active
+  keys whose owners have lost project access. Revoked keys return `status:
+  "inactive"`. Without this option, existing not-found responses are preserved.
+  Keys whose owner or redacted value is no longer retained return `404` even
+  when `include_disabled=true`.
 
   ## Arguments
 
     * `project_id` - The ID of the project.
     * `api_key_id` - The ID of the API key.
 
+  ## Options
+
+    * `:include_disabled` - Allow retrieval of disabled or revoked keys with retained owner and
+      redacted metadata. Also returns active keys whose owners have lost
+      project access; their `owner_project_access` is `inactive`. Defaults to
+      `false`, preserving existing not-found responses.
+
   ## Example
 
       {:ok, project_api_key} =
         OctridevOpenai.Projects.retrieve_api_key(client, "project-1", "api_key-1")
   """
-  @spec retrieve_api_key(Client.t(), String.t(), String.t(), Client.call_options()) ::
+  @spec retrieve_api_key(Client.t(), String.t(), String.t(), retrieve_api_key_options()) ::
           {:ok, ProjectApiKey.t()} | {:error, Error.t()}
   def retrieve_api_key(%Client{} = client, project_id, api_key_id, opts \\ []) do
-    opts = Client.validate!(opts, [:request_options])
+    opts = Client.validate!(opts, [:include_disabled, :request_options])
 
     :get
     |> Operation.new("/organization/projects/{project_id}/api_keys/{api_key_id}", "retrieveProjectApiKey",
@@ -328,20 +349,23 @@ defmodule OctridevOpenai.Projects do
     )
     |> Operation.path("project_id", project_id, type: :string)
     |> Operation.path("api_key_id", api_key_id, type: :string)
+    |> Operation.query("include_disabled", opts[:include_disabled], type: :boolean)
     |> Operation.run(client, {:json, ProjectApiKey}, opts[:request_options])
   end
 
   @doc "Same as `retrieve_api_key/4`, but returns the result or raises the error."
-  @spec retrieve_api_key!(Client.t(), String.t(), String.t(), Client.call_options()) :: ProjectApiKey.t()
+  @spec retrieve_api_key!(Client.t(), String.t(), String.t(), retrieve_api_key_options()) :: ProjectApiKey.t()
   def retrieve_api_key!(%Client{} = client, project_id, api_key_id, opts \\ []) do
     client |> retrieve_api_key(project_id, api_key_id, opts) |> Error.unwrap!()
   end
 
   @doc """
-  Deletes an API key from the project.
+  Deletes an API key from the project, including keys owned by service accounts.
 
-  Returns confirmation of the key deletion, or an error if the key belonged to a
-  service account.
+  Requires permission to write project API keys. Deleting a service-account key
+  does not delete the service account or its other keys.
+
+  Returns confirmation of the key deletion.
 
   ## Arguments
 
@@ -375,12 +399,19 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates the scopes and/or expiration of an existing API key in the project,
-  including a service-account-owned key. Requires permission to write project
-  API keys.
+  Updates the scopes, expiration, or monthly hard spend limit of a project API
+  key, including keys owned by service accounts. Provide at least one of
+  `scopes`, `expires_in_seconds`, or `spend_limit`; omitted fields remain
+  unchanged, and setting `spend_limit` to `null` removes the limit. The response
+  includes a redacted key value, not the key secret.
 
-  Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay
-  unchanged; neither field accepts `null`. Both changes are saved together.
+  Updates the scopes, expiration, or monthly hard spend limit of an existing
+  project API key, including keys owned by service accounts. Requires permission
+  to write project API keys.
+
+  Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.
+  Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the
+  limit.
 
   `scopes` replaces the key's scope restrictions using the same scope
   identifiers as the dashboard. An empty array means All permissions, subject to
@@ -474,9 +505,8 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Retrieves the model permission policy for a project. Use `project_id` to
-  identify the project whose model access policy you want to inspect. The
-  response includes the policy mode and the model IDs it applies to.
+  Retrieves a project’s model permission policy. Use the returned `mode` and
+  `model_ids` to inspect whether the policy allows or denies the listed models.
 
   Returns model permissions for a project.
 
@@ -510,8 +540,8 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates a project's model permission policy. Provide `mode` and `model_ids` to
-  specify whether the listed models are allowed or denied. The response returns
+  Updates a project’s model permission policy. Supply `mode` and `model_ids` to
+  define whether the listed models are allowed or denied. The response returns
   the updated policy.
 
   Updates model permissions for a project.
@@ -562,9 +592,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Deletes the model permission policy for a project. Use `project_id` to
-  identify the project whose policy you want to remove. The response confirms
-  whether the permissions were deleted.
+  Deletes the model permission settings for a project. Use this operation to
+  remove the project’s model allowlist or denylist policy. The response confirms
+  whether the settings were deleted.
 
   Deletes model permissions for a project.
 
@@ -607,9 +637,10 @@ defmodule OctridevOpenai.Projects do
         ]
 
   @doc """
-  Lists the rate limits configured for a project, with each result describing
-  limits for a model. Use `limit` to set the number of results and `after` or
-  `before` to navigate the list using cursors.
+  Lists rate limits configured for the models in a project. Use `limit`,
+  `after`, and `before` to control how many results are returned and to navigate
+  the list. Results include pagination metadata and the rate limit settings for
+  each model.
 
   Returns the rate limits per model for a project.
 
@@ -677,9 +708,10 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates a rate limit configuration for a project. Use `project_id` and
-  `rate_limit_id` to identify the project and rate limit, then provide the limit
-  values to change. The response returns the updated rate limit configuration.
+  Updates the configured limits for a model in a project. Supply the limit
+  fields you want to change; fields for audio, images, or batch input tokens
+  apply only to relevant models. The response returns the updated rate limit
+  configuration.
 
   Updates a project rate limit.
 
@@ -802,10 +834,11 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Creates a service account in a project and, by default, returns an unredacted
-  API key for it. Supply a `name`; set `create_service_account_only` to create
-  the account without default roles or an API key, and use `expires_in_seconds`
-  to configure the initial key's lifetime.
+  Creates a service account in the specified project, optionally with default
+  project membership and an initial API key. Supply `name`; set
+  `create_service_account_only` to true to create the account without default
+  roles or an API key. The response includes the service account details and an
+  API key value when one is created.
 
   Creates a new service account in the project. By default, this also returns an
   unredacted API key for the service account.
@@ -855,8 +888,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Retrieves a service account in a project. Use the project and service account
-  identifiers to inspect the account's name, role, and creation timestamp.
+  Retrieves a service account from a project. Use the project and service
+  account identifiers to select the account whose role, name, and creation
+  details you need.
 
   Retrieves a service account in the project.
 
@@ -895,8 +929,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates a service account in a project. Supply `name` or `role` to change the
-  corresponding account property; the role must be `member` or `owner`.
+  Updates a service account in a project. Send `name`, `role`, or both to change
+  the account; `role` accepts `member` or `owner`. The response contains the
+  updated service account details.
 
   Updates a service account in the project.
 
@@ -996,9 +1031,9 @@ defmodule OctridevOpenai.Projects do
   @type list_users_options :: [limit: integer(), after: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Lists users in a project using cursor-based pagination. Set `limit` to control
-  the number of results and pass an `after` cursor from a previous response to
-  continue through the list.
+  Lists users associated with a project. Use `limit` to control the page size
+  and `after` to continue from a user ID returned by a previous page. Results
+  include pagination cursors and indicate whether more users are available.
 
   Returns a list of users in the project.
 
@@ -1111,9 +1146,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Retrieves a user's membership details for a project. Use `project_id` and
-  `user_id` to identify the project and user, and review the returned role and
-  membership timestamp.
+  Retrieves a user's membership details for a project. Supply both `project_id`
+  and `user_id` to identify the project user. The response includes the user's
+  role and the timestamp when the user was added to the project.
 
   Retrieves a user in the project.
 
@@ -1148,9 +1183,9 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Updates a user's role in a project. Use `project_id` and `user_id` to identify
-  the project membership, and set `role` to `owner` or `member` when changing
-  the role.
+  Updates a user's role in a project. Supply the project and user IDs, and
+  include `role` in the request body to set the user's project role. The
+  accepted role values are `owner` and `member`.
 
   Modifies a user's role in the project.
 
@@ -1237,9 +1272,10 @@ defmodule OctridevOpenai.Projects do
   end
 
   @doc """
-  Creates an API key for a service account in a project. Use `name` and `scopes`
-  to set the key's label and scopes, and `expires_in_seconds` to configure its
-  lifetime. The response includes the unredacted key value and its identifier.
+  Creates an API key for a service account in a project. Use the optional body
+  fields to name the key, set its expiration, assign scopes, or configure a
+  monthly hard spend limit. The response includes the unredacted key value
+  alongside its identifier and creation time.
 
   Creates an API key for a service account in the project.
 
@@ -1275,13 +1311,7 @@ defmodule OctridevOpenai.Projects do
     |> Operation.new(
       "/organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys",
       "createProjectsServiceAccountApiKey",
-      error_types: %{
-        400 => ErrorResponse,
-        403 => PermissionErrorResponse,
-        404 => ErrorResponse,
-        409 => ErrorResponse,
-        429 => ErrorResponse
-      },
+      error_types: %{400 => ErrorResponse, 403 => PermissionErrorResponse, 404 => ErrorResponse, 429 => ErrorResponse},
       security: [[:admin_api_key_auth]]
     )
     |> Operation.path("project_id", project_id, type: :string)

@@ -68,7 +68,7 @@ defmodule OctridevOpenai.Models.RunObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"thread.run" | String.t(),
+          object: :"thread.run",
           created_at: integer(),
           thread_id: String.t(),
           assistant_id: String.t(),
@@ -109,7 +109,6 @@ defmodule OctridevOpenai.Models.RunObject do
 
   @enforce_keys [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :assistant_id,
@@ -137,7 +136,6 @@ defmodule OctridevOpenai.Models.RunObject do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :assistant_id,
@@ -163,6 +161,7 @@ defmodule OctridevOpenai.Models.RunObject do
     :tool_choice,
     :parallel_tool_calls,
     :response_format,
+    object: :"thread.run",
     additional_properties: %{}
   ]
 
@@ -173,7 +172,7 @@ defmodule OctridevOpenai.Models.RunObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"thread.run"]}, required: true],
+      object: [type: {:enum, :strict, [:"thread.run"]}, default: :"thread.run", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       assistant_id: [type: :string, required: true],

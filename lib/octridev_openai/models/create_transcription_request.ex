@@ -3,21 +3,22 @@
 
 defmodule OctridevOpenai.Models.CreateTranscriptionRequest do
   @moduledoc """
-  The create transcription request object of the API.
-
   ## Fields
 
     * `:file` - The audio file object (not file name) to transcribe, in one of these
       formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request
       must include enough format metadata for the file to be identified. We
       recommend an extension-bearing filename and an appropriate content type.
-    * `:model` - ID of the model to use. The options are `gpt-transcribe`,
-      `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`,
-      `gpt-4o-mini-transcribe-2025-12-15`, `whisper-1` (which is powered by
-      our open source Whisper V2 model), and `gpt-4o-transcribe-diarize`.
-    * `:language` - The language of the input audio. Supplying the input language in
-      [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g.
-      `en`) format will improve accuracy and latency.
+    * `:model` - Use `gpt-transcribe` for [file
+      transcription](https://developers.openai.com/api/docs/guides/transcription).
+      For speaker labels, `gpt-4o-transcribe-diarize` requires
+      `diarized_json`. For word or segment timestamps, `whisper-1` requires
+      `verbose_json`. Both legacy models are scheduled to shut down on
+      February 26, 2027.
+    * `:language` - The language of the input audio in
+      [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
+      format for models that accept a single language hint. For
+      `gpt-transcribe`, use `languages` instead. Do not send both fields.
     * `:languages` - Possible languages of the input audio, in
       [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
       format. Supported by `gpt-transcribe`.
@@ -34,13 +35,11 @@ defmodule OctridevOpenai.Models.CreateTranscriptionRequest do
       more focused and deterministic. If set to 0, the model will use [log
       probability](https://en.wikipedia.org/wiki/Log_probability) to
       automatically increase the temperature until certain thresholds are hit.
-    * `:include` - Additional information to include in the transcription response.
-      `logprobs` will return the log probabilities of the tokens in the
-      response to understand the model's confidence in the transcription.
-      `logprobs` only works with response_format set to `json` and only with
-      the models `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and
-      `gpt-4o-mini-transcribe-2025-12-15`. This field is not supported when
-      using `gpt-4o-transcribe-diarize`.
+    * `:include` - Include `logprobs` to return token log probabilities with
+      `response_format=json`. Supported by `gpt-transcribe` and the legacy
+      `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including
+      `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this
+      option.
     * `:timestamp_granularities` - The timestamp granularities to populate for this transcription.
       `response_format` must be set `verbose_json` to use timestamp
       granularities. Either or both of these options are supported: `word`, or

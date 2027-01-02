@@ -15,18 +15,18 @@ defmodule OctridevOpenai.Models.ExpiresAfterParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          anchor: :created_at | String.t(),
+          anchor: :created_at,
           seconds: integer()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:anchor) => :created_at | String.t(),
+          optional(:anchor) => :created_at,
           required(:seconds) => integer()
         }
 
-  @enforce_keys [:anchor, :seconds]
-  defstruct [:anchor, :seconds]
+  @enforce_keys [:seconds]
+  defstruct [:seconds, anchor: :created_at]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.ExpiresAfterParam do
 
   defp fields do
     [
-      anchor: [type: {:enum, :open, [:created_at]}, required: true],
+      anchor: [type: {:enum, :strict, [:created_at]}, default: :created_at, required: true],
       seconds: [type: :integer, required: true, min: 1, max: 600]
     ]
   end

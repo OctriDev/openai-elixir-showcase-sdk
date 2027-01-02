@@ -16,14 +16,14 @@ defmodule OctridevOpenai.Models.DeletedEnvironmentTemplateResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"agent.environment.template.deleted" | String.t(),
+          object: :"agent.environment.template.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"agent.environment.template.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,11 @@ defmodule OctridevOpenai.Models.DeletedEnvironmentTemplateResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.environment.template.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"agent.environment.template.deleted"]},
+        default: :"agent.environment.template.deleted",
+        required: true
+      ],
       deleted: [type: :boolean, required: true]
     ]
   end

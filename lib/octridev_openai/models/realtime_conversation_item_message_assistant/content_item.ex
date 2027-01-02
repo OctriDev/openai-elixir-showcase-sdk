@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeConversationItemMessageAssistant.ContentItem do
   @moduledoc """
-  The content item object of the API.
-
   ## Fields
 
     * `:type` - The content type, `output_text` or `output_audio` depending on the

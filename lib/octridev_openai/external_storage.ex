@@ -10,6 +10,7 @@ defmodule OctridevOpenai.ExternalStorage do
   alias OctridevOpenai.Models.{
     CreateExternalStorageBody,
     ErrorResponse,
+    ExternalStorageCreateResource,
     ExternalStorageDeletedResource,
     ExternalStorageListResource,
     ExternalStorageOrder,
@@ -27,8 +28,8 @@ defmodule OctridevOpenai.ExternalStorage do
 
   @doc """
   Lists the organization's customer-managed external storage configurations. Use
-  `project_id` to scope the results to a project, and `after` and `limit` to
-  navigate the list. Set `order` to control the sort direction.
+  `project_id` to filter by project, `after` to continue from a configuration
+  ID, and `order` and `limit` to control the results.
 
   List the organization's customer-managed external storage configurations.
 
@@ -84,10 +85,10 @@ defmodule OctridevOpenai.ExternalStorage do
   end
 
   @doc """
-  Creates a customer-managed external storage configuration for a project.
-  Supply `project_id` and a `provider` object containing the configuration
-  fields required by the selected storage provider. The response includes the
-  configuration's identifier, geography, and status.
+  Creates a customer-managed external storage configuration for an organization.
+  Supply `project_id` and a `provider` configuration containing the required
+  provider-specific settings. The configuration response includes its ID,
+  provider details, geography, and status.
 
   Register one customer-managed external storage configuration.
 
@@ -98,14 +99,14 @@ defmodule OctridevOpenai.ExternalStorage do
 
   ## Example
 
-      {:ok, external_storage} =
+      {:ok, external_storage_create_resource} =
         OctridevOpenai.ExternalStorage.create(client, %{
           project_id: "proj_123",
           provider: %{"type" => "aws", "bucket" => "bucket", "role_arn" => "role_arn"}
         })
   """
   @spec create(Client.t(), CreateExternalStorageBody.t() | CreateExternalStorageBody.params(), Client.call_options()) ::
-          {:ok, ExternalStorageResponse.t()} | {:error, Error.t()}
+          {:ok, ExternalStorageCreateResource.t()} | {:error, Error.t()}
   def create(%Client{} = client, params, opts \\ []) do
     opts = Client.validate!(opts, [:request_options])
 
@@ -115,12 +116,12 @@ defmodule OctridevOpenai.ExternalStorage do
       security: [[:admin_api_key_auth]]
     )
     |> Operation.json(params, CreateExternalStorageBody, required: true)
-    |> Operation.run(client, {:json, ExternalStorageResponse}, opts[:request_options])
+    |> Operation.run(client, {:json, ExternalStorageCreateResource}, opts[:request_options])
   end
 
   @doc "Same as `create/3`, but returns the result or raises the error."
   @spec create!(Client.t(), CreateExternalStorageBody.t() | CreateExternalStorageBody.params(), Client.call_options()) ::
-          ExternalStorageResponse.t()
+          ExternalStorageCreateResource.t()
   def create!(%Client{} = client, params, opts \\ []) do
     client |> create(params, opts) |> Error.unwrap!()
   end
@@ -157,9 +158,10 @@ defmodule OctridevOpenai.ExternalStorage do
 
   @doc """
   Deletes a customer-managed external storage configuration. Use
-  `external_storage_id` to identify the configuration to disconnect. Deleting a
-  project's last configuration restores organization-default retention if
-  customer-managed retention was active; cloud storage is unchanged.
+  `external_storage_id` to identify the configuration to disconnect. Removing a
+  project's last configuration restores organization-default retention when
+  customer-managed retention was active; repeating the deletion completes any
+  interrupted retention update, and cloud storage is unchanged.
 
   Disconnect a customer-managed external storage configuration. Removing the
   project's last configuration restores organization-default retention if
@@ -193,8 +195,9 @@ defmodule OctridevOpenai.ExternalStorage do
 
   @doc """
   Validates a customer-managed external storage configuration. Use
-  `external_storage_id` to select the configuration whose provider setup you
-  want to validate. The response returns the configuration and its status.
+  `external_storage_id` to select the configuration to validate. The response
+  returns the configuration with its current status so you can inspect the
+  validation result.
 
   Validate one customer-managed external storage configuration.
 

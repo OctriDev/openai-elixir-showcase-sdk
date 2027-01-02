@@ -20,13 +20,13 @@ defmodule OctridevOpenai.Models.UploadPart do
           id: String.t(),
           created_at: integer(),
           upload_id: String.t(),
-          object: :"upload.part" | String.t(),
+          object: :"upload.part",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :created_at, :upload_id, :object]
+  @enforce_keys [:id, :created_at, :upload_id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :created_at, :upload_id, :object, additional_properties: %{}]
+  defstruct [:id, :created_at, :upload_id, object: :"upload.part", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.UploadPart do
       id: [type: :string, required: true],
       created_at: [type: :integer, required: true],
       upload_id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"upload.part"]}, required: true]
+      object: [type: {:enum, :strict, [:"upload.part"]}, default: :"upload.part", required: true]
     ]
   end
 

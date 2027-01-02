@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.WebhookEventTypeListResource do
   @moduledoc """
-  The webhook event type list resource object of the API.
-
   ## Fields
 
     * `:object` - The object type, which is always list.
@@ -14,14 +12,14 @@ defmodule OctridevOpenai.Models.WebhookEventTypeListResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [String.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data]
+  @enforce_keys [:data]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, additional_properties: %{}]
+  defstruct [:data, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +27,7 @@ defmodule OctridevOpenai.Models.WebhookEventTypeListResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, :string}, required: true]
     ]
   end

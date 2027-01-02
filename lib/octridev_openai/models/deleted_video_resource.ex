@@ -15,15 +15,15 @@ defmodule OctridevOpenai.Models.DeletedVideoResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"video.deleted" | String.t(),
+          object: :"video.deleted",
           deleted: boolean(),
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted, :id]
+  @enforce_keys [:deleted, :id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, :id, additional_properties: %{}]
+  defstruct [:deleted, :id, object: :"video.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +31,7 @@ defmodule OctridevOpenai.Models.DeletedVideoResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"video.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"video.deleted"]}, default: :"video.deleted", required: true],
       deleted: [type: :boolean, required: true],
       id: [type: :string, required: true]
     ]

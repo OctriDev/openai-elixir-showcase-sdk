@@ -6,10 +6,6 @@ defmodule OctridevOpenai.Models.LiveMediaSessionAudioParam do
   Startup audio output configuration. WebRTC and SIP negotiate the media format;
   audio.format is only accepted for primary WebSockets. Voice cannot change
   after startup.
-
-  ## Fields
-
-    * `:output`
   """
 
   alias OctridevOpenai.Internal.Codec

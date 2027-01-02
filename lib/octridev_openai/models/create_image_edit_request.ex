@@ -3,58 +3,51 @@
 
 defmodule OctridevOpenai.Models.CreateImageEditRequest do
   @moduledoc """
-  The create image edit request object of the API.
-
   ## Fields
 
-    * `:image` - The image(s) to edit. Must be a supported image file or an array of
-      images. For the GPT image models (`gpt-image-1`, `gpt-image-1-mini`,
-      `gpt-image-1.5`, `gpt-image-2`, `gpt-image-2-2026-04-21`,
-      `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`,
-      `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`), each image
-      should be a `png`, `webp`, or `jpg` file less than 50MB. You can provide
-      up to 16 images. `chatgpt-image-latest` follows the same input
-      constraints as GPT image models.
+    * `:frame_count`
+    * `:frame_duration_ms`
+    * `:complexity`
+    * `:image` - Supply up to 16 input images. Each must be a PNG, WebP, or JPEG file
+      smaller than 50 MB.
     * `:prompt` - A text description of the desired image(s). The maximum length is 32000
       characters for the GPT image models.
+    * `:encrypted_edit_state`
     * `:mask` - An additional image whose fully transparent areas (e.g. where alpha is
       zero) indicate where `image` should be edited. If there are multiple
       images provided, the mask will be applied on the first image. Must be a
       valid PNG file, less than 4MB, and have the same dimensions as `image`.
-    * `:background` - Set the background of the generated image(s). This parameter is only
-      supported for the GPT image models. Must be one of `transparent`,
-      `opaque`, or `auto` (default value). When `auto` is used, the model will
-      automatically determine the best background for the image.
-      `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their
-      `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds.
-      Transparent backgrounds are available for supported GPT Image models.
-      For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-      preview. When using `transparent`, set the output format to `png` or
-      `webp`.
-    * `:model` - The GPT image model to use for image editing (`gpt-image-1`,
-      `gpt-image-1-mini`, `gpt-image-1.5`, `gpt-image-2`,
-      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-      `gpt-image-2.5-flare-2026-09-08`, or `chatgpt-image-latest`).
+    * `:markup` - A transparent PNG overlaid on the first image to guide the edit. Must
+      match that image's dimensions after orientation and contain transparent
+      pixels. Supported by GPT Image 2.5 and 2.6. Cannot be combined with
+      `mask`.
+    * `:moderation` - Controls content filtering for GPT Image edits. Use `auto` for standard
+      filtering or `low` for less restrictive filtering.
+    * `:background` - Choose `auto` (default), `opaque` or `transparent`. For transparent
+      backgrounds, use a supported model such as GPT Image 2.6 Sunburst or
+      Flare and set `output_format` to `png` or `webp`.
+    * `:model` - Use `gpt-image-2.6-flare` for quick iterations or
+      `gpt-image-2.6-sunburst` for fine detail. Specify the model explicitly.
     * `:n` - The number of images to generate. Must be between 1 and 10.
-    * `:size` - The size of the generated images. Defaults to `auto`. For `gpt-image-2`,
-      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and
-      `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as
-      `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must
-      both be divisible by 16 and the requested aspect ratio must be between
-      1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the
-      maximum supported resolution is `3840x2160`. The requested size must
-      also satisfy the model's current pixel and edge limits. The standard
-      sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT
-      image models; `auto` is supported for models that allow automatic
-      sizing.
+    * `:size` - Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024`
+      or `1024x1536`. Sunburst and Flare also support custom `WIDTHxHEIGHT`
+      sizes such as `1536x864`. The deprecated `gpt-image-2` and
+      `gpt-image-2-2026-04-21` models support custom sizes until their
+      scheduled shutdown on February 10, 2027. Both edges must be multiples of
+      16 and at most 3840 pixels. The aspect ratio must be between 1:3 and
+      3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+      resolutions above `2560x1440` are experimental.
     * `:response_format` - Deprecated. Legacy response format parameter for retired image models.
       Unsupported for GPT image models, which always return base64-encoded
       images.
     * `:output_format` - The format in which the generated images are returned. This parameter is
-      only supported for the GPT image models. Must be one of `png`, `jpeg`,
-      or `webp`. The default value is `png`.
+      only supported for the GPT image models. The default value is `png`. SVG
+      output requires a supported image model and project access.
+    * `:svg` - Selects the author model and reasoning effort for `output_format=svg`.
+      Supply `svg.model` when SVG model selection is enabled. Otherwise, omit
+      this object. SVG output requires `n=1` and cannot use streaming, partial
+      images, or output compression. Use multipart fields such as
+      `svg[model]`.
     * `:output_compression` - The compression level (0-100%) for the generated images. This parameter
       is only supported for the GPT image models with the `webp` or `jpeg`
       output formats, and defaults to 100.
@@ -74,27 +67,31 @@ defmodule OctridevOpenai.Models.CreateImageEditRequest do
       guide](https://developers.openai.com/api/docs/guides/image-generation)
       for more information.
     * `:partial_images`
-    * `:quality` - The quality of the image that will be generated for GPT image models.
-      The GPT image models support `low`, `medium`, and `high`.
-      `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their
-      `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to
-      `auto`.
+    * `:quality` - Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.InputFidelity
+  alias OctridevOpenai.Models.{Complexity, ImageModeration, ImagesApiOutputFormat, InputFidelity, SvgParam}
   alias OctridevOpenai.Upload
 
   @type t :: %__MODULE__{
+          frame_count: integer() | nil | :not_given,
+          frame_duration_ms: integer() | nil | :not_given,
+          complexity: Complexity.t() | nil | :not_given,
           image: [binary()],
           prompt: String.t(),
+          encrypted_edit_state: String.t() | nil,
           mask: binary() | nil,
+          markup: binary() | nil,
+          moderation: ImageModeration.t() | nil,
           background: :transparent | :opaque | :auto | String.t() | nil | :not_given,
           model: String.t(),
           n: integer() | nil | :not_given,
           size: String.t() | nil | :not_given,
           response_format: :url | :b64_json | String.t() | nil | :not_given,
-          output_format: :png | :jpeg | :webp | String.t() | nil | :not_given,
+          output_format: ImagesApiOutputFormat.t() | nil | :not_given,
+          svg: SvgParam.t() | nil | :not_given,
           output_compression: integer() | nil | :not_given,
           safety_identifier: String.t() | nil | :not_given,
           user: String.t() | nil,
@@ -106,15 +103,22 @@ defmodule OctridevOpenai.Models.CreateImageEditRequest do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:frame_count) => integer() | nil,
+          optional(:frame_duration_ms) => integer() | nil,
+          optional(:complexity) => Complexity.t() | nil,
           required(:image) => [binary() | Upload.t()],
           required(:prompt) => String.t(),
+          optional(:encrypted_edit_state) => String.t(),
           optional(:mask) => binary() | Upload.t(),
+          optional(:markup) => binary() | Upload.t(),
+          optional(:moderation) => ImageModeration.t(),
           optional(:background) => :transparent | :opaque | :auto | String.t() | nil,
           required(:model) => String.t(),
           optional(:n) => integer() | nil,
           optional(:size) => String.t() | nil,
           optional(:response_format) => :url | :b64_json | String.t() | nil,
-          optional(:output_format) => :png | :jpeg | :webp | String.t() | nil,
+          optional(:output_format) => ImagesApiOutputFormat.t() | nil,
+          optional(:svg) => SvgParam.t() | SvgParam.params() | nil,
           optional(:output_compression) => integer() | nil,
           optional(:safety_identifier) => String.t() | nil,
           optional(:user) => String.t(),
@@ -128,14 +132,21 @@ defmodule OctridevOpenai.Models.CreateImageEditRequest do
   defstruct [
     :image,
     :prompt,
+    :encrypted_edit_state,
     :mask,
+    :markup,
+    :moderation,
     :model,
     :user,
+    frame_count: :not_given,
+    frame_duration_ms: :not_given,
+    complexity: :not_given,
     background: :not_given,
     n: :not_given,
     size: :not_given,
     response_format: :not_given,
     output_format: :not_given,
+    svg: :not_given,
     output_compression: :not_given,
     safety_identifier: :not_given,
     input_fidelity: :not_given,
@@ -150,15 +161,22 @@ defmodule OctridevOpenai.Models.CreateImageEditRequest do
 
   defp fields do
     [
+      frame_count: [type: {:nullable, :integer}, min: 2, max: 16],
+      frame_duration_ms: [type: {:nullable, :integer}, min: 20],
+      complexity: [type: {:nullable, Complexity}],
       image: [type: {:list, :file}, required: true, max_items: 16],
       prompt: [type: :string, required: true],
+      encrypted_edit_state: [type: :string, max_length: 33_555_456],
       mask: [type: :file],
+      markup: [type: :file],
+      moderation: [type: ImageModeration],
       background: [type: {:nullable, {:enum, :open, [:transparent, :opaque, :auto]}}],
       model: [type: :string, required: true],
       n: [type: {:nullable, :integer}, min: 1, max: 10],
       size: [type: {:nullable, :string}],
       response_format: [type: {:nullable, {:enum, :open, [:url, :b64_json]}}],
-      output_format: [type: {:nullable, {:enum, :open, [:png, :jpeg, :webp]}}],
+      output_format: [type: {:nullable, ImagesApiOutputFormat}],
+      svg: [type: {:nullable, SvgParam}],
       output_compression: [type: {:nullable, :integer}],
       safety_identifier: [type: {:nullable, :string}, max_length: 128],
       user: [type: :string],

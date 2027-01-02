@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectServiceAccountCreateResponse do
   @moduledoc """
-  The project service account create response object of the API.
-
   ## Fields
 
     * `:object`
@@ -21,7 +19,7 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateResponse do
   alias OctridevOpenai.Models.ProjectServiceAccountApiKey
 
   @type t :: %__MODULE__{
-          object: :"organization.project.service_account" | String.t(),
+          object: :"organization.project.service_account",
           id: String.t(),
           name: String.t(),
           role: :member | :none | String.t(),
@@ -30,9 +28,17 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateResponse do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :role, :created_at, :api_key]
+  @enforce_keys [:id, :name, :role, :created_at, :api_key]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :role, :created_at, :api_key, additional_properties: %{}]
+  defstruct [
+    :id,
+    :name,
+    :role,
+    :created_at,
+    :api_key,
+    object: :"organization.project.service_account",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +46,11 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.service_account"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.service_account"]},
+        default: :"organization.project.service_account",
+        required: true
+      ],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       role: [type: {:enum, :open, [:member, :none]}, required: true],

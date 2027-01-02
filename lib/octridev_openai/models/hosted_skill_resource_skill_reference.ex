@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.HostedSkillResourceSkillReference do
   @moduledoc """
-  A skill installed from the Skills API.
+  A skill installed by reference.
 
   ## Fields
 

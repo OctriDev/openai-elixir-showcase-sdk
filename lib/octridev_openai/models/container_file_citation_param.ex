@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ContainerFileCitationParam do
   @moduledoc """
-  The container file citation param object of the API.
-
   ## Fields
 
     * `:type` - The citation type. Always `container_file_citation`.
@@ -18,7 +16,7 @@ defmodule OctridevOpenai.Models.ContainerFileCitationParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :container_file_citation | String.t(),
+          type: :container_file_citation,
           start_index: integer(),
           end_index: integer(),
           container_id: String.t(),
@@ -26,8 +24,8 @@ defmodule OctridevOpenai.Models.ContainerFileCitationParam do
           filename: String.t()
         }
 
-  @enforce_keys [:type, :start_index, :end_index, :container_id, :file_id, :filename]
-  defstruct [:type, :start_index, :end_index, :container_id, :file_id, :filename]
+  @enforce_keys [:start_index, :end_index, :container_id, :file_id, :filename]
+  defstruct [:start_index, :end_index, :container_id, :file_id, :filename, type: :container_file_citation]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +33,7 @@ defmodule OctridevOpenai.Models.ContainerFileCitationParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:container_file_citation]}, required: true],
+      type: [type: {:enum, :strict, [:container_file_citation]}, default: :container_file_citation, required: true],
       start_index: [type: :integer, required: true, min: 0],
       end_index: [type: :integer, required: true, min: 0],
       container_id: [type: :string, required: true],

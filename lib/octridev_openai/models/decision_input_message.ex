@@ -2,39 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionInputMessage do
-  @moduledoc """
-  A user message containing input text or images, a developer or system message
-  containing input text, or an assistant message containing output text or
-  refusals. System messages are rendered as developer messages.
-
-  ## Fields
-
-    * `:role`
-    * `:content`
-    * `:phase` - The phase of an assistant message.
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{DecisionInputContent, MessagePhaseParam}
 
   @type t :: %__MODULE__{
-          role: :user | :developer | :system | :assistant | String.t(),
-          content: DecisionInputContent.t(),
-          phase: MessagePhaseParam.t() | nil | :not_given,
-          type: :message | nil
+          type: :message | String.t() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:role) => :user | :developer | :system | :assistant | String.t(),
-          required(:content) => DecisionInputContent.t(),
-          optional(:phase) => MessagePhaseParam.t() | nil,
-          optional(:type) => :message
+          optional(:type) => :message | String.t()
         }
 
-  @enforce_keys [:role, :content]
-  defstruct [:role, :content, phase: :not_given, type: :message]
+  defstruct [:type]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -42,10 +21,7 @@ defmodule OctridevOpenai.Models.DecisionInputMessage do
 
   defp fields do
     [
-      role: [type: {:enum, :open, [:user, :developer, :system, :assistant]}, required: true],
-      content: [type: DecisionInputContent, required: true],
-      phase: [type: {:nullable, MessagePhaseParam}],
-      type: [type: {:enum, :strict, [:message]}, default: :message]
+      type: [type: {:enum, :open, [:message]}]
     ]
   end
 

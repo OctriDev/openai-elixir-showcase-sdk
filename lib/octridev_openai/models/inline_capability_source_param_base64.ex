@@ -16,19 +16,19 @@ defmodule OctridevOpenai.Models.InlineCapabilitySourceParamBase64 do
 
   @type t :: %__MODULE__{
           type: :base64,
-          media_type: :"application/zip" | String.t(),
+          media_type: :"application/zip",
           data: String.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:type) => :base64,
-          required(:media_type) => :"application/zip" | String.t(),
+          optional(:media_type) => :"application/zip",
           required(:data) => String.t()
         }
 
-  @enforce_keys [:media_type, :data]
-  defstruct [:media_type, :data, type: :base64]
+  @enforce_keys [:data]
+  defstruct [:data, type: :base64, media_type: :"application/zip"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.InlineCapabilitySourceParamBase64 do
   defp fields do
     [
       type: [type: {:enum, :strict, [:base64]}, default: :base64, required: true],
-      media_type: [type: {:enum, :open, [:"application/zip"]}, required: true],
+      media_type: [type: {:enum, :strict, [:"application/zip"]}, default: :"application/zip", required: true],
       data: [type: :string, required: true, min_length: 1, max_length: 70_254_592]
     ]
   end

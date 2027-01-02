@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.PromptCacheUnavailableDiagnosticsBody do
-  @moduledoc """
-  The prompt cache unavailable diagnostics body object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

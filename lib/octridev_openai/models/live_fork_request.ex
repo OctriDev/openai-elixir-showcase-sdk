@@ -8,8 +8,7 @@ defmodule OctridevOpenai.Models.LiveForkRequest do
 
   ## Fields
 
-    * `:session` - Optional configuration overrides for the new Live session. Omit this
-      object or send an empty object to inherit the stored session's settings.
+    * `:session`
     * `:transport` - WebRTC transport with an SDP offer for the new connection to the forked
       session.
   """

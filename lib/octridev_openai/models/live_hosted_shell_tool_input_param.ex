@@ -5,11 +5,6 @@ defmodule OctridevOpenai.Models.LiveHostedShellToolInputParam do
   @moduledoc """
   A Responses shell tool. Use a hosted container or return local shell results
   with response.item.create. Domain secrets are not supported.
-
-  ## Fields
-
-    * `:type`
-    * `:environment`
   """
 
   alias OctridevOpenai.Internal.Codec

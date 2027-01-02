@@ -2,26 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DoneEvent do
-  @moduledoc """
-  Occurs when a stream ends.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
-  """
+  @moduledoc "Occurs when a stream ends."
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           event: :done,
-          data: :"[DONE]" | String.t(),
+          data: :"[DONE]",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:data]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:data, event: :done, additional_properties: %{}]
+  defstruct event: :done, data: :"[DONE]", additional_properties: %{}
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +22,7 @@ defmodule OctridevOpenai.Models.DoneEvent do
   defp fields do
     [
       event: [type: {:enum, :strict, [:done]}, default: :done, required: true],
-      data: [type: {:enum, :open, [:"[DONE]"]}, required: true]
+      data: [type: {:enum, :strict, [:"[DONE]"]}, default: :"[DONE]", required: true]
     ]
   end
 

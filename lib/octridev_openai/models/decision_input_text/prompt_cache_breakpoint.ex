@@ -15,16 +15,15 @@ defmodule OctridevOpenai.Models.DecisionInputText.PromptCacheBreakpoint do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          mode: :explicit | String.t()
+          mode: :explicit
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:mode) => :explicit | String.t()
+          optional(:mode) => :explicit
         }
 
-  @enforce_keys [:mode]
-  defstruct [:mode]
+  defstruct mode: :explicit
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +31,7 @@ defmodule OctridevOpenai.Models.DecisionInputText.PromptCacheBreakpoint do
 
   defp fields do
     [
-      mode: [type: {:enum, :open, [:explicit]}, required: true]
+      mode: [type: {:enum, :strict, [:explicit]}, default: :explicit, required: true]
     ]
   end
 

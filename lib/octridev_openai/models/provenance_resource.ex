@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProvenanceResource do
   @moduledoc """
-  The provenance resource object of the API.
-
   ## Fields
 
     * `:object` - The object type. Always `content_provenance_check` for this endpoint.

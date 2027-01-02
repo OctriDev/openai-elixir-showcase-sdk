@@ -61,7 +61,7 @@ defmodule OctridevOpenai.Models.RealtimeSession do
       output tokens, or `inf` for the maximum available tokens for a given
       model. Defaults to `inf`.
     * `:expires_at` - Expiration timestamp for the session, in seconds since epoch.
-    * `:prompt`
+    * `:prompt` - Deprecated.
     * `:include` - Additional fields to include in server outputs. -
       `item.input_audio_transcription.logprobs`: Include logprobs for input
       audio transcription.
@@ -96,7 +96,7 @@ defmodule OctridevOpenai.Models.RealtimeSession do
           tools: [RealtimeFunctionTool.t()] | nil,
           tool_choice: String.t() | nil,
           temperature: number() | nil,
-          max_response_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_response_output_tokens: integer() | :inf | term() | nil,
           expires_at: integer() | nil,
           prompt: Prompt.t() | nil,
           include: [:"item.input_audio_transcription.logprobs" | String.t()] | nil
@@ -147,7 +147,7 @@ defmodule OctridevOpenai.Models.RealtimeSession do
       tools: [type: {:list, RealtimeFunctionTool}],
       tool_choice: [type: :string],
       temperature: [type: :number],
-      max_response_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}],
+      max_response_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}],
       expires_at: [type: :integer],
       prompt: [type: {:nullable, Prompt}],
       include: [type: {:nullable, {:list, {:enum, :open, [:"item.input_audio_transcription.logprobs"]}}}]

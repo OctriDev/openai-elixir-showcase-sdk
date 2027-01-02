@@ -7,31 +7,68 @@ defmodule OctridevOpenai.Models.UpdateAgentSessionParams do
 
   ## Fields
 
+    * `:expires_after` - Inactivity timeout. Send null to disable expiration. If session
+      expiration is unavailable, omit this field. Even null is rejected.
+    * `:access_programs` - Cyber program for subsequent turns. Send null to restore the model
+      default.
+    * `:prompt_cache_options` - Default prompt cache lifetime for future turns. Send null to clear the
+      session default.
+    * `:vault_ids` - Replaces the session's referenced vaults. Omit to retain them; null or
+      [] clears them.
+    * `:review` - Default action review for new root turns. Existing turns and their
+      subagents keep their review mode.
     * `:spend_control` - Omit to retain the limit; null or a null limit removes it without
       resetting spend.
-    * `:agent` - Model settings for subsequent turns. Omitted fields stay unchanged.
+    * `:agent` - Agent settings to update on this session. Omitted fields stay unchanged.
     * `:metadata` - Replaces all metadata. Omit to leave unchanged, or pass null or {} to
       clear it. Up to 16 string key-value pairs, with keys up to 64 and values
       up to 512 characters.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{SessionSpendControlParam, UpdateSessionAgentParam}
+
+  alias OctridevOpenai.Models.{
+    AccessProgramsUpdateParam,
+    PromptCacheOptionsParam2,
+    SessionBudgetControlParams,
+    SessionExpirationParam,
+    SessionReviewParam,
+    UpdateSessionAgentParam
+  }
 
   @type t :: %__MODULE__{
-          spend_control: SessionSpendControlParam.t() | nil | :not_given,
+          expires_after: SessionExpirationParam.t() | nil | :not_given,
+          access_programs: AccessProgramsUpdateParam.t() | nil | :not_given,
+          prompt_cache_options: PromptCacheOptionsParam2.t() | nil | :not_given,
+          vault_ids: [String.t()] | nil | :not_given,
+          review: SessionReviewParam.t() | nil,
+          spend_control: SessionBudgetControlParams.t() | nil | :not_given,
           agent: UpdateSessionAgentParam.t() | nil,
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:spend_control) => SessionSpendControlParam.t() | SessionSpendControlParam.params() | nil,
+          optional(:expires_after) => SessionExpirationParam.t() | SessionExpirationParam.params() | nil,
+          optional(:access_programs) => AccessProgramsUpdateParam.t() | AccessProgramsUpdateParam.params() | nil,
+          optional(:prompt_cache_options) => PromptCacheOptionsParam2.t() | PromptCacheOptionsParam2.params() | nil,
+          optional(:vault_ids) => [String.t()] | nil,
+          optional(:review) => SessionReviewParam.t(),
+          optional(:spend_control) => SessionBudgetControlParams.t() | SessionBudgetControlParams.params() | nil,
           optional(:agent) => UpdateSessionAgentParam.t() | UpdateSessionAgentParam.params(),
           optional(:metadata) => %{optional(String.t() | atom()) => String.t()} | nil
         }
 
-  defstruct [:agent, spend_control: :not_given, metadata: :not_given]
+  defstruct [
+    :review,
+    :agent,
+    expires_after: :not_given,
+    access_programs: :not_given,
+    prompt_cache_options: :not_given,
+    vault_ids: :not_given,
+    spend_control: :not_given,
+    metadata: :not_given
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +76,12 @@ defmodule OctridevOpenai.Models.UpdateAgentSessionParams do
 
   defp fields do
     [
-      spend_control: [type: {:nullable, SessionSpendControlParam}],
+      expires_after: [type: {:nullable, SessionExpirationParam}],
+      access_programs: [type: {:nullable, AccessProgramsUpdateParam}],
+      prompt_cache_options: [type: {:nullable, PromptCacheOptionsParam2}],
+      vault_ids: [type: {:nullable, {:list, {:constrained, :string, [max_length: 1_048_576]}}}, max_items: 16_384],
+      review: [type: SessionReviewParam],
+      spend_control: [type: {:nullable, SessionBudgetControlParams}],
       agent: [type: UpdateSessionAgentParam],
       metadata: [type: {:nullable, {:map, {:constrained, :string, [max_length: 512]}}}]
     ]

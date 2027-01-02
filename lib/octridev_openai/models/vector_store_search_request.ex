@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreSearchRequest do
   @moduledoc """
-  The vector store search request object of the API.
-
   ## Fields
 
     * `:query` - A query string for a search

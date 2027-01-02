@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DeleteAssistantResponse do
-  @moduledoc """
-  The delete assistant response object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:deleted`
-    * `:object`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           id: String.t(),
           deleted: boolean(),
-          object: :"assistant.deleted" | String.t(),
+          object: :"assistant.deleted",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :deleted, :object]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :deleted, :object, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"assistant.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +23,7 @@ defmodule OctridevOpenai.Models.DeleteAssistantResponse do
     [
       id: [type: :string, required: true],
       deleted: [type: :boolean, required: true],
-      object: [type: {:enum, :open, [:"assistant.deleted"]}, required: true]
+      object: [type: {:enum, :strict, [:"assistant.deleted"]}, default: :"assistant.deleted", required: true]
     ]
   end
 

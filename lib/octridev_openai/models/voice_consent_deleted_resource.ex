@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VoiceConsentDeletedResource do
   @moduledoc """
-  The voice consent deleted resource object of the API.
-
   ## Fields
 
     * `:id` - The consent recording identifier.
@@ -16,14 +14,14 @@ defmodule OctridevOpenai.Models.VoiceConsentDeletedResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"audio.voice_consent" | String.t(),
+          object: :"audio.voice_consent",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"audio.voice_consent", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +30,7 @@ defmodule OctridevOpenai.Models.VoiceConsentDeletedResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"audio.voice_consent"]}, required: true],
+      object: [type: {:enum, :strict, [:"audio.voice_consent"]}, default: :"audio.voice_consent", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

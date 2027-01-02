@@ -41,7 +41,7 @@ defmodule OctridevOpenai.Models.RealtimeResponse do
 
   @type t :: %__MODULE__{
           id: String.t() | nil,
-          object: :"realtime.response" | String.t() | nil,
+          object: :"realtime.response" | nil,
           status: :completed | :cancelled | :failed | :incomplete | :in_progress | String.t() | nil,
           status_details: StatusDetails.t() | nil,
           output: [RealtimeConversationItem.t()] | nil,
@@ -50,12 +50,11 @@ defmodule OctridevOpenai.Models.RealtimeResponse do
           usage: Usage.t() | nil,
           conversation_id: String.t() | nil,
           output_modalities: [:text | :audio | String.t()] | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil
+          max_output_tokens: integer() | :inf | term() | nil
         }
 
   defstruct [
     :id,
-    :object,
     :status,
     :status_details,
     :output,
@@ -64,7 +63,8 @@ defmodule OctridevOpenai.Models.RealtimeResponse do
     :usage,
     :conversation_id,
     :output_modalities,
-    :max_output_tokens
+    :max_output_tokens,
+    object: :"realtime.response"
   ]
 
   @doc false
@@ -74,7 +74,7 @@ defmodule OctridevOpenai.Models.RealtimeResponse do
   defp fields do
     [
       id: [type: :string],
-      object: [type: {:enum, :open, [:"realtime.response"]}],
+      object: [type: {:enum, :strict, [:"realtime.response"]}, default: :"realtime.response"],
       status: [type: {:enum, :open, [:completed, :cancelled, :failed, :incomplete, :in_progress]}],
       status_details: [type: StatusDetails],
       output: [type: {:list, RealtimeConversationItem}],
@@ -83,7 +83,7 @@ defmodule OctridevOpenai.Models.RealtimeResponse do
       usage: [type: Usage],
       conversation_id: [type: :string],
       output_modalities: [type: {:list, {:enum, :open, [:text, :audio]}}],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}]
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}]
     ]
   end
 

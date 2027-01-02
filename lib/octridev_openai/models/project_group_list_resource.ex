@@ -18,16 +18,16 @@ defmodule OctridevOpenai.Models.ProjectGroupListResource do
   alias OctridevOpenai.Models.ProjectGroup
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [ProjectGroup.t()],
           has_more: boolean(),
           next: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more, :next]
+  @enforce_keys [:data, :has_more, :next]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :has_more, :next, additional_properties: %{}]
+  defstruct [:data, :has_more, :next, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +35,7 @@ defmodule OctridevOpenai.Models.ProjectGroupListResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, ProjectGroup}, required: true],
       has_more: [type: :boolean, required: true],
       next: [type: {:nullable, :string}, required: true]

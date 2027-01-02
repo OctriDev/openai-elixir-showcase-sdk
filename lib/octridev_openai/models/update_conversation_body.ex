@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UpdateConversationBody do
   @moduledoc """
-  The update conversation body object of the API.
-
   ## Fields
 
     * `:metadata` - Set of 16 key-value pairs that can be attached to an object. This can be

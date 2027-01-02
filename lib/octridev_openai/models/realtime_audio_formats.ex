@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeAudioFormats do
   @moduledoc """
-  The realtime audio formats object of the API.
-
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.
   """

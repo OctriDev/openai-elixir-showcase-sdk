@@ -3,15 +3,16 @@
 
 defmodule OctridevOpenai.Models.LiveHostedShellContainerAutoParam do
   @moduledoc """
-  The live hosted shell container auto param object of the API.
-
   ## Fields
 
     * `:type` - Automatically creates a container for this request
     * `:file_ids` - An optional list of uploaded files to make available to your code.
     * `:memory_limit`
     * `:network_policy`
-    * `:skills` - An optional list of skills referenced by id or inline data.
+    * `:skills` - An optional list of skills referenced by id or inline data. Across all
+      inline skills in this list, decoded ZIP data must total at most 50 MiB
+      and Base64 text must total at most 70,254,592 characters, including line
+      breaks. Skill references do not count toward these limits.
   """
 
   alias OctridevOpenai.Internal.Codec

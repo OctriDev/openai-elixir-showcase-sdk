@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateEvalCompletionsRunDataSource.SamplingParams do
   @moduledoc """
-  The sampling params object of the API.
-
   ## Fields
 
     * `:reasoning_effort`

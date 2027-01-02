@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveFileSearchToolInputParam do
-  @moduledoc """
-  The live file search tool input param object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

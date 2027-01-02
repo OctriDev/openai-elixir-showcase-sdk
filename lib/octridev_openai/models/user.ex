@@ -30,7 +30,7 @@ defmodule OctridevOpenai.Models.User do
   alias OctridevOpenai.Models.User.Projects
 
   @type t :: %__MODULE__{
-          object: :"organization.user" | String.t(),
+          object: :"organization.user",
           id: String.t(),
           name: String.t() | nil,
           email: String.t() | nil,
@@ -49,10 +49,9 @@ defmodule OctridevOpenai.Models.User do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :added_at]
+  @enforce_keys [:id, :added_at]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :name,
     :email,
@@ -68,6 +67,7 @@ defmodule OctridevOpenai.Models.User do
     :technical_level,
     :developer_persona,
     :projects,
+    object: :"organization.user",
     additional_properties: %{}
   ]
 
@@ -77,7 +77,7 @@ defmodule OctridevOpenai.Models.User do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.user"]}, required: true],
+      object: [type: {:enum, :strict, [:"organization.user"]}, default: :"organization.user", required: true],
       id: [type: :string, required: true],
       name: [type: {:nullable, :string}],
       email: [type: {:nullable, :string}],

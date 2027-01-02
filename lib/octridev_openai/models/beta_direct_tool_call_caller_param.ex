@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaDirectToolCallCallerParam do
   @moduledoc """
-  The beta direct tool call caller param object of the API.
-
   ## Fields
 
     * `:type` - The caller type. Always `direct`.

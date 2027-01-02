@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaModerationPolicyParam do
-  @moduledoc """
-  The policy to apply to moderated response input and output.
-
-  ## Fields
-
-    * `:input`
-    * `:output`
-  """
+  @moduledoc "The policy to apply to moderated response input and output."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.BetaModerationConfigParam

@@ -7,7 +7,7 @@ defmodule OctridevOpenai.Models.Eval do
   represents a task to be done for your LLM integration. Like:
    - Improve the quality of my chatbot
    - See how well my chatbot handles customer support
-   - Check if o4-mini is better at my usecase than gpt-6-astra
+   - Compare how different models perform on the same task
 
   ## Fields
 
@@ -24,7 +24,7 @@ defmodule OctridevOpenai.Models.Eval do
   alias OctridevOpenai.Models.{EvalDataSourceConfig, EvalTestingCriteriaItem}
 
   @type t :: %__MODULE__{
-          object: :eval | String.t(),
+          object: :eval,
           id: String.t(),
           name: String.t(),
           data_source_config: EvalDataSourceConfig.t(),
@@ -34,16 +34,16 @@ defmodule OctridevOpenai.Models.Eval do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :data_source_config, :testing_criteria, :created_at, :metadata]
+  @enforce_keys [:id, :name, :data_source_config, :testing_criteria, :created_at, :metadata]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :name,
     :data_source_config,
     :testing_criteria,
     :created_at,
     :metadata,
+    object: :eval,
     additional_properties: %{}
   ]
 
@@ -53,7 +53,7 @@ defmodule OctridevOpenai.Models.Eval do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:eval]}, required: true],
+      object: [type: {:enum, :strict, [:eval]}, default: :eval, required: true],
       id: [type: :string, required: true],
       name: [type: :string, required: true],
       data_source_config: [type: EvalDataSourceConfig, required: true],

@@ -24,7 +24,8 @@ defmodule OctridevOpenai.Models.LiveSidebandClientEvent do
     LiveResponseItemCreateParam,
     LiveSessionCloseParam,
     LiveSessionUpdateParam,
-    LiveThinkingAppendParam
+    LiveThinkingAppendParam,
+    LiveTransportDTMFSendParam
   }
 
   @type t ::
@@ -32,6 +33,7 @@ defmodule OctridevOpenai.Models.LiveSidebandClientEvent do
           | LiveInputAudioMuteParam.t()
           | LiveInputAudioUnmuteParam.t()
           | LiveOutputAudioFixturePlayParam.t()
+          | LiveTransportDTMFSendParam.t()
           | LiveInstructionsAppendParam.t()
           | LiveThinkingAppendParam.t()
           | LiveCommentaryAppendParam.t()
@@ -52,6 +54,7 @@ defmodule OctridevOpenai.Models.LiveSidebandClientEvent do
        LiveInputAudioMuteParam,
        LiveInputAudioUnmuteParam,
        LiveOutputAudioFixturePlayParam,
+       LiveTransportDTMFSendParam,
        LiveInstructionsAppendParam,
        LiveThinkingAppendParam,
        LiveCommentaryAppendParam,
@@ -69,6 +72,7 @@ defmodule OctridevOpenai.Models.LiveSidebandClientEvent do
          "session.input_audio.mute" => LiveInputAudioMuteParam,
          "session.input_audio.unmute" => LiveInputAudioUnmuteParam,
          "session.output_audio.fixture.play" => LiveOutputAudioFixturePlayParam,
+         "transport.dtmf.send" => LiveTransportDTMFSendParam,
          "session.instructions.append" => LiveInstructionsAppendParam,
          "session.thinking.append" => LiveThinkingAppendParam,
          "session.commentary.append" => LiveCommentaryAppendParam,

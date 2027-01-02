@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.UserMessageItem do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread_item" | String.t(),
+          object: :"chatkit.thread_item",
           created_at: integer(),
           thread_id: String.t(),
           type: :"chatkit.user_message",
@@ -32,16 +32,16 @@ defmodule OctridevOpenai.Models.UserMessageItem do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :thread_id, :content, :attachments, :inference_options]
+  @enforce_keys [:id, :created_at, :thread_id, :content, :attachments, :inference_options]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :content,
     :attachments,
     :inference_options,
+    object: :"chatkit.thread_item",
     type: :"chatkit.user_message",
     additional_properties: %{}
   ]
@@ -53,7 +53,7 @@ defmodule OctridevOpenai.Models.UserMessageItem do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread_item"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread_item"]}, default: :"chatkit.thread_item", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:"chatkit.user_message"]}, default: :"chatkit.user_message", required: true],

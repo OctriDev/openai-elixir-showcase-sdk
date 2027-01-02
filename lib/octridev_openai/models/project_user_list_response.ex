@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ProjectUserListResponse do
-  @moduledoc """
-  The project user list response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-    * `:first_id`
-    * `:last_id`
-    * `:has_more`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ProjectUser
 

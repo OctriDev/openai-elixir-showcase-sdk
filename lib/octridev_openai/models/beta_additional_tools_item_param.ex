@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaAdditionalToolsItemParam do
   @moduledoc """
-  The beta additional tools item param object of the API.
-
   ## Fields
 
     * `:agent`
@@ -16,14 +14,14 @@ defmodule OctridevOpenai.Models.BetaAdditionalToolsItemParam do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTagParam, BetaTool}
+  alias OctridevOpenai.Models.{BetaAgentTagParam, BetaReplayTool}
 
   @type t :: %__MODULE__{
           agent: BetaAgentTagParam.t() | nil | :not_given,
           id: String.t() | nil | :not_given,
           type: :additional_tools,
-          role: :developer | String.t(),
-          tools: [BetaTool.t()],
+          role: :developer,
+          tools: [BetaReplayTool.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -32,13 +30,20 @@ defmodule OctridevOpenai.Models.BetaAdditionalToolsItemParam do
           optional(:agent) => BetaAgentTagParam.t() | BetaAgentTagParam.params() | nil,
           optional(:id) => String.t() | nil,
           optional(:type) => :additional_tools,
-          required(:role) => :developer | String.t(),
-          required(:tools) => [BetaTool.t()]
+          optional(:role) => :developer,
+          required(:tools) => [BetaReplayTool.t()]
         }
 
-  @enforce_keys [:role, :tools]
+  @enforce_keys [:tools]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:role, :tools, agent: :not_given, id: :not_given, type: :additional_tools, additional_properties: %{}]
+  defstruct [
+    :tools,
+    agent: :not_given,
+    id: :not_given,
+    type: :additional_tools,
+    role: :developer,
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -49,8 +54,8 @@ defmodule OctridevOpenai.Models.BetaAdditionalToolsItemParam do
       agent: [type: {:nullable, BetaAgentTagParam}],
       id: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:additional_tools]}, default: :additional_tools, required: true],
-      role: [type: {:enum, :open, [:developer]}, required: true],
-      tools: [type: {:list, BetaTool}, required: true]
+      role: [type: {:enum, :strict, [:developer]}, default: :developer, required: true],
+      tools: [type: {:list, BetaReplayTool}, required: true]
     ]
   end
 

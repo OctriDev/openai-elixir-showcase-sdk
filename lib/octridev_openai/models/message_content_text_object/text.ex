@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.MessageContentTextObject.Text do
   @moduledoc """
-  The text object of the API.
-
   ## Fields
 
     * `:value` - The data that makes up the text.

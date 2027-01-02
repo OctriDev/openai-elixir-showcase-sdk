@@ -2,26 +2,19 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.TokenCountsResource do
-  @moduledoc """
-  Token counts
-
-  ## Fields
-
-    * `:object`
-    * `:input_tokens`
-  """
+  @moduledoc "Token counts"
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"response.input_tokens" | String.t(),
+          object: :"response.input_tokens",
           input_tokens: integer(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :input_tokens]
+  @enforce_keys [:input_tokens]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :input_tokens, additional_properties: %{}]
+  defstruct [:input_tokens, object: :"response.input_tokens", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +22,7 @@ defmodule OctridevOpenai.Models.TokenCountsResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"response.input_tokens"]}, required: true],
+      object: [type: {:enum, :strict, [:"response.input_tokens"]}, default: :"response.input_tokens", required: true],
       input_tokens: [type: :integer, required: true]
     ]
   end

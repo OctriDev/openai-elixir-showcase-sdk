@@ -22,15 +22,22 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.input_audio_transcription.delta" | String.t(),
+          type: :"conversation.item.input_audio_transcription.delta",
           item_id: String.t(),
           content_index: integer() | nil,
           delta: String.t() | nil,
           logprobs: [LogProbProperties.t()] | nil
         }
 
-  @enforce_keys [:event_id, :type, :item_id]
-  defstruct [:event_id, :type, :item_id, :content_index, :delta, :logprobs]
+  @enforce_keys [:event_id, :item_id]
+  defstruct [
+    :event_id,
+    :item_id,
+    :content_index,
+    :delta,
+    :logprobs,
+    type: :"conversation.item.input_audio_transcription.delta"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,7 +46,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.input_audio_transcription.delta"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.input_audio_transcription.delta"]},
+        default: :"conversation.item.input_audio_transcription.delta",
+        required: true
+      ],
       item_id: [type: :string, required: true],
       content_index: [type: :integer],
       delta: [type: :string],

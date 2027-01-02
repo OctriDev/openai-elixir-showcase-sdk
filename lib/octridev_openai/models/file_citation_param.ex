@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.FileCitationParam do
   @moduledoc """
-  The file citation param object of the API.
-
   ## Fields
 
     * `:type` - The citation type. Always `file_citation`.
@@ -16,14 +14,14 @@ defmodule OctridevOpenai.Models.FileCitationParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :file_citation | String.t(),
+          type: :file_citation,
           index: integer(),
           file_id: String.t(),
           filename: String.t()
         }
 
-  @enforce_keys [:type, :index, :file_id, :filename]
-  defstruct [:type, :index, :file_id, :filename]
+  @enforce_keys [:index, :file_id, :filename]
+  defstruct [:index, :file_id, :filename, type: :file_citation]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +29,7 @@ defmodule OctridevOpenai.Models.FileCitationParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:file_citation]}, required: true],
+      type: [type: {:enum, :strict, [:file_citation]}, default: :file_citation, required: true],
       index: [type: :integer, required: true, min: 0],
       file_id: [type: :string, required: true],
       filename: [type: :string, required: true]

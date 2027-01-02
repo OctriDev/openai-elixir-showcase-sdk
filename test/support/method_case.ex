@@ -39,12 +39,30 @@ defmodule OctridevOpenai.MethodCase do
     {leading, options} = if call["client"], do: {[client], options}, else: {[], [client: client] ++ options}
 
     result =
-      apply(module, String.to_existing_atom(call["function"]), leading ++ call["arguments"] ++ params ++ [options])
+      apply(
+        module,
+        String.to_existing_atom(call["function"]),
+        leading ++ Enum.map(call["arguments"], &built/1) ++ params ++ [options]
+      )
 
     if call["streaming"], do: result |> first_item() |> wrap(call["itemPath"]), else: result
   end
 
-  defp with_atom_keys(document), do: Map.new(document, fn {name, value} -> {String.to_existing_atom(name), value} end)
+  defp with_atom_keys(document) do
+    Map.new(document, fn {name, value} -> {String.to_existing_atom(name), built(value)} end)
+  end
+
+  # A model as the map a caller writes, whose names have to be fields of it.
+  defp built(%{"$model" => module, "fields" => fields}) do
+    # The names of its fields are known once the model is loaded.
+    module = Code.ensure_loaded!(Module.concat([module]))
+    given = with_atom_keys(fields)
+    _model = struct!(module, given)
+    given
+  end
+
+  defp built(values) when is_list(values), do: Enum.map(values, &built/1)
+  defp built(value), do: value
 
   # The request of a stream is sent, and an item decoded, when it is read.
   defp first_item(stream) do
@@ -58,7 +76,7 @@ defmodule OctridevOpenai.MethodCase do
   defp wrap({:ok, item}, path) when is_list(path), do: {:ok, List.foldr(path, plain(item), &%{&1 => &2})}
   defp wrap(result, _path), do: result
 
-  defp base_url, do: System.fetch_env!("SDK_METHOD_TEST_BASE_URL")
+  defp base_url, do: System.fetch_env!("SDK_METHOD_TEST_BASE_URL") <> "/__example"
 
   defp check(%{"id" => id, "response" => %{"kind" => "error"} = expected}, result) do
     assert {:error, %HTTPError{} = error} = result, id

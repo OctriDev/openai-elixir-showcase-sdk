@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaResponseLogProb.TopLogprobsItem do
   @moduledoc """
-  The top logprobs item object of the API.
-
   ## Fields
 
     * `:token` - A possible text token.

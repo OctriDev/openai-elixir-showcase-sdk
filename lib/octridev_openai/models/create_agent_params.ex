@@ -7,6 +7,10 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
 
   ## Fields
 
+    * `:default_environment` - The default environment for new sessions. Omit it to choose an
+      environment at session creation.
+    * `:experimental` - Experimental agent settings. All experimental features default to
+      disabled.
     * `:metadata` - Up to 16 string key-value pairs, with keys up to 64 and values up to 512
       characters. Omission or null defaults to an empty map.
     * `:name` - A human-readable name for the agent. Omission or null leaves the agent
@@ -23,11 +27,15 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
       must fit within 3 MiB (3,145,728 bytes) of compact UTF-8 JSON.
     * `:multi_agent` - Configuration for creating and coordinating subagents. Subagent tools
       are disabled by default.
+    * `:compaction` - Context compaction settings.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AgentEnvironmentParam,
+    CompactionParam,
+    ExperimentalConfigParam,
     MultiAgentConfigCurrentParam,
     PersistedAgentToolConfigParam,
     ReasoningParam,
@@ -36,6 +44,8 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
   }
 
   @type t :: %__MODULE__{
+          default_environment: AgentEnvironmentParam.t() | nil | :not_given,
+          experimental: ExperimentalConfigParam.t() | nil,
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given,
           name: String.t() | nil | :not_given,
           model: String.t(),
@@ -44,11 +54,14 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
           service_tier: ServiceTierParam.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
           tools: [PersistedAgentToolConfigParam.t()] | nil | :not_given,
-          multi_agent: MultiAgentConfigCurrentParam.t() | nil | :not_given
+          multi_agent: MultiAgentConfigCurrentParam.t() | nil | :not_given,
+          compaction: CompactionParam.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:default_environment) => AgentEnvironmentParam.t() | nil,
+          optional(:experimental) => ExperimentalConfigParam.t() | ExperimentalConfigParam.params(),
           optional(:metadata) => %{optional(String.t() | atom()) => String.t()} | nil,
           optional(:name) => String.t() | nil,
           required(:model) => String.t(),
@@ -57,12 +70,15 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
           optional(:service_tier) => ServiceTierParam.t() | nil,
           optional(:instructions) => String.t() | nil,
           optional(:tools) => [PersistedAgentToolConfigParam.t()] | nil,
-          optional(:multi_agent) => MultiAgentConfigCurrentParam.t() | MultiAgentConfigCurrentParam.params() | nil
+          optional(:multi_agent) => MultiAgentConfigCurrentParam.t() | MultiAgentConfigCurrentParam.params() | nil,
+          optional(:compaction) => CompactionParam.t() | CompactionParam.params() | nil
         }
 
   @enforce_keys [:model]
   defstruct [
+    :experimental,
     :model,
+    default_environment: :not_given,
     metadata: :not_given,
     name: :not_given,
     reasoning: :not_given,
@@ -70,7 +86,8 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
     service_tier: :not_given,
     instructions: :not_given,
     tools: :not_given,
-    multi_agent: :not_given
+    multi_agent: :not_given,
+    compaction: :not_given
   ]
 
   @doc false
@@ -79,6 +96,8 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
 
   defp fields do
     [
+      default_environment: [type: {:nullable, AgentEnvironmentParam}],
+      experimental: [type: ExperimentalConfigParam],
       metadata: [type: {:nullable, {:map, {:constrained, :string, [max_length: 512]}}}],
       name: [type: {:nullable, :string}, max_length: 128],
       model: [type: :string, required: true, max_length: 1_048_576],
@@ -87,7 +106,8 @@ defmodule OctridevOpenai.Models.CreateAgentParams do
       service_tier: [type: {:nullable, ServiceTierParam}],
       instructions: [type: {:nullable, :string}, max_length: 1_048_576],
       tools: [type: {:nullable, {:list, PersistedAgentToolConfigParam}}, max_items: 2000],
-      multi_agent: [type: {:nullable, MultiAgentConfigCurrentParam}]
+      multi_agent: [type: {:nullable, MultiAgentConfigCurrentParam}],
+      compaction: [type: {:nullable, CompactionParam}]
     ]
   end
 

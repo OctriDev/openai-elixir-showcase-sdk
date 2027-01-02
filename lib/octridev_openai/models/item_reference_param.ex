@@ -14,14 +14,14 @@ defmodule OctridevOpenai.Models.ItemReferenceParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :item_reference | String.t() | nil | :not_given,
+          type: :item_reference | nil | :not_given,
           id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => :item_reference | String.t() | nil,
+          optional(:type) => :item_reference | nil,
           required(:id) => String.t()
         }
 
@@ -35,7 +35,7 @@ defmodule OctridevOpenai.Models.ItemReferenceParam do
 
   defp fields do
     [
-      type: [type: {:nullable, {:enum, :open, [:item_reference]}}],
+      type: [type: {:nullable, {:enum, :strict, [:item_reference]}}],
       id: [type: :string, required: true]
     ]
   end

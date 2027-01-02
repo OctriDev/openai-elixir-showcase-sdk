@@ -3,12 +3,13 @@
 
 defmodule OctridevOpenai.Models.HostedSkillParamSkillReference do
   @moduledoc """
-  References a skill uploaded through the Skills API.
+  References a skill by ID.
 
   ## Fields
 
     * `:type` - The type of the object. Always `skill_reference`.
-    * `:skill_id` - The ID of the skill created through `/v1/skills`.
+    * `:skill_id` - A project skill ID from `/v1/skills`. Beta agent environments also
+      accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
     * `:version` - The skill version, a positive integer or `latest`; omission selects the
       default.
   """

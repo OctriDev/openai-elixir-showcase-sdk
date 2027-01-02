@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.LiveInitialAssistantMessageItemParam do
 
   @type t :: %__MODULE__{
           id: String.t() | nil | :not_given,
-          type: :message | String.t() | nil,
+          type: :message | nil,
           status: LiveInitialMessageStatus.t() | nil | :not_given,
           role: :assistant,
           content: [LiveInitialAssistantMessageItemParamContentItem.t()]
@@ -29,14 +29,14 @@ defmodule OctridevOpenai.Models.LiveInitialAssistantMessageItemParam do
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:id) => String.t() | nil,
-          optional(:type) => :message | String.t(),
+          optional(:type) => :message,
           optional(:status) => LiveInitialMessageStatus.t() | nil,
           optional(:role) => :assistant,
           required(:content) => [LiveInitialAssistantMessageItemParamContentItem.t()]
         }
 
   @enforce_keys [:content]
-  defstruct [:type, :content, id: :not_given, status: :not_given, role: :assistant]
+  defstruct [:content, id: :not_given, type: :message, status: :not_given, role: :assistant]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -45,7 +45,7 @@ defmodule OctridevOpenai.Models.LiveInitialAssistantMessageItemParam do
   defp fields do
     [
       id: [type: {:nullable, :string}],
-      type: [type: {:enum, :open, [:message]}],
+      type: [type: {:enum, :strict, [:message]}, default: :message],
       status: [type: {:nullable, LiveInitialMessageStatus}],
       role: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       content: [

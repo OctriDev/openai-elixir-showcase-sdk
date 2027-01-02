@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreFileContentResponse.DataItem do
   @moduledoc """
-  The data item object of the API.
-
   ## Fields
 
     * `:type` - The content type (currently only `"text"`)

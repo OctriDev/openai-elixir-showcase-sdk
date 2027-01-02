@@ -2,8 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveConnectParams do
-  @moduledoc "The live connect params object of the API."
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{}

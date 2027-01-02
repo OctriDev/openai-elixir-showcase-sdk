@@ -17,16 +17,16 @@ defmodule OctridevOpenai.Models.VectorStoreFileContentResponse do
   alias OctridevOpenai.Models.VectorStoreFileContentResponse.DataItem
 
   @type t :: %__MODULE__{
-          object: :"vector_store.file_content.page" | String.t(),
+          object: :"vector_store.file_content.page",
           data: [DataItem.t()],
           has_more: boolean(),
           next_page: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more, :next_page]
+  @enforce_keys [:data, :has_more, :next_page]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :has_more, :next_page, additional_properties: %{}]
+  defstruct [:data, :has_more, :next_page, object: :"vector_store.file_content.page", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,11 @@ defmodule OctridevOpenai.Models.VectorStoreFileContentResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"vector_store.file_content.page"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"vector_store.file_content.page"]},
+        default: :"vector_store.file_content.page",
+        required: true
+      ],
       data: [type: {:list, DataItem}, required: true],
       has_more: [type: :boolean, required: true],
       next_page: [type: {:nullable, :string}, required: true]

@@ -21,7 +21,7 @@ defmodule OctridevOpenai.Models.AdminApiKey do
   alias OctridevOpenai.Models.AdminApiKey.Owner
 
   @type t :: %__MODULE__{
-          object: :"organization.admin_api_key" | String.t(),
+          object: :"organization.admin_api_key",
           id: String.t(),
           name: String.t() | nil,
           redacted_value: String.t(),
@@ -32,10 +32,9 @@ defmodule OctridevOpenai.Models.AdminApiKey do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :redacted_value, :created_at, :expires_at, :owner]
+  @enforce_keys [:id, :redacted_value, :created_at, :expires_at, :owner]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
     :id,
     :name,
     :redacted_value,
@@ -43,6 +42,7 @@ defmodule OctridevOpenai.Models.AdminApiKey do
     :expires_at,
     :last_used_at,
     :owner,
+    object: :"organization.admin_api_key",
     additional_properties: %{}
   ]
 
@@ -52,7 +52,11 @@ defmodule OctridevOpenai.Models.AdminApiKey do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.admin_api_key"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.admin_api_key"]},
+        default: :"organization.admin_api_key",
+        required: true
+      ],
       id: [type: :string, required: true],
       name: [type: {:nullable, :string}],
       redacted_value: [type: :string, required: true],

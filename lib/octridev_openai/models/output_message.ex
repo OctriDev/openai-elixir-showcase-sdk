@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.OutputMessage do
   @type t :: %__MODULE__{
           id: String.t(),
           type: :message,
-          role: :assistant | String.t(),
+          role: :assistant,
           content: [OutputMessageContent.t()],
           phase: MessagePhase.t() | nil | :not_given,
           status: :in_progress | :completed | :incomplete | String.t(),
@@ -33,15 +33,15 @@ defmodule OctridevOpenai.Models.OutputMessage do
   @type params :: %{
           required(:id) => String.t(),
           optional(:type) => :message,
-          required(:role) => :assistant | String.t(),
+          optional(:role) => :assistant,
           required(:content) => [OutputMessageContent.t()],
           optional(:phase) => MessagePhase.t() | nil,
           required(:status) => :in_progress | :completed | :incomplete | String.t()
         }
 
-  @enforce_keys [:id, :role, :content, :status]
+  @enforce_keys [:id, :content, :status]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :role, :content, :status, type: :message, phase: :not_given, additional_properties: %{}]
+  defstruct [:id, :content, :status, type: :message, role: :assistant, phase: :not_given, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -51,7 +51,7 @@ defmodule OctridevOpenai.Models.OutputMessage do
     [
       id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
-      role: [type: {:enum, :open, [:assistant]}, required: true],
+      role: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       content: [type: {:list, OutputMessageContent}, required: true],
       phase: [type: {:nullable, MessagePhase}],
       status: [type: {:enum, :open, [:in_progress, :completed, :incomplete]}, required: true]

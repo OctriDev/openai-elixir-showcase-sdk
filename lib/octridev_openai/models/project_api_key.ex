@@ -7,10 +7,13 @@ defmodule OctridevOpenai.Models.ProjectApiKey do
 
   ## Fields
 
+    * `:spend_limit`
     * `:object` - The object type, which is always `organization.project.api_key`
     * `:redacted_value` - The redacted value of the API key
     * `:name` - The name of the API key
     * `:created_at` - The Unix timestamp (in seconds) of when the API key was created
+    * `:status`
+    * `:deleted_at`
     * `:expires_at` - The Unix timestamp (in seconds) when the API key expires, or null if it
       does not expire.
     * `:last_used_at` - The Unix timestamp (in seconds) of when the API key was last used.
@@ -21,13 +24,17 @@ defmodule OctridevOpenai.Models.ProjectApiKey do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.{ApiKeySpendLimitBody, ProjectApiKeyStatus}
   alias OctridevOpenai.Models.ProjectApiKey.Owner
 
   @type t :: %__MODULE__{
-          object: :"organization.project.api_key" | String.t(),
+          spend_limit: ApiKeySpendLimitBody.t() | nil,
+          object: :"organization.project.api_key",
           redacted_value: String.t(),
           name: String.t(),
           created_at: integer(),
+          status: ProjectApiKeyStatus.t(),
+          deleted_at: integer() | nil,
           expires_at: integer() | nil,
           last_used_at: integer() | nil,
           id: String.t(),
@@ -36,18 +43,21 @@ defmodule OctridevOpenai.Models.ProjectApiKey do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :redacted_value, :name, :created_at, :last_used_at, :id, :owner_project_access, :owner]
+  @enforce_keys [:redacted_value, :name, :created_at, :status, :last_used_at, :id, :owner_project_access, :owner]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
-    :object,
+    :spend_limit,
     :redacted_value,
     :name,
     :created_at,
+    :status,
+    :deleted_at,
     :expires_at,
     :last_used_at,
     :id,
     :owner_project_access,
     :owner,
+    object: :"organization.project.api_key",
     additional_properties: %{}
   ]
 
@@ -57,10 +67,17 @@ defmodule OctridevOpenai.Models.ProjectApiKey do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.api_key"]}, required: true],
+      spend_limit: [type: {:nullable, ApiKeySpendLimitBody}],
+      object: [
+        type: {:enum, :strict, [:"organization.project.api_key"]},
+        default: :"organization.project.api_key",
+        required: true
+      ],
       redacted_value: [type: :string, required: true],
       name: [type: :string, required: true],
       created_at: [type: :integer, required: true],
+      status: [type: ProjectApiKeyStatus, required: true],
+      deleted_at: [type: {:nullable, :integer}],
       expires_at: [type: {:nullable, :integer}],
       last_used_at: [type: {:nullable, :integer}, required: true],
       id: [type: :string, required: true],

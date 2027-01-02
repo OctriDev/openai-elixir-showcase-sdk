@@ -9,21 +9,46 @@ defmodule OctridevOpenai.Models.BetaResponsesClientEvent do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaResponseInjectEvent, BetaResponsesClientEventResponseCreate, BetaResponseSteerEvent}
+
+  alias OctridevOpenai.Models.{
+    BetaResponseContentPartBufferAppendEvent,
+    BetaResponseContentPartBufferCreateEvent,
+    BetaResponseContentPartBufferDeleteEvent,
+    BetaResponseInjectEvent,
+    BetaResponsesClientEventResponseCreate,
+    BetaResponseSteerEvent
+  }
 
   @type t ::
-          BetaResponsesClientEventResponseCreate.t() | BetaResponseSteerEvent.t() | BetaResponseInjectEvent.t() | map()
+          BetaResponsesClientEventResponseCreate.t()
+          | BetaResponseSteerEvent.t()
+          | BetaResponseInjectEvent.t()
+          | BetaResponseContentPartBufferCreateEvent.t()
+          | BetaResponseContentPartBufferAppendEvent.t()
+          | BetaResponseContentPartBufferDeleteEvent.t()
+          | map()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [BetaResponsesClientEventResponseCreate, BetaResponseSteerEvent, BetaResponseInjectEvent],
+    {:union,
+     [
+       BetaResponsesClientEventResponseCreate,
+       BetaResponseSteerEvent,
+       BetaResponseInjectEvent,
+       BetaResponseContentPartBufferCreateEvent,
+       BetaResponseContentPartBufferAppendEvent,
+       BetaResponseContentPartBufferDeleteEvent
+     ],
      [
        tag: "type",
        mapping: %{
          "response.create" => BetaResponsesClientEventResponseCreate,
          "response.steer" => BetaResponseSteerEvent,
-         "response.inject" => BetaResponseInjectEvent
+         "response.inject" => BetaResponseInjectEvent,
+         "content_part_buffer.create" => BetaResponseContentPartBufferCreateEvent,
+         "content_part_buffer.append" => BetaResponseContentPartBufferAppendEvent,
+         "content_part_buffer.delete" => BetaResponseContentPartBufferDeleteEvent
        },
        open: true
      ]}

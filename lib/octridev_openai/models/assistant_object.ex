@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.AssistantObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :assistant | String.t(),
+          object: :assistant,
           created_at: integer(),
           name: String.t() | nil,
           description: String.t() | nil,
@@ -52,11 +52,10 @@ defmodule OctridevOpenai.Models.AssistantObject do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :name, :description, :model, :instructions, :tools, :metadata]
+  @enforce_keys [:id, :created_at, :name, :description, :model, :instructions, :tools, :metadata]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :name,
     :description,
@@ -68,6 +67,7 @@ defmodule OctridevOpenai.Models.AssistantObject do
     :temperature,
     :top_p,
     :response_format,
+    object: :assistant,
     additional_properties: %{}
   ]
 
@@ -78,7 +78,7 @@ defmodule OctridevOpenai.Models.AssistantObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:assistant]}, required: true],
+      object: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       created_at: [type: :integer, required: true],
       name: [type: {:nullable, :string}, required: true, max_length: 256],
       description: [type: {:nullable, :string}, required: true, max_length: 512],

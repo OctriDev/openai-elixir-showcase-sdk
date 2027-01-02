@@ -28,11 +28,15 @@ defmodule OctridevOpenai.Models.LiveSidebandServerEvent do
     LiveOutputTranscriptDelta,
     LiveResponseEvent,
     LiveSessionClosed,
+    LiveSessionPaused,
+    LiveSessionResumed,
     LiveSessionStarted,
     LiveSessionUpdated,
     LiveSessionUsageUpdated,
     LiveThinkingAppended,
     LiveTransportAnswered,
+    LiveTransportDTMFReceived,
+    LiveTransportDTMFSent,
     LiveTransportFailed,
     LiveTransportRinging
   }
@@ -41,8 +45,12 @@ defmodule OctridevOpenai.Models.LiveSidebandServerEvent do
           LiveTransportRinging.t()
           | LiveTransportAnswered.t()
           | LiveTransportFailed.t()
+          | LiveTransportDTMFReceived.t()
+          | LiveTransportDTMFSent.t()
           | LiveSessionStarted.t()
           | LiveSessionUpdated.t()
+          | LiveSessionResumed.t()
+          | LiveSessionPaused.t()
           | LiveInputAudioMuted.t()
           | LiveInputAudioUnmuted.t()
           | LiveOutputAudioFixturePlaying.t()
@@ -71,8 +79,12 @@ defmodule OctridevOpenai.Models.LiveSidebandServerEvent do
        LiveTransportRinging,
        LiveTransportAnswered,
        LiveTransportFailed,
+       LiveTransportDTMFReceived,
+       LiveTransportDTMFSent,
        LiveSessionStarted,
        LiveSessionUpdated,
+       LiveSessionResumed,
+       LiveSessionPaused,
        LiveInputAudioMuted,
        LiveInputAudioUnmuted,
        LiveOutputAudioFixturePlaying,
@@ -98,8 +110,12 @@ defmodule OctridevOpenai.Models.LiveSidebandServerEvent do
          "transport.ringing" => LiveTransportRinging,
          "transport.answered" => LiveTransportAnswered,
          "transport.failed" => LiveTransportFailed,
+         "transport.dtmf.received" => LiveTransportDTMFReceived,
+         "transport.dtmf.sent" => LiveTransportDTMFSent,
          "session.started" => LiveSessionStarted,
          "session.updated" => LiveSessionUpdated,
+         "session.resumed" => LiveSessionResumed,
+         "session.paused" => LiveSessionPaused,
          "session.input_audio.muted" => LiveInputAudioMuted,
          "session.input_audio.unmuted" => LiveInputAudioUnmuted,
          "session.output_audio.fixture.playing" => LiveOutputAudioFixturePlaying,

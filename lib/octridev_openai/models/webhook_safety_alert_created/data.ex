@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.WebhookSafetyAlertCreated.Data do
   @moduledoc """
-  The data object of the API.
-
   ## Fields
 
     * `:id` - The safety alert ID to pass to `GET /v1/safety/alerts/{id}`.

@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.VectorStoreObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :vector_store | String.t(),
+          object: :vector_store,
           created_at: integer(),
           name: String.t(),
           usage_bytes: integer(),
@@ -42,11 +42,10 @@ defmodule OctridevOpenai.Models.VectorStoreObject do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :name, :usage_bytes, :file_counts, :status, :last_active_at, :metadata]
+  @enforce_keys [:id, :created_at, :name, :usage_bytes, :file_counts, :status, :last_active_at, :metadata]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :name,
     :usage_bytes,
@@ -56,6 +55,7 @@ defmodule OctridevOpenai.Models.VectorStoreObject do
     :expires_at,
     :last_active_at,
     :metadata,
+    object: :vector_store,
     additional_properties: %{}
   ]
 
@@ -66,7 +66,7 @@ defmodule OctridevOpenai.Models.VectorStoreObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:vector_store]}, required: true],
+      object: [type: {:enum, :strict, [:vector_store]}, default: :vector_store, required: true],
       created_at: [type: :integer, required: true],
       name: [type: :string, required: true],
       usage_bytes: [type: :integer, required: true],

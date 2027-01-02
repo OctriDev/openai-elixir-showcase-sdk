@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaError do
-  @moduledoc """
-  The beta error object of the API.
-
-  ## Fields
-
-    * `:code`
-    * `:message`
-    * `:param`
-    * `:type`
-    * `:misalignment`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.BetaMisalignmentErrorDetailsResource
 

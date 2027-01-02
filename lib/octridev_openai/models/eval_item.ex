@@ -23,7 +23,7 @@ defmodule OctridevOpenai.Models.EvalItem do
   @type t :: %__MODULE__{
           role: :user | :assistant | :system | :developer | String.t(),
           content: EvalItemContent.t(),
-          type: :message | String.t() | nil,
+          type: :message | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -31,12 +31,12 @@ defmodule OctridevOpenai.Models.EvalItem do
   @type params :: %{
           required(:role) => :user | :assistant | :system | :developer | String.t(),
           required(:content) => EvalItemContent.t(),
-          optional(:type) => :message | String.t()
+          optional(:type) => :message
         }
 
   @enforce_keys [:role, :content]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:role, :content, :type, additional_properties: %{}]
+  defstruct [:role, :content, type: :message, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -46,7 +46,7 @@ defmodule OctridevOpenai.Models.EvalItem do
     [
       role: [type: {:enum, :open, [:user, :assistant, :system, :developer]}, required: true],
       content: [type: EvalItemContent, required: true],
-      type: [type: {:enum, :open, [:message]}]
+      type: [type: {:enum, :strict, [:message]}, default: :message]
     ]
   end
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaGrammarSyntax1 do
   @moduledoc """
-  The beta grammar syntax1 values of the API.
-
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
   """

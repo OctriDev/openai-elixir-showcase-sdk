@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateVoiceConsentRequest do
   @moduledoc """
-  The create voice consent request object of the API.
-
   ## Fields
 
     * `:name` - The label to use for this consent recording.

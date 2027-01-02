@@ -24,6 +24,11 @@ defmodule OctridevOpenai.Realtime do
   }
 
   @doc """
+  Creates a Realtime API call over WebRTC and returns the SDP answer needed to
+  complete the peer connection. Provide an SDP offer in the `sdp` field and
+  optionally include `session` configuration to apply before creating the
+  session.
+
   Create a new Realtime API call over WebRTC and receive the SDP answer needed
   to complete the peer connection.
 
@@ -34,7 +39,11 @@ defmodule OctridevOpenai.Realtime do
 
   ## Example
 
-      {:ok, text} = OctridevOpenai.Realtime.create_call(client, %{sdp: "sdp"})
+      {:ok, text} =
+        OctridevOpenai.Realtime.create_call(client, %{
+          sdp: "<SDP offer from RTCPeerConnection.createOffer()>",
+          session: %{type: "realtime", model: "gpt-realtime-2.1"}
+        })
   """
   @spec create_call(
           Client.t(),
@@ -66,10 +75,8 @@ defmodule OctridevOpenai.Realtime do
 
   @doc """
   Accepts an incoming SIP call and configures the Realtime session that handles
-  it. Set `type` to `realtime` and configure session behavior through fields
-  such as `model`, `audio`, and `tools`; `output_modalities` supports text or
-  audio, but not both. The caller is bridged to the model after the session
-  configuration is applied.
+  it. Use `call_id` from the `realtime.call.incoming` webhook and provide the
+  session configuration to apply before bridging the caller to the model.
 
   Accept an incoming SIP call and configure the realtime session that will
   handle it.
@@ -84,7 +91,11 @@ defmodule OctridevOpenai.Realtime do
 
   ## Example
 
-      {:ok, nil} = OctridevOpenai.Realtime.accept_call(client, "call-1", %{type: :realtime})
+      {:ok, nil} =
+        OctridevOpenai.Realtime.accept_call(client, "call-1", %{
+          type: "realtime",
+          model: "gpt-realtime-2.1"
+        })
   """
   @spec accept_call(
           Client.t(),
@@ -246,8 +257,14 @@ defmodule OctridevOpenai.Realtime do
   will be applied to any sessions created using that client secret, but these
   can also be overridden by the client connection.
 
-  [Learn more about authentication with client secrets over
-  WebRTC](https://developers.openai.com/api/docs/guides/realtime-webrtc).
+  To associate a safety identifier with the client secret, send the optional
+  `OpenAI-Safety-Identifier` header from your server. Use a stable,
+  privacy-preserving value of 128 characters or fewer. The Realtime API binds
+  the identifier to the ephemeral token, so the client doesn't need to send the
+  header when it connects.
+
+  [Learn more about using ephemeral tokens with
+  WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime#creating-an-ephemeral-token).
 
   Returns the created client secret and the effective session object. The client
   secret is a string that looks like `ek_1234`.
@@ -260,7 +277,9 @@ defmodule OctridevOpenai.Realtime do
   ## Example
 
       {:ok, realtime_create_client_secret} =
-        OctridevOpenai.Realtime.create_client_secret(client, %{session: %{"type" => "realtime"}})
+        OctridevOpenai.Realtime.create_client_secret(client, %{
+          session: %{"type" => "realtime", "model" => "gpt-realtime-2.1"}
+        })
   """
   @spec create_client_secret(
           Client.t(),
@@ -289,15 +308,20 @@ defmodule OctridevOpenai.Realtime do
   end
 
   @doc """
-  Creates a Realtime session and an ephemeral API key for authenticating
-  client-side connections. Configure the session with fields such as
-  `modalities`, `instructions`, and `tools`; the key expires after one minute.
-  Use the returned `client_secret.value` in client environments instead of a
-  standard API token.
+  Creates an ephemeral API token and Realtime session configuration for
+  authenticating browser clients. Configure session settings such as
+  `modalities`, `turn_detection`, and `tools`; set the session type to
+  `realtime` and the model to `gpt-realtime-2.1` for this legacy route. For new
+  integrations, use `POST /v1/realtime/client_secrets` instead.
 
-  Create an ephemeral API token for use in client-side applications with the
-  Realtime API. Can be configured with the same session parameters as the
-  `session.update` client event.
+  For new integrations, use [Realtime client
+  secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration)
+  via `POST /v1/realtime/client_secrets`. Set `session.type` to `realtime` and
+  `session.model` to `gpt-realtime-2.1`.
+
+  This legacy route uses the older session format. Create an ephemeral API token
+  for use in client-side applications with the Realtime API. Can be configured
+  with the same session parameters as the `session.update` client event.
 
   It responds with a session object, plus a `client_secret` key which contains a
   usable ephemeral API token that can be used to authenticate browser clients
@@ -342,10 +366,16 @@ defmodule OctridevOpenai.Realtime do
   end
 
   @doc """
-  Create an ephemeral API token for use in client-side applications with the
-  Realtime API specifically for realtime transcriptions. Can be configured with
-  the same session parameters as the `transcription_session.update` client
-  event.
+  For new integrations, use [Realtime client
+  secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration)
+  via `POST /v1/realtime/client_secrets`. Set `session.type` to `transcription`
+  and `session.audio.input.transcription.model` to `gpt-live-transcribe`.
+
+  This legacy route uses the older session format. The example uses WebSocket
+  transcription after a committed turn. Create an ephemeral API token for use in
+  client-side applications with the Realtime API specifically for realtime
+  transcriptions. Can be configured with the same session parameters as the
+  `transcription_session.update` client event.
 
   It responds with a session object, plus a `client_secret` key which contains a
   usable ephemeral API token that can be used to authenticate browser clients

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateModerationResponse.ResultsItem do
   @moduledoc """
-  The results item object of the API.
-
   ## Fields
 
     * `:flagged` - Whether any of the below categories are flagged.

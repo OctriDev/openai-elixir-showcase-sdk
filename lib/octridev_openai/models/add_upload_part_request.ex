@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AddUploadPartRequest do
   @moduledoc """
-  The add upload part request object of the API.
-
   ## Fields
 
     * `:data` - The chunk of bytes for this Part.

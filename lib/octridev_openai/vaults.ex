@@ -401,7 +401,7 @@ defmodule OctridevOpenai.Vaults do
 
       {:ok, vault_credential_resource} =
         OctridevOpenai.Vaults.rotate_credential(client, "vault-1", "credential-1", %{
-          metadata: %{}
+          metadata: %{"environment" => "staging"}
         })
   """
   @spec rotate_credential(
@@ -478,6 +478,7 @@ defmodule OctridevOpenai.Vaults do
       403 => ErrorResponse2,
       404 => ErrorResponse2,
       409 => ErrorResponse2,
+      429 => ErrorResponse2,
       500 => ErrorResponse2,
       503 => ErrorResponse2
     }

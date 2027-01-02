@@ -8,6 +8,13 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationUpdateParam do
 
   ## Fields
 
+    * `:acknowledgement_delay_ms` - Milliseconds to wait before requesting an automatic spoken
+      acknowledgement for a delegation. The model may still speak before this
+      delay. Any commentary or thinking appended to the session cancels all
+      pending acknowledgements, including those for other delegations.
+      Defaults to 400 for Decisions sessions and 0 (request immediately) for
+      other sessions. Omission in a session update preserves the current
+      value. Updates apply to subsequent delegations.
     * `:type` - The delegation owner. Always `responses` for tasks handled by the
       Responses API.
     * `:responses` - Responses backend settings to update. Omitted settings keep their
@@ -18,19 +25,12 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationUpdateParam do
   alias OctridevOpenai.Models.LiveResponsesDelegationSettingsUpdateInputParam
 
   @type t :: %__MODULE__{
+          acknowledgement_delay_ms: integer() | nil,
           type: :responses,
           responses: LiveResponsesDelegationSettingsUpdateInputParam.t() | nil
         }
 
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:type) => :responses,
-          optional(:responses) =>
-            LiveResponsesDelegationSettingsUpdateInputParam.t()
-            | LiveResponsesDelegationSettingsUpdateInputParam.params()
-        }
-
-  defstruct [:responses, type: :responses]
+  defstruct [:acknowledgement_delay_ms, :responses, type: :responses]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,6 +38,7 @@ defmodule OctridevOpenai.Models.LiveResponsesDelegationUpdateParam do
 
   defp fields do
     [
+      acknowledgement_delay_ms: [type: :integer, min: 0, max: 800],
       type: [type: {:enum, :strict, [:responses]}, default: :responses, required: true],
       responses: [type: LiveResponsesDelegationSettingsUpdateInputParam]
     ]

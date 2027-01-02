@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaAdditionalTools do
   @moduledoc """
-  The beta additional tools object of the API.
-
   ## Fields
 
     * `:agent` - The agent that produced this item.
@@ -15,14 +13,14 @@ defmodule OctridevOpenai.Models.BetaAdditionalTools do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTag, BetaMessageRole, BetaTool}
+  alias OctridevOpenai.Models.{BetaAgentTag, BetaMessageRole, BetaReplayTool}
 
   @type t :: %__MODULE__{
           agent: BetaAgentTag.t() | nil,
           type: :additional_tools,
           id: String.t(),
           role: BetaMessageRole.t(),
-          tools: [BetaTool.t()],
+          tools: [BetaReplayTool.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -40,7 +38,7 @@ defmodule OctridevOpenai.Models.BetaAdditionalTools do
       type: [type: {:enum, :strict, [:additional_tools]}, default: :additional_tools, required: true],
       id: [type: :string, required: true],
       role: [type: BetaMessageRole, required: true],
-      tools: [type: {:list, BetaTool}, required: true]
+      tools: [type: {:list, BetaReplayTool}, required: true]
     ]
   end
 

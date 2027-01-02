@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.PublicEnvironmentResource do
   @type t :: %__MODULE__{
           type: EnvironmentTypeResource.t(),
           id: String.t(),
-          object: :"agent.environment" | String.t(),
+          object: :"agent.environment",
           status: EnvironmentStatusResource.t(),
           files: [HostedEnvironmentFileResource.t()],
           skills: [HostedSkillResource.t()],
@@ -37,9 +37,9 @@ defmodule OctridevOpenai.Models.PublicEnvironmentResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :id, :object, :status, :files, :skills, :plugins]
+  @enforce_keys [:type, :id, :status, :files, :skills, :plugins]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :id, :object, :status, :files, :skills, :plugins, additional_properties: %{}]
+  defstruct [:type, :id, :status, :files, :skills, :plugins, object: :"agent.environment", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -49,7 +49,7 @@ defmodule OctridevOpenai.Models.PublicEnvironmentResource do
     [
       type: [type: EnvironmentTypeResource, required: true],
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.environment"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.environment"]}, default: :"agent.environment", required: true],
       status: [type: EnvironmentStatusResource, required: true],
       files: [type: {:list, HostedEnvironmentFileResource}, required: true, max_items: 2000],
       skills: [type: {:list, HostedSkillResource}, required: true, max_items: 2000],

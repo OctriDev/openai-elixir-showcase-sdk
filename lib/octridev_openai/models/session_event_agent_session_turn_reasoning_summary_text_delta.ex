@@ -16,6 +16,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryText
     * `:output_index` - The index of the item in the turn output.
     * `:summary_index` - The index of the summary content part.
     * `:delta` - The summary text that was appended.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -29,6 +30,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryText
           output_index: integer(),
           summary_index: integer(),
           delta: String.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -42,6 +44,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryText
     :output_index,
     :summary_index,
     :delta,
+    :obfuscation,
     type: :"agent.session.turn.reasoning_summary_text.delta",
     additional_properties: %{}
   ]
@@ -63,7 +66,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryText
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
       summary_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
-      delta: [type: :string, required: true]
+      delta: [type: :string, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

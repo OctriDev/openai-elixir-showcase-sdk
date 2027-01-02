@@ -19,14 +19,14 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionFailed do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :event | String.t(),
+          object: :event,
           created_at: integer(),
-          type: :"agent.session.failed" | String.t(),
+          type: :"agent.session.failed",
           data: AgentSessionEnvironmentPayloadResource.t()
         }
 
-  @enforce_keys [:id, :object, :created_at, :type, :data]
-  defstruct [:id, :object, :created_at, :type, :data]
+  @enforce_keys [:id, :created_at, :data]
+  defstruct [:id, :created_at, :data, object: :event, type: :"agent.session.failed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,9 +35,9 @@ defmodule OctridevOpenai.Models.WebhookAgentSessionFailed do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:event]}, required: true],
+      object: [type: {:enum, :strict, [:event]}, default: :event, required: true],
       created_at: [type: :integer, required: true],
-      type: [type: {:enum, :open, [:"agent.session.failed"]}, required: true],
+      type: [type: {:enum, :strict, [:"agent.session.failed"]}, default: :"agent.session.failed", required: true],
       data: [type: AgentSessionEnvironmentPayloadResource, required: true]
     ]
   end

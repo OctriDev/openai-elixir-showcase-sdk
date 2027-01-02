@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaFunctionToolParam do
   @moduledoc """
-  The beta function tool param object of the API.
-
   ## Fields
 
     * `:name`

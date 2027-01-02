@@ -18,6 +18,7 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
     * `:action`
     * `:background`
     * `:output_format`
+    * `:svg_usage`
     * `:revised_prompt`
   """
 
@@ -28,7 +29,8 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
     BetaImageBackground,
     BetaImageGenActionEnum,
     BetaImageGenToolCallError,
-    BetaImageOutputFormat
+    BetaImageOutputFormat,
+    BetaSvgUsage
   }
 
   @type t :: %__MODULE__{
@@ -43,6 +45,7 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
           action: BetaImageGenActionEnum.t() | nil | :not_given,
           background: BetaImageBackground.t() | nil | :not_given,
           output_format: BetaImageOutputFormat.t() | nil | :not_given,
+          svg_usage: BetaSvgUsage.t() | nil,
           revised_prompt: String.t() | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
         }
@@ -60,6 +63,7 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
           optional(:action) => BetaImageGenActionEnum.t() | nil,
           optional(:background) => BetaImageBackground.t() | nil,
           optional(:output_format) => BetaImageOutputFormat.t() | nil,
+          optional(:svg_usage) => BetaSvgUsage.t() | BetaSvgUsage.params(),
           optional(:revised_prompt) => String.t() | nil
         }
 
@@ -70,6 +74,7 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
     :status,
     :result,
     :error,
+    :svg_usage,
     agent: :not_given,
     type: :image_generation_call,
     size: :not_given,
@@ -98,6 +103,7 @@ defmodule OctridevOpenai.Models.BetaImageGenToolCall do
       action: [type: {:nullable, BetaImageGenActionEnum}],
       background: [type: {:nullable, BetaImageBackground}],
       output_format: [type: {:nullable, BetaImageOutputFormat}],
+      svg_usage: [type: BetaSvgUsage],
       revised_prompt: [type: {:nullable, :string}]
     ]
   end

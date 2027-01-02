@@ -2,27 +2,20 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.User.Projects do
-  @moduledoc """
-  Projects associated with the user, if included.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-  """
+  @moduledoc "Projects associated with the user, if included."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.User.Projects.DataItem
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [DataItem.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data]
+  @enforce_keys [:data]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, additional_properties: %{}]
+  defstruct [:data, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +23,7 @@ defmodule OctridevOpenai.Models.User.Projects do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, DataItem}, required: true]
     ]
   end

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.InferenceOptions do
-  @moduledoc """
-  Model and tool overrides applied when generating the assistant response.
-
-  ## Fields
-
-    * `:tool_choice`
-    * `:model`
-  """
+  @moduledoc "Model and tool overrides applied when generating the assistant response."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ToolChoice

@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.UpdateChatCompletionRequest do
-  @moduledoc """
-  The update chat completion request object of the API.
-
-  ## Fields
-
-    * `:metadata`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

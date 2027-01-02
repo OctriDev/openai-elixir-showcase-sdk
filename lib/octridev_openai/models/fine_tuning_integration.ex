@@ -18,14 +18,14 @@ defmodule OctridevOpenai.Models.FineTuningIntegration do
   alias OctridevOpenai.Models.FineTuningIntegration.Wandb
 
   @type t :: %__MODULE__{
-          type: :wandb | String.t(),
+          type: :wandb,
           wandb: Wandb.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :wandb]
+  @enforce_keys [:wandb]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :wandb, additional_properties: %{}]
+  defstruct [:wandb, type: :wandb, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.FineTuningIntegration do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:wandb]}, required: true],
+      type: [type: {:enum, :strict, [:wandb]}, default: :wandb, required: true],
       wandb: [type: Wandb, required: true]
     ]
   end

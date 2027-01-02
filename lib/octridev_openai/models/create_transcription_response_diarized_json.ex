@@ -19,7 +19,7 @@ defmodule OctridevOpenai.Models.CreateTranscriptionResponseDiarizedJson do
   alias OctridevOpenai.Models.{CreateTranscriptionResponseDiarizedJsonUsage, TranscriptionDiarizedSegment}
 
   @type t :: %__MODULE__{
-          task: :transcribe | String.t(),
+          task: :transcribe,
           duration: number(),
           text: String.t(),
           segments: [TranscriptionDiarizedSegment.t()],
@@ -27,9 +27,9 @@ defmodule OctridevOpenai.Models.CreateTranscriptionResponseDiarizedJson do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:task, :duration, :text, :segments]
+  @enforce_keys [:duration, :text, :segments]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:task, :duration, :text, :segments, :usage, additional_properties: %{}]
+  defstruct [:duration, :text, :segments, :usage, task: :transcribe, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.CreateTranscriptionResponseDiarizedJson do
 
   defp fields do
     [
-      task: [type: {:enum, :open, [:transcribe]}, required: true],
+      task: [type: {:enum, :strict, [:transcribe]}, default: :transcribe, required: true],
       duration: [type: :number, required: true],
       text: [type: :string, required: true],
       segments: [type: {:list, TranscriptionDiarizedSegment}, required: true],

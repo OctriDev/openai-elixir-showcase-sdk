@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.BetaHTTPError do
-  @moduledoc """
-  The beta httperror object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:code`
-    * `:message`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

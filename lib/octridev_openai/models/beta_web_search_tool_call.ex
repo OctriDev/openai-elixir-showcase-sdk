@@ -14,10 +14,11 @@ defmodule OctridevOpenai.Models.BetaWebSearchToolCall do
     * `:type` - The type of the web search tool call. Always `web_search_call`.
     * `:status` - The status of the web search tool call.
     * `:action`
+    * `:results`
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTag, BetaWebSearchCallStatus, BetaWebSearchToolCallAction}
+  alias OctridevOpenai.Models.{BetaAgentTag, BetaWebSearchCallStatus, BetaWebSearchResult, BetaWebSearchToolCallAction}
 
   @type t :: %__MODULE__{
           agent: BetaAgentTag.t() | nil | :not_given,
@@ -25,6 +26,7 @@ defmodule OctridevOpenai.Models.BetaWebSearchToolCall do
           type: :web_search_call,
           status: BetaWebSearchCallStatus.t(),
           action: BetaWebSearchToolCallAction.t() | nil,
+          results: [BetaWebSearchResult.t()] | nil | :not_given,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -34,12 +36,21 @@ defmodule OctridevOpenai.Models.BetaWebSearchToolCall do
           required(:id) => String.t(),
           optional(:type) => :web_search_call,
           required(:status) => BetaWebSearchCallStatus.t(),
-          optional(:action) => BetaWebSearchToolCallAction.t()
+          optional(:action) => BetaWebSearchToolCallAction.t(),
+          optional(:results) => [BetaWebSearchResult.t()] | nil
         }
 
   @enforce_keys [:id, :status]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :status, :action, agent: :not_given, type: :web_search_call, additional_properties: %{}]
+  defstruct [
+    :id,
+    :status,
+    :action,
+    agent: :not_given,
+    type: :web_search_call,
+    results: :not_given,
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -51,7 +62,8 @@ defmodule OctridevOpenai.Models.BetaWebSearchToolCall do
       id: [type: :string, required: true],
       type: [type: {:enum, :strict, [:web_search_call]}, default: :web_search_call, required: true],
       status: [type: BetaWebSearchCallStatus, required: true],
-      action: [type: BetaWebSearchToolCallAction]
+      action: [type: BetaWebSearchToolCallAction],
+      results: [type: {:nullable, {:list, BetaWebSearchResult}}]
     ]
   end
 

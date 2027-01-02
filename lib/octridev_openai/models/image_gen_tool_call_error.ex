@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ImageGenToolCallError do
   @moduledoc """
-  The image gen tool call error object of the API.
-
   ## Fields
 
     * `:code`

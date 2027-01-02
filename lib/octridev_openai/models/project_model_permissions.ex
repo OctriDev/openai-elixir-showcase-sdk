@@ -15,15 +15,15 @@ defmodule OctridevOpenai.Models.ProjectModelPermissions do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"project.model_permissions" | String.t(),
+          object: :"project.model_permissions",
           mode: :allow_list | :deny_list | String.t(),
           model_ids: [String.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :mode, :model_ids]
+  @enforce_keys [:mode, :model_ids]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :mode, :model_ids, additional_properties: %{}]
+  defstruct [:mode, :model_ids, object: :"project.model_permissions", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +31,11 @@ defmodule OctridevOpenai.Models.ProjectModelPermissions do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"project.model_permissions"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"project.model_permissions"]},
+        default: :"project.model_permissions",
+        required: true
+      ],
       mode: [type: {:enum, :open, [:allow_list, :deny_list]}, required: true],
       model_ids: [type: {:list, :string}, required: true]
     ]

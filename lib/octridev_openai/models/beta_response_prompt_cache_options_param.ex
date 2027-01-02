@@ -9,17 +9,16 @@ defmodule OctridevOpenai.Models.BetaResponsePromptCacheOptionsParam do
   Each request can write up to four breakpoints. For cache matching, OpenAI
   considers up to the latest 80 breakpoints in the conversation, without a
   content-block lookback limit. Set `mode` to `explicit` to disable the implicit
-  breakpoint. The `ttl` defaults to `30m`, which is currently the only supported
-  value. See the [prompt caching
+  breakpoint. The `ttl` defaults to `30m`. Supported lifetimes depend on the
+  API. See the [prompt caching
   guide](https://developers.openai.com/api/docs/guides/prompt-caching) for
   current details.
 
   ## Fields
 
     * `:ttl` - The minimum lifetime applied to every implicit and explicit cache
-      breakpoint written by the request. Defaults to `30m`, which is currently
-      the only supported value. The backend may retain cache entries for
-      longer.
+      breakpoint written by the request. Supported values are `30m` (the
+      default) and `12h`. The backend may retain cache entries for longer.
     * `:mode` - Controls whether OpenAI automatically creates an implicit cache
       breakpoint. Defaults to `implicit`. With `implicit`, OpenAI creates one
       implicit breakpoint and writes up to the latest three explicit
@@ -33,10 +32,10 @@ defmodule OctridevOpenai.Models.BetaResponsePromptCacheOptionsParam do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaPromptCacheModeEnum, BetaPromptCacheTTLEnum}
+  alias OctridevOpenai.Models.BetaPromptCacheModeEnum
 
   @type t :: %__MODULE__{
-          ttl: BetaPromptCacheTTLEnum.t() | nil,
+          ttl: :"30m" | :"12h" | String.t() | nil,
           mode: BetaPromptCacheModeEnum.t() | nil,
           prewarm: boolean() | nil,
           comparison_response_id: String.t() | nil | :not_given
@@ -44,7 +43,7 @@ defmodule OctridevOpenai.Models.BetaResponsePromptCacheOptionsParam do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:ttl) => BetaPromptCacheTTLEnum.t(),
+          optional(:ttl) => :"30m" | :"12h" | String.t(),
           optional(:mode) => BetaPromptCacheModeEnum.t(),
           optional(:prewarm) => boolean(),
           optional(:comparison_response_id) => String.t() | nil
@@ -58,7 +57,7 @@ defmodule OctridevOpenai.Models.BetaResponsePromptCacheOptionsParam do
 
   defp fields do
     [
-      ttl: [type: BetaPromptCacheTTLEnum],
+      ttl: [type: {:enum, :open, [:"30m", :"12h"]}],
       mode: [type: BetaPromptCacheModeEnum],
       prewarm: [type: :boolean],
       comparison_response_id: [type: {:nullable, :string}]

@@ -7,29 +7,45 @@ defmodule OctridevOpenai.Models.BetaCompactResource do
 
   ## Fields
 
+    * `:image`
     * `:id` - The unique identifier for the compacted response.
     * `:object` - The object type. Always `response.compaction`.
+    * `:safety_identifier`
     * `:output` - The compacted list of output items.
     * `:created_at` - Unix timestamp (in seconds) when the compacted conversation was created.
+    * `:service_tier` - The service tier used for compaction, when reported.
     * `:usage` - Token accounting for the compaction pass, including cached, reasoning,
       and total tokens.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaItemField, BetaResponseUsage}
+  alias OctridevOpenai.Models.{BetaItemField, BetaResolvedImageOptions, BetaResponseUsage}
 
   @type t :: %__MODULE__{
+          image: BetaResolvedImageOptions.t() | nil,
           id: String.t(),
-          object: :"response.compaction" | String.t(),
+          object: :"response.compaction",
+          safety_identifier: String.t() | nil,
           output: [BetaItemField.t()],
           created_at: integer(),
+          service_tier: String.t() | nil,
           usage: BetaResponseUsage.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :output, :created_at, :usage]
+  @enforce_keys [:id, :safety_identifier, :output, :created_at, :usage]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :output, :created_at, :usage, additional_properties: %{}]
+  defstruct [
+    :image,
+    :id,
+    :safety_identifier,
+    :output,
+    :created_at,
+    :service_tier,
+    :usage,
+    object: :"response.compaction",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,10 +53,13 @@ defmodule OctridevOpenai.Models.BetaCompactResource do
 
   defp fields do
     [
+      image: [type: BetaResolvedImageOptions],
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"response.compaction"]}, required: true],
+      object: [type: {:enum, :strict, [:"response.compaction"]}, default: :"response.compaction", required: true],
+      safety_identifier: [type: {:nullable, :string}, required: true],
       output: [type: {:list, BetaItemField}, required: true],
       created_at: [type: :integer, required: true],
+      service_tier: [type: :string],
       usage: [type: BetaResponseUsage, required: true]
     ]
   end

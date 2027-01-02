@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateContainerFileBody do
   @moduledoc """
-  The create container file body object of the API.
-
   ## Fields
 
     * `:file_id` - Name of the file to create.

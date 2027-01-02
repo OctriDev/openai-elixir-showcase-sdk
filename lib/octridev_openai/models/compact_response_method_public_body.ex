@@ -3,14 +3,16 @@
 
 defmodule OctridevOpenai.Models.CompactResponseMethodPublicBody do
   @moduledoc """
-  The compact response method public body object of the API.
-
   ## Fields
 
     * `:model`
     * `:input`
     * `:previous_response_id`
     * `:instructions`
+    * `:safety_identifier`
+    * `:tools` - A list of tools that the model may call while generating the response.
+    * `:reasoning`
+    * `:image`
     * `:prompt_cache_key`
     * `:prompt_cache_retention`
     * `:prompt_cache_options`
@@ -20,18 +22,25 @@ defmodule OctridevOpenai.Models.CompactResponseMethodPublicBody do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
-    InputItem,
+    ImageOptionsParam,
+    InputParamRequest,
     ModelIdsCompaction,
     PromptCacheOptionsParam,
     PromptCacheRetentionEnum,
-    ServiceTierEnum
+    Reasoning,
+    ServiceTierEnum,
+    Tool
   }
 
   @type t :: %__MODULE__{
           model: ModelIdsCompaction.t() | nil,
-          input: String.t() | [InputItem.t()] | term() | nil | :not_given,
+          input: InputParamRequest.t() | nil | :not_given,
           previous_response_id: String.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
+          safety_identifier: String.t() | nil | :not_given,
+          tools: [Tool.t()] | nil | :not_given,
+          reasoning: Reasoning.t() | nil | :not_given,
+          image: ImageOptionsParam.t() | nil,
           prompt_cache_key: String.t() | nil | :not_given,
           prompt_cache_retention: PromptCacheRetentionEnum.t() | nil | :not_given,
           prompt_cache_options: PromptCacheOptionsParam.t() | nil | :not_given,
@@ -41,9 +50,13 @@ defmodule OctridevOpenai.Models.CompactResponseMethodPublicBody do
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           required(:model) => ModelIdsCompaction.t() | nil,
-          optional(:input) => String.t() | [InputItem.t()] | nil,
+          optional(:input) => InputParamRequest.t() | nil,
           optional(:previous_response_id) => String.t() | nil,
           optional(:instructions) => String.t() | nil,
+          optional(:safety_identifier) => String.t() | nil,
+          optional(:tools) => [Tool.t()] | nil,
+          optional(:reasoning) => Reasoning.t() | Reasoning.params() | nil,
+          optional(:image) => ImageOptionsParam.t() | ImageOptionsParam.params(),
           optional(:prompt_cache_key) => String.t() | nil,
           optional(:prompt_cache_retention) => PromptCacheRetentionEnum.t() | nil,
           optional(:prompt_cache_options) => PromptCacheOptionsParam.t() | PromptCacheOptionsParam.params() | nil,
@@ -53,9 +66,13 @@ defmodule OctridevOpenai.Models.CompactResponseMethodPublicBody do
   @enforce_keys [:model]
   defstruct [
     :model,
+    :image,
     input: :not_given,
     previous_response_id: :not_given,
     instructions: :not_given,
+    safety_identifier: :not_given,
+    tools: :not_given,
+    reasoning: :not_given,
     prompt_cache_key: :not_given,
     prompt_cache_retention: :not_given,
     prompt_cache_options: :not_given,
@@ -69,17 +86,13 @@ defmodule OctridevOpenai.Models.CompactResponseMethodPublicBody do
   defp fields do
     [
       model: [type: {:nullable, ModelIdsCompaction}, required: true],
-      input: [
-        type:
-          {:nullable,
-           {:union,
-            [
-              {:constrained, :string, [max_length: 10_485_760]},
-              {:constrained, {:list, InputItem}, [max_items: 131_072]}
-            ], []}}
-      ],
+      input: [type: {:nullable, InputParamRequest}],
       previous_response_id: [type: {:nullable, :string}],
       instructions: [type: {:nullable, :string}],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
+      tools: [type: {:nullable, {:list, Tool}}],
+      reasoning: [type: {:nullable, Reasoning}],
+      image: [type: ImageOptionsParam],
       prompt_cache_key: [type: {:nullable, :string}, max_length: 64],
       prompt_cache_retention: [type: {:nullable, PromptCacheRetentionEnum}],
       prompt_cache_options: [type: {:nullable, PromptCacheOptionsParam}],

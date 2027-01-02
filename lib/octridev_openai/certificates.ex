@@ -34,9 +34,10 @@ defmodule OctridevOpenai.Certificates do
         ]
 
   @doc """
-  Lists certificates uploaded for the organization. Use `after` to continue from
-  a certificate ID, and set `order` to sort by creation time. The response
-  includes pagination metadata and whether more certificates are available.
+  Lists certificates uploaded for your organization. Use `limit` to control the
+  page size, `after` to continue from a certificate ID, and `order` to sort by
+  creation time; the response includes pagination cursors and a `has_more`
+  indicator.
 
   List uploaded certificates for this organization.
 
@@ -135,9 +136,10 @@ defmodule OctridevOpenai.Certificates do
   end
 
   @doc """
-  Activates certificates at the organization level. Provide the certificate IDs
-  in `certificate_ids`; the operation activates them atomically and
-  idempotently. You can activate up to 10 certificates in a single request.
+  Activates certificates configured at the organization level. Supply
+  `certificate_ids` to activate between 1 and 10 certificates in a single
+  atomic, idempotent operation. The response includes the activation result and
+  the affected certificate records.
 
   Activate certificates at the organization level.
 
@@ -189,8 +191,10 @@ defmodule OctridevOpenai.Certificates do
   end
 
   @doc """
-  Deactivates organization-level certificates in a single request. Supply
-  between 1 and 10 certificate IDs; the operation is atomic and idempotent.
+  Deactivates certificates configured at the organization level. Supply
+  `certificate_ids` to deactivate between 1 and 10 certificates in a single
+  atomic, idempotent operation. The response includes the deactivation result
+  and the affected certificate records.
 
   Deactivate certificates at the organization level.
 
@@ -376,9 +380,10 @@ defmodule OctridevOpenai.Certificates do
         ]
 
   @doc """
-  Lists certificates configured for a project. Use `after` to continue from a
-  certificate ID in a previous response, and set `limit` and `order` to control
-  the page size and sort direction.
+  Lists certificates configured for a project. Use `limit` to control the number
+  of certificates returned and `after` to continue from a certificate ID; set
+  `order` to sort by creation time. The response includes pagination cursors and
+  indicates whether more results are available.
 
   List certificates for this project.
 
@@ -445,9 +450,10 @@ defmodule OctridevOpenai.Certificates do
   end
 
   @doc """
-  Activates certificates for a project. Supply between 1 and 10 certificate IDs;
-  the operation is atomic and idempotent. The response contains the certificates
-  with their updated activation state.
+  Activates certificates for a project. Provide the certificate IDs in
+  `certificate_ids`; you can activate up to 10 certificates atomically and
+  idempotently in one request. The response contains the activation result and
+  the certificates processed.
 
   Activate certificates at the project level.
 
@@ -503,9 +509,10 @@ defmodule OctridevOpenai.Certificates do
   end
 
   @doc """
-  Deactivates certificates for a project. Supply between 1 and 10 certificate
-  IDs; the operation is atomic and idempotent. The response contains the
-  certificates with their updated activation state.
+  Deactivates certificates for a project. Provide the certificate IDs in
+  `certificate_ids`; you can deactivate up to 10 certificates atomically and
+  idempotently in one request. The response contains the deactivation result and
+  the certificates processed.
 
   Deactivate certificates at the project level. You can atomically and
   idempotently deactivate up to 10 certificates at a time.

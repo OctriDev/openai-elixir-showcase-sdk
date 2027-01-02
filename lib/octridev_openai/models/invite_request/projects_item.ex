@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.InviteRequest.ProjectsItem do
   @moduledoc """
-  The projects item object of the API.
-
   ## Fields
 
     * `:id` - Project's public ID

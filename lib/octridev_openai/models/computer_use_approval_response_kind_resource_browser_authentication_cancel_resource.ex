@@ -2,26 +2,16 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource do
-  @moduledoc """
-  The computer use approval response kind resource browser authentication cancel resource object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:action`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :browser_authentication | String.t(),
+          type: :browser_authentication,
           action: :cancel,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, action: :cancel, additional_properties: %{}]
+  defstruct type: :browser_authentication, action: :cancel, additional_properties: %{}
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +19,7 @@ defmodule OctridevOpenai.Models.ComputerUseApprovalResponseKindResourceBrowserAu
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:browser_authentication]}, required: true],
+      type: [type: {:enum, :strict, [:browser_authentication]}, default: :browser_authentication, required: true],
       action: [type: {:enum, :strict, [:cancel]}, default: :cancel, required: true]
     ]
   end

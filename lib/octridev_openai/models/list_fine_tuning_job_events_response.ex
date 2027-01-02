@@ -2,29 +2,19 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ListFineTuningJobEventsResponse do
-  @moduledoc """
-  The list fine tuning job events response object of the API.
-
-  ## Fields
-
-    * `:data`
-    * `:object`
-    * `:has_more`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.FineTuningJobEvent
 
   @type t :: %__MODULE__{
           data: [FineTuningJobEvent.t()],
-          object: :list | String.t(),
+          object: :list,
           has_more: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:data, :object, :has_more]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:data, :object, :has_more, additional_properties: %{}]
+  defstruct [:data, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +23,7 @@ defmodule OctridevOpenai.Models.ListFineTuningJobEventsResponse do
   defp fields do
     [
       data: [type: {:list, FineTuningJobEvent}, required: true],
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       has_more: [type: :boolean, required: true]
     ]
   end

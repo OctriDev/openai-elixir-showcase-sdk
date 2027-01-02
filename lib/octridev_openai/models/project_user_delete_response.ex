@@ -2,28 +2,18 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ProjectUserDeleteResponse do
-  @moduledoc """
-  The project user delete response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:id`
-    * `:deleted`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"organization.project.user.deleted" | String.t(),
+          object: :"organization.project.user.deleted",
           id: String.t(),
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"organization.project.user.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +21,11 @@ defmodule OctridevOpenai.Models.ProjectUserDeleteResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.user.deleted"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.user.deleted"]},
+        default: :"organization.project.user.deleted",
+        required: true
+      ],
       id: [type: :string, required: true],
       deleted: [type: :boolean, required: true]
     ]

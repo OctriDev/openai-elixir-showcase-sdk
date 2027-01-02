@@ -20,13 +20,13 @@ defmodule OctridevOpenai.Models.FineTuningCheckpointPermission do
           id: String.t(),
           created_at: integer(),
           project_id: String.t(),
-          object: :"checkpoint.permission" | String.t(),
+          object: :"checkpoint.permission",
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :created_at, :project_id, :object]
+  @enforce_keys [:id, :created_at, :project_id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :created_at, :project_id, :object, additional_properties: %{}]
+  defstruct [:id, :created_at, :project_id, object: :"checkpoint.permission", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.FineTuningCheckpointPermission do
       id: [type: :string, required: true],
       created_at: [type: :integer, required: true],
       project_id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"checkpoint.permission"]}, required: true]
+      object: [type: {:enum, :strict, [:"checkpoint.permission"]}, default: :"checkpoint.permission", required: true]
     ]
   end
 

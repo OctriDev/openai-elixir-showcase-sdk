@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectHostedToolPermissionsUpdateRequest do
   @moduledoc """
-  The project hosted tool permissions update request object of the API.
-
   ## Fields
 
     * `:file_search` - The file search permission update.

@@ -3,31 +3,24 @@
 
 defmodule OctridevOpenai.Models.LiveMediaSessionForkParams do
   @moduledoc """
-  Optional overrides for a stored Live session. Omitted settings are inherited.
-  The model, voice, frontend instructions, and prior conversation come from the
-  stored session. WebRTC negotiates its audio format; audio.format is only
-  supported on WebSocket forks.
-
-  ## Fields
-
-    * `:store`
-    * `:delegation`
-    * `:client`
+  Optional configuration overrides for the new Live session. Omit this object or
+  send an empty object to inherit the stored session's settings.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{LiveClientConfigParam, LiveResponsesDelegationUpdateParam}
+  alias OctridevOpenai.Models.{LiveClientConfigParam, LiveResponsesDelegationUpdateParamRequest}
 
   @type t :: %__MODULE__{
           store: boolean() | nil,
-          delegation: LiveResponsesDelegationUpdateParam.t() | nil,
+          delegation: LiveResponsesDelegationUpdateParamRequest.t() | nil,
           client: LiveClientConfigParam.t() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:store) => boolean(),
-          optional(:delegation) => LiveResponsesDelegationUpdateParam.t() | LiveResponsesDelegationUpdateParam.params(),
+          optional(:delegation) =>
+            LiveResponsesDelegationUpdateParamRequest.t() | LiveResponsesDelegationUpdateParamRequest.params(),
           optional(:client) => LiveClientConfigParam.t() | LiveClientConfigParam.params()
         }
 
@@ -40,7 +33,7 @@ defmodule OctridevOpenai.Models.LiveMediaSessionForkParams do
   defp fields do
     [
       store: [type: :boolean],
-      delegation: [type: LiveResponsesDelegationUpdateParam],
+      delegation: [type: LiveResponsesDelegationUpdateParamRequest],
       client: [type: LiveClientConfigParam]
     ]
   end

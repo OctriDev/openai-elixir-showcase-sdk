@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaMisalignmentErrorDetailsResource do
   @moduledoc """
-  The beta misalignment error details resource object of the API.
-
   ## Fields
 
     * `:review_target`

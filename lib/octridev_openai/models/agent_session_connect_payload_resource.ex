@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AgentSessionConnectPayloadResource do
   @moduledoc """
-  The agent session connect payload resource object of the API.
-
   ## Fields
 
     * `:remote_url` - The URL used to connect the self-hosted environment.

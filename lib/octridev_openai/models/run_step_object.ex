@@ -41,7 +41,7 @@ defmodule OctridevOpenai.Models.RunStepObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"thread.run.step" | String.t(),
+          object: :"thread.run.step",
           created_at: integer(),
           assistant_id: String.t(),
           thread_id: String.t(),
@@ -61,7 +61,6 @@ defmodule OctridevOpenai.Models.RunStepObject do
 
   @enforce_keys [
     :id,
-    :object,
     :created_at,
     :assistant_id,
     :thread_id,
@@ -80,7 +79,6 @@ defmodule OctridevOpenai.Models.RunStepObject do
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :assistant_id,
     :thread_id,
@@ -95,6 +93,7 @@ defmodule OctridevOpenai.Models.RunStepObject do
     :completed_at,
     :metadata,
     :usage,
+    object: :"thread.run.step",
     additional_properties: %{}
   ]
 
@@ -105,7 +104,7 @@ defmodule OctridevOpenai.Models.RunStepObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"thread.run.step"]}, required: true],
+      object: [type: {:enum, :strict, [:"thread.run.step"]}, default: :"thread.run.step", required: true],
       created_at: [type: :integer, required: true],
       assistant_id: [type: :string, required: true],
       thread_id: [type: :string, required: true],

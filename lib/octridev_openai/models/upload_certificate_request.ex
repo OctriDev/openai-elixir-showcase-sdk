@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UploadCertificateRequest do
   @moduledoc """
-  The upload certificate request object of the API.
-
   ## Fields
 
     * `:name` - An optional name for the certificate

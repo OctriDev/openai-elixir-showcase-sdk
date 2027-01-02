@@ -19,14 +19,14 @@ defmodule OctridevOpenai.Models.RunStepDeltaObject do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"thread.run.step.delta" | String.t(),
+          object: :"thread.run.step.delta",
           delta: Delta.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :delta]
+  @enforce_keys [:id, :delta]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :delta, additional_properties: %{}]
+  defstruct [:id, :delta, object: :"thread.run.step.delta", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +35,7 @@ defmodule OctridevOpenai.Models.RunStepDeltaObject do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"thread.run.step.delta"]}, required: true],
+      object: [type: {:enum, :strict, [:"thread.run.step.delta"]}, default: :"thread.run.step.delta", required: true],
       delta: [type: Delta, required: true]
     ]
   end

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ToolSearchOutputFunctionToolParam do
   @moduledoc """
-  The tool search output function tool param object of the API.
-
   ## Fields
 
     * `:name` - The name of the loaded function tool.

@@ -75,7 +75,7 @@ defmodule OctridevOpenai.Models.FunctionCallOutputItemParam do
         required: true
       ],
       name: [type: {:nullable, :string}, min_length: 1, max_length: 128],
-      namespace: [type: {:nullable, :string}, min_length: 1, max_length: 64, pattern: ~r/^[a-zA-Z0-9_-]+\z/u],
+      namespace: [type: {:nullable, :string}, min_length: 1, max_length: 128, pattern: ~r/^[a-zA-Z0-9_-]+\z/u],
       caller: [type: {:nullable, ToolCallCallerParam}],
       status: [type: {:nullable, FunctionCallItemStatus}]
     ]

@@ -18,12 +18,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemDeleted d
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.deleted" | String.t(),
+          type: :"conversation.item.deleted",
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :item_id]
-  defstruct [:event_id, :type, :item_id]
+  @enforce_keys [:event_id, :item_id]
+  defstruct [:event_id, :item_id, type: :"conversation.item.deleted"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemDeleted d
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.deleted"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.deleted"]},
+        default: :"conversation.item.deleted",
+        required: true
+      ],
       item_id: [type: :string, required: true]
     ]
   end

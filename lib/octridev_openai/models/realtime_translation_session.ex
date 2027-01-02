@@ -23,16 +23,16 @@ defmodule OctridevOpenai.Models.RealtimeTranslationSession do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          type: :translation | String.t(),
+          type: :translation,
           expires_at: integer(),
           model: String.t(),
           audio: Audio.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :type, :expires_at, :model, :audio]
+  @enforce_keys [:id, :expires_at, :model, :audio]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :type, :expires_at, :model, :audio, additional_properties: %{}]
+  defstruct [:id, :expires_at, :model, :audio, type: :translation, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -41,7 +41,7 @@ defmodule OctridevOpenai.Models.RealtimeTranslationSession do
   defp fields do
     [
       id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:translation]}, required: true],
+      type: [type: {:enum, :strict, [:translation]}, default: :translation, required: true],
       expires_at: [type: :integer, required: true],
       model: [type: :string, required: true],
       audio: [type: Audio, required: true]

@@ -15,18 +15,18 @@ defmodule OctridevOpenai.Models.LiveInitialInputTextContentPartParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :input_text | String.t() | nil,
+          type: :input_text | nil,
           text: String.t()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => :input_text | String.t(),
+          optional(:type) => :input_text,
           required(:text) => String.t()
         }
 
   @enforce_keys [:text]
-  defstruct [:type, :text]
+  defstruct [:text, type: :input_text]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.LiveInitialInputTextContentPartParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:input_text]}],
+      type: [type: {:enum, :strict, [:input_text]}, default: :input_text],
       text: [type: :string, required: true]
     ]
   end

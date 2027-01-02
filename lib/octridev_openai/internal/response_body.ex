@@ -15,6 +15,13 @@ defmodule OctridevOpenai.Internal.ResponseBody do
   def decode(response, returns) when returns in [:text, :bytes], do: {:ok, response.body}
   def decode(%HTTP.Response{status: status}, _returns) when status in [204, 205], do: {:ok, nil}
 
+  def decode(response, {:json_or_text, type}) do
+    case HTTP.Response.header(response, "content-type") do
+      "text/" <> _subtype -> {:ok, response.body}
+      _json -> decode(response, {:json, type})
+    end
+  end
+
   def decode(response, {:json, type}) do
     with {:ok, value} <- parse(response.body),
          {:ok, data} <- Decoder.decode(value, type) do

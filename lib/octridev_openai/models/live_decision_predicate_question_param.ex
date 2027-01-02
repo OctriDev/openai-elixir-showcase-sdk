@@ -2,29 +2,20 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionPredicateQuestionParam do
-  @moduledoc """
-  The live decision predicate question param object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:name`
-    * `:instructions`
-  """
-
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.LiveDecisionPredicateQuestionParamInstructionsItem
 
   @type t :: %__MODULE__{
           type: :predicate,
           name: String.t() | nil,
-          instructions: String.t()
+          instructions: String.t() | [LiveDecisionPredicateQuestionParamInstructionsItem.t()] | term()
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:type) => :predicate,
           optional(:name) => String.t(),
-          required(:instructions) => String.t()
+          required(:instructions) => String.t() | [LiveDecisionPredicateQuestionParamInstructionsItem.t()]
         }
 
   @enforce_keys [:instructions]
@@ -38,7 +29,12 @@ defmodule OctridevOpenai.Models.LiveDecisionPredicateQuestionParam do
     [
       type: [type: {:enum, :strict, [:predicate]}, default: :predicate, required: true],
       name: [type: :string],
-      instructions: [type: :string, required: true]
+      instructions: [
+        type:
+          {:union,
+           [:string, {:constrained, {:list, LiveDecisionPredicateQuestionParamInstructionsItem}, [min_items: 1]}], []},
+        required: true
+      ]
     ]
   end
 

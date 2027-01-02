@@ -8,17 +8,19 @@ defmodule OctridevOpenai.Models.AuditLog.ApiKeyUpdated.ChangesRequested do
   ## Fields
 
     * `:scopes` - A list of scopes allowed for the API key, e.g. `["api.model.request"]`
+    * `:expires_in_seconds` - Number of seconds from the update request until the API key expires.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
           scopes: [String.t()] | nil,
+          expires_in_seconds: integer() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:scopes, additional_properties: %{}]
+  defstruct [:scopes, :expires_in_seconds, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -26,7 +28,8 @@ defmodule OctridevOpenai.Models.AuditLog.ApiKeyUpdated.ChangesRequested do
 
   defp fields do
     [
-      scopes: [type: {:list, :string}]
+      scopes: [type: {:list, :string}],
+      expires_in_seconds: [type: :integer]
     ]
   end
 

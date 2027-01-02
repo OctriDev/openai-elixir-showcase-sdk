@@ -12,13 +12,19 @@ defmodule OctridevOpenai.Models.SessionInputParam do
 
   alias OctridevOpenai.Models.{
     SessionInputParamAgentSessionInputCancel,
+    SessionInputParamAgentSessionInputClearOutcome,
     SessionInputParamAgentSessionInputComputerUseApprovalRequestResult,
+    SessionInputParamAgentSessionInputMcpApprovalRequestResult,
     SessionInputParamAgentSessionInputMessage,
+    SessionInputParamAgentSessionInputSetOutcome,
     SessionInputParamAgentSessionInputToolResult
   }
 
   @type t ::
-          SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.t()
+          SessionInputParamAgentSessionInputSetOutcome.t()
+          | SessionInputParamAgentSessionInputClearOutcome.t()
+          | SessionInputParamAgentSessionInputMcpApprovalRequestResult.t()
+          | SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.t()
           | SessionInputParamAgentSessionInputMessage.t()
           | SessionInputParamAgentSessionInputCancel.t()
           | SessionInputParamAgentSessionInputToolResult.t()
@@ -29,6 +35,9 @@ defmodule OctridevOpenai.Models.SessionInputParam do
   def __codec__ do
     {:union,
      [
+       SessionInputParamAgentSessionInputSetOutcome,
+       SessionInputParamAgentSessionInputClearOutcome,
+       SessionInputParamAgentSessionInputMcpApprovalRequestResult,
        SessionInputParamAgentSessionInputComputerUseApprovalRequestResult,
        SessionInputParamAgentSessionInputMessage,
        SessionInputParamAgentSessionInputCancel,
@@ -37,6 +46,10 @@ defmodule OctridevOpenai.Models.SessionInputParam do
      [
        tag: "type",
        mapping: %{
+         "agent.session.input.set_outcome" => SessionInputParamAgentSessionInputSetOutcome,
+         "agent.session.input.clear_outcome" => SessionInputParamAgentSessionInputClearOutcome,
+         "agent.session.input.mcp_approval_request_result" =>
+           SessionInputParamAgentSessionInputMcpApprovalRequestResult,
          "agent.session.input.computer_use_approval_request_result" =>
            SessionInputParamAgentSessionInputComputerUseApprovalRequestResult,
          "agent.session.input.message" => SessionInputParamAgentSessionInputMessage,

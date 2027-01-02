@@ -7,7 +7,10 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA.Audio do
 
   ## Fields
 
-    * `:input`
+    * `:input` - Leave turn detection at its default for automatic replies. The example
+      uses manual turns for live transcription. Send
+      `input_audio_buffer.commit` after each turn, then `response.create` to
+      trigger a reply.
     * `:output`
   """
 

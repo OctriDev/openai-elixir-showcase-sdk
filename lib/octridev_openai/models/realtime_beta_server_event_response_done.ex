@@ -19,12 +19,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseDone do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.done" | String.t(),
+          type: :"response.done",
           response: RealtimeBetaResponse.t()
         }
 
-  @enforce_keys [:event_id, :type, :response]
-  defstruct [:event_id, :type, :response]
+  @enforce_keys [:event_id, :response]
+  defstruct [:event_id, :response, type: :"response.done"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseDone do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.done"]}, required: true],
+      type: [type: {:enum, :strict, [:"response.done"]}, default: :"response.done", required: true],
       response: [type: RealtimeBetaResponse, required: true]
     ]
   end

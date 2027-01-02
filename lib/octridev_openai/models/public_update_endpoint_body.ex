@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.PublicUpdateEndpointBody do
   @moduledoc """
-  The public update endpoint body object of the API.
-
   ## Fields
 
     * `:name` - A new human-readable name for the webhook endpoint.

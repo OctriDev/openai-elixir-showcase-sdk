@@ -2,15 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ResponseSteerRequiredInput.RequiredFunctionToolCallOutput do
-  @moduledoc """
-  Supply `output` using the function tool call output input schema.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
-    * `:name`
-  """
+  @moduledoc "Supply `output` using the function tool call output input schema."
 
   alias OctridevOpenai.Internal.Codec
 

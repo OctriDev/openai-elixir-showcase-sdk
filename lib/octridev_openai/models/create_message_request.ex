@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateMessageRequest do
   @moduledoc """
-  The create message request object of the API.
-
   ## Fields
 
     * `:role` - The role of the entity that is creating the message. Allowed values

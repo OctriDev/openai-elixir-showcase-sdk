@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.MessageStreamEvent.ItemThreadMessageIncomplete d
   Occurs when a
   [message](https://developers.openai.com/api/docs/assistants/migration) ends
   before it is completed.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

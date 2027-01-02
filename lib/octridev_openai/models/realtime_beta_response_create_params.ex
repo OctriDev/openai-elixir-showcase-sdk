@@ -24,7 +24,8 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams do
       `marin`, and `cedar`. You may also provide a custom voice object with an
       `id`, for example `{ "id": "voice_1234" }`. Voice cannot be changed
       during the session once the model has responded with audio at least
-      once. Custom voices must be created from audio samples.
+      once. Custom voices must be created from audio samples. Voices created
+      from text prompts are supported only in Live.
     * `:output_audio_format` - The format of output audio. Options are `pcm16`, `g711_ulaw`, or
       `g711_alaw`.
     * `:tools` - Tools (functions) available to the model.
@@ -41,7 +42,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams do
       conversation. Set this to `none` to create an out-of-band response which
       will not add items to default conversation.
     * `:metadata`
-    * `:prompt`
+    * `:prompt` - Deprecated.
     * `:input` - Input items to include in the prompt for the model. Using this field
       creates a new context for this Response instead of using the default
       conversation. An empty array `[]` will clear the context for this
@@ -68,7 +69,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams do
           tools: [ToolsItem.t()] | nil,
           tool_choice: RealtimeBetaResponseCreateParamsToolChoice.t() | nil,
           temperature: number() | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_output_tokens: integer() | :inf | term() | nil,
           conversation: String.t() | :auto | :none | term() | nil,
           metadata: %{optional(String.t()) => String.t()} | nil,
           prompt: Prompt.t() | nil,
@@ -103,7 +104,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams do
       tools: [type: {:list, ToolsItem}],
       tool_choice: [type: RealtimeBetaResponseCreateParamsToolChoice],
       temperature: [type: :number],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}],
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}],
       conversation: [type: {:union, [:string, {:enum, :open, [:auto, :none]}], []}],
       metadata: [type: {:nullable, {:map, :string}}],
       prompt: [type: {:nullable, Prompt}],

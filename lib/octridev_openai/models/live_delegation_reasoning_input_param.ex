@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDelegationReasoningInputParam do
-  @moduledoc """
-  Reasoning options for Responses requests made on behalf of the Live session.
-
-  ## Fields
-
-    * `:effort`
-    * `:summary`
-  """
+  @moduledoc "Reasoning options for Responses requests made on behalf of the Live session."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{LiveReasoningEffort, LiveReasoningSummary}

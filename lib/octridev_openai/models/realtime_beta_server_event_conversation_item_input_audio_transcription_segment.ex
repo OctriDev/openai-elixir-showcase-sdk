@@ -23,7 +23,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.input_audio_transcription.segment" | String.t(),
+          type: :"conversation.item.input_audio_transcription.segment",
           item_id: String.t(),
           content_index: integer(),
           text: String.t(),
@@ -33,8 +33,18 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
           end: number()
         }
 
-  @enforce_keys [:event_id, :type, :item_id, :content_index, :text, :id, :speaker, :start, :end]
-  defstruct [:event_id, :type, :item_id, :content_index, :text, :id, :speaker, :start, :end]
+  @enforce_keys [:event_id, :item_id, :content_index, :text, :id, :speaker, :start, :end]
+  defstruct [
+    :event_id,
+    :item_id,
+    :content_index,
+    :text,
+    :id,
+    :speaker,
+    :start,
+    :end,
+    type: :"conversation.item.input_audio_transcription.segment"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -43,7 +53,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemInputAudi
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.input_audio_transcription.segment"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.input_audio_transcription.segment"]},
+        default: :"conversation.item.input_audio_transcription.segment",
+        required: true
+      ],
       item_id: [type: :string, required: true],
       content_index: [type: :integer, required: true],
       text: [type: :string, required: true],

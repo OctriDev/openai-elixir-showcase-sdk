@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaHybridSearchOptions do
   @moduledoc """
-  The beta hybrid search options object of the API.
-
   ## Fields
 
     * `:embedding_weight` - The weight of the embedding in the reciprocal ranking fusion.

@@ -7,20 +7,22 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdate.Reasoning do
 
   ## Fields
 
+    * `:experimental`
     * `:effort` - The reasoning effort used for subsequent responses until another
       configuration update replaces it.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.ReasoningEffort
+  alias OctridevOpenai.Models.{ExperimentalReasoning, ReasoningEffort}
 
   @type t :: %__MODULE__{
+          experimental: ExperimentalReasoning.t() | nil,
           effort: ReasoningEffort.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:effort, additional_properties: %{}]
+  defstruct [:experimental, :effort, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -28,6 +30,7 @@ defmodule OctridevOpenai.Models.ResponseConfigurationUpdate.Reasoning do
 
   defp fields do
     [
+      experimental: [type: ExperimentalReasoning],
       effort: [type: {:nullable, ReasoningEffort}]
     ]
   end

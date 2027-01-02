@@ -15,15 +15,15 @@ defmodule OctridevOpenai.Models.GroupUserAssignment do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"group.user" | String.t(),
+          object: :"group.user",
           user_id: String.t(),
           group_id: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :user_id, :group_id]
+  @enforce_keys [:user_id, :group_id]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :user_id, :group_id, additional_properties: %{}]
+  defstruct [:user_id, :group_id, object: :"group.user", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +31,7 @@ defmodule OctridevOpenai.Models.GroupUserAssignment do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"group.user"]}, required: true],
+      object: [type: {:enum, :strict, [:"group.user"]}, default: :"group.user", required: true],
       user_id: [type: :string, required: true],
       group_id: [type: :string, required: true]
     ]

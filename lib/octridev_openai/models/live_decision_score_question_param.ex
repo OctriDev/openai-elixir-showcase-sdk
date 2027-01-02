@@ -2,24 +2,13 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveDecisionScoreQuestionParam do
-  @moduledoc """
-  The live decision score question param object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:name`
-    * `:instructions`
-    * `:levels`
-  """
-
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.LiveDecisionScoreLevelParam
+  alias OctridevOpenai.Models.{LiveDecisionScoreLevelParam, LiveDecisionScoreQuestionParamInstructionsItem}
 
   @type t :: %__MODULE__{
           type: :score,
           name: String.t() | nil,
-          instructions: String.t(),
+          instructions: String.t() | [LiveDecisionScoreQuestionParamInstructionsItem.t()] | term(),
           levels: [LiveDecisionScoreLevelParam.t()]
         }
 
@@ -27,7 +16,7 @@ defmodule OctridevOpenai.Models.LiveDecisionScoreQuestionParam do
   @type params :: %{
           optional(:type) => :score,
           optional(:name) => String.t(),
-          required(:instructions) => String.t(),
+          required(:instructions) => String.t() | [LiveDecisionScoreQuestionParamInstructionsItem.t()],
           required(:levels) => [LiveDecisionScoreLevelParam.t() | LiveDecisionScoreLevelParam.params()]
         }
 
@@ -42,7 +31,12 @@ defmodule OctridevOpenai.Models.LiveDecisionScoreQuestionParam do
     [
       type: [type: {:enum, :strict, [:score]}, default: :score, required: true],
       name: [type: :string],
-      instructions: [type: :string, required: true],
+      instructions: [
+        type:
+          {:union, [:string, {:constrained, {:list, LiveDecisionScoreQuestionParamInstructionsItem}, [min_items: 1]}],
+           []},
+        required: true
+      ],
       levels: [type: {:list, LiveDecisionScoreLevelParam}, required: true, min_items: 2, max_items: 10]
     ]
   end

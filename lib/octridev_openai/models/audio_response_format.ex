@@ -3,11 +3,12 @@
 
 defmodule OctridevOpenai.Models.AudioResponseFormat do
   @moduledoc """
-  The format of the output, in one of these options: `json`, `text`, `srt`,
-  `verbose_json`, `vtt`, or `diarized_json`. For `gpt-4o-transcribe` and
-  `gpt-4o-mini-transcribe`, the only supported format is `json`. For
-  `gpt-4o-transcribe-diarize`, the supported formats are `json`, `text`, and
-  `diarized_json`, with `diarized_json` required to receive speaker annotations.
+  Use `json` with `gpt-transcribe`. This model does not support `verbose_json`
+  or `diarized_json`. Legacy `whisper-1` also supports `text`, `srt`,
+  `verbose_json` and `vtt`. The legacy `gpt-4o-transcribe` and
+  `gpt-4o-mini-transcribe` models support `json`. For
+  `gpt-4o-transcribe-diarize`, use `json`, `text`, or `diarized_json`. Only
+  `diarized_json` returns speaker annotations.
 
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.

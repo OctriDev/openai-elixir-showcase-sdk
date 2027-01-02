@@ -5,6 +5,7 @@ defmodule OctridevOpenai.MixProject do
   use Mix.Project
 
   @version "2.3.0"
+  @source_url "https://github.com/OctriDev/openai-elixir-showcase-sdk"
 
   def project do
     [
@@ -17,7 +18,12 @@ defmodule OctridevOpenai.MixProject do
       description: "Elixir client for the OpenAI API",
       package: package(),
       docs: docs(),
-      dialyzer: [plt_add_apps: [:mix, :ex_unit]]
+      escript: [main_module: OctridevOpenai.CLI, name: "octridev-openai-cli", emu_args: "+Bd"],
+      dialyzer: [
+        plt_add_apps: [:mix, :ex_unit],
+        # Dialyzer checks this package itself, so its cache holds only the dependencies.
+        plt_ignore_apps: [:octridev_openai]
+      ]
     ]
   end
 
@@ -44,7 +50,7 @@ defmodule OctridevOpenai.MixProject do
   defp package do
     [
       licenses: ["MIT"],
-      links: %{"Website" => "https://help.openai.com/"},
+      links: %{"Source" => @source_url, "Website" => "https://help.openai.com/"},
       files: ~w(lib .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end
@@ -54,6 +60,7 @@ defmodule OctridevOpenai.MixProject do
       main: "readme",
       extras: ["README.md", "CHANGELOG.md", "LICENSE"],
       source_ref: "v#{@version}",
+      source_url: @source_url,
       groups_for_modules: [
         Models: ~r/^OctridevOpenai\.Models\./,
         Errors: ~r/Error$/

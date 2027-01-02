@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveAllowedToolsChoiceParam do
   @moduledoc """
-  The live allowed tools choice param object of the API.
-
   ## Fields
 
     * `:type` - The tool choice type. Always `allowed_tools`.
@@ -16,20 +14,20 @@ defmodule OctridevOpenai.Models.LiveAllowedToolsChoiceParam do
   alias OctridevOpenai.Models.{LiveAllowedToolsChoiceParamToolsItem, LiveToolChoiceValueEnum}
 
   @type t :: %__MODULE__{
-          type: :allowed_tools | String.t(),
+          type: :allowed_tools,
           tools: [LiveAllowedToolsChoiceParamToolsItem.t()],
           mode: LiveToolChoiceValueEnum.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :allowed_tools | String.t(),
+          optional(:type) => :allowed_tools,
           required(:tools) => [LiveAllowedToolsChoiceParamToolsItem.t()],
           optional(:mode) => LiveToolChoiceValueEnum.t() | nil
         }
 
-  @enforce_keys [:type, :tools]
-  defstruct [:type, :tools, mode: :not_given]
+  @enforce_keys [:tools]
+  defstruct [:tools, type: :allowed_tools, mode: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +35,7 @@ defmodule OctridevOpenai.Models.LiveAllowedToolsChoiceParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:allowed_tools]}, required: true],
+      type: [type: {:enum, :strict, [:allowed_tools]}, default: :allowed_tools, required: true],
       tools: [type: {:list, LiveAllowedToolsChoiceParamToolsItem}, required: true, min_items: 1, max_items: 128],
       mode: [type: {:nullable, LiveToolChoiceValueEnum}]
     ]

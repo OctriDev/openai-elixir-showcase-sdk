@@ -16,14 +16,14 @@ defmodule OctridevOpenai.Models.RunObject.RequiredAction do
   alias OctridevOpenai.Models.RunObject.RequiredAction.SubmitToolOutputs
 
   @type t :: %__MODULE__{
-          type: :submit_tool_outputs | String.t(),
+          type: :submit_tool_outputs,
           submit_tool_outputs: SubmitToolOutputs.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :submit_tool_outputs]
+  @enforce_keys [:submit_tool_outputs]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :submit_tool_outputs, additional_properties: %{}]
+  defstruct [:submit_tool_outputs, type: :submit_tool_outputs, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +31,7 @@ defmodule OctridevOpenai.Models.RunObject.RequiredAction do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:submit_tool_outputs]}, required: true],
+      type: [type: {:enum, :strict, [:submit_tool_outputs]}, default: :submit_tool_outputs, required: true],
       submit_tool_outputs: [type: SubmitToolOutputs, required: true]
     ]
   end

@@ -15,6 +15,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentReset do
     * `:environment_id` - The stable environment ID, retained across sandbox replacements.
     * `:reset_count` - Monotonically increasing reset number. Repeated notifications share this
       number.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -26,6 +27,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentReset do
           turn_id: String.t() | nil,
           environment_id: String.t(),
           reset_count: integer(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -37,6 +39,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentReset do
     :turn_id,
     :environment_id,
     :reset_count,
+    :obfuscation,
     type: :"agent.session.environment.reset",
     additional_properties: %{}
   ]
@@ -56,7 +59,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionEnvironmentReset do
       session_id: [type: :string, required: true],
       turn_id: [type: {:nullable, :string}, required: true],
       environment_id: [type: :string, required: true],
-      reset_count: [type: :integer, required: true, min: 0]
+      reset_count: [type: :integer, required: true, min: 0],
+      obfuscation: [type: :string]
     ]
   end
 

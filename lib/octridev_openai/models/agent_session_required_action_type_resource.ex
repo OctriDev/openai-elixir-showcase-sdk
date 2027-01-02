@@ -3,20 +3,19 @@
 
 defmodule OctridevOpenai.Models.AgentSessionRequiredActionTypeResource do
   @moduledoc """
-  The agent session required action type resource values of the API.
-
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
 
-  @type t :: :computer_use_approval_request | :function_call | :environment_connection | String.t()
+  @type t ::
+          :computer_use_approval_request | :mcp_approval_request | :function_call | :environment_connection | String.t()
 
   @doc "The values this release knows."
   @spec values() :: [t()]
   def values do
-    [:computer_use_approval_request, :function_call, :environment_connection]
+    [:computer_use_approval_request, :mcp_approval_request, :function_call, :environment_connection]
   end
 
   @doc false

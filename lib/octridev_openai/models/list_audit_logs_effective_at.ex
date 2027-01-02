@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ListAuditLogsEffectiveAt do
   @moduledoc """
-  The list audit logs effective at object of the API.
-
   ## Fields
 
     * `:gt` - Return only events whose `effective_at` (Unix seconds) is greater than

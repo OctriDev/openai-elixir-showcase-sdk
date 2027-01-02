@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.DecisionInputContent do
   @moduledoc """
-  Text evidence or an ordered list of text and image parts.
+  A text string or an ordered list of text, image, and JSON parts.
 
   A value that fits none of these is returned as the API sent it, so a match
   needs a clause for the rest.

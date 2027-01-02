@@ -2,23 +2,11 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ApiKeyList do
-  @moduledoc """
-  The api key list object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-    * `:has_more`
-    * `:first_id`
-    * `:last_id`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.AdminApiKey
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [AdminApiKey.t()],
           has_more: boolean(),
           first_id: String.t() | nil,
@@ -26,9 +14,9 @@ defmodule OctridevOpenai.Models.ApiKeyList do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :has_more]
+  @enforce_keys [:data, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :has_more, :first_id, :last_id, additional_properties: %{}]
+  defstruct [:data, :has_more, :first_id, :last_id, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +24,7 @@ defmodule OctridevOpenai.Models.ApiKeyList do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, AdminApiKey}, required: true],
       has_more: [type: :boolean, required: true],
       first_id: [type: {:nullable, :string}],

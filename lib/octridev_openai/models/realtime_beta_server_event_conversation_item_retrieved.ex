@@ -18,12 +18,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemRetrieved
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"conversation.item.retrieved" | String.t(),
+          type: :"conversation.item.retrieved",
           item: RealtimeConversationItem.t()
         }
 
-  @enforce_keys [:event_id, :type, :item]
-  defstruct [:event_id, :type, :item]
+  @enforce_keys [:event_id, :item]
+  defstruct [:event_id, :item, type: :"conversation.item.retrieved"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventConversationItemRetrieved
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"conversation.item.retrieved"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"conversation.item.retrieved"]},
+        default: :"conversation.item.retrieved",
+        required: true
+      ],
       item: [type: RealtimeConversationItem, required: true]
     ]
   end

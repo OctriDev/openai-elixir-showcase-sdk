@@ -13,6 +13,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnItemDone do
     * `:turn_id` - The ID of the turn associated with the event, when applicable.
     * `:output_index` - The index of the output item in the turn output.
     * `:item` - The completed output item.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -25,6 +26,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnItemDone do
           turn_id: String.t() | nil,
           output_index: integer(),
           item: AgentOutputItemResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -36,6 +38,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnItemDone do
     :turn_id,
     :output_index,
     :item,
+    :obfuscation,
     type: :"agent.session.turn.item.done",
     additional_properties: %{}
   ]
@@ -55,7 +58,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnItemDone do
       session_id: [type: :string, required: true],
       turn_id: [type: {:nullable, :string}, required: true],
       output_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
-      item: [type: AgentOutputItemResource, required: true]
+      item: [type: AgentOutputItemResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

@@ -2,25 +2,11 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ExternalStorageResponse do
-  @moduledoc """
-  The external storage response object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:id`
-    * `:project_id`
-    * `:provider`
-    * `:geography`
-    * `:status`
-    * `:created_at`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{ExternalStorageResponseProvider, ExternalStorageStatus}
 
   @type t :: %__MODULE__{
-          object: :"organization.external_storage" | String.t(),
+          object: :"organization.external_storage",
           id: String.t(),
           project_id: String.t(),
           provider: ExternalStorageResponseProvider.t(),
@@ -30,9 +16,18 @@ defmodule OctridevOpenai.Models.ExternalStorageResponse do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :project_id, :provider, :geography, :status, :created_at]
+  @enforce_keys [:id, :project_id, :provider, :geography, :status, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :project_id, :provider, :geography, :status, :created_at, additional_properties: %{}]
+  defstruct [
+    :id,
+    :project_id,
+    :provider,
+    :geography,
+    :status,
+    :created_at,
+    object: :"organization.external_storage",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +35,11 @@ defmodule OctridevOpenai.Models.ExternalStorageResponse do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.external_storage"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.external_storage"]},
+        default: :"organization.external_storage",
+        required: true
+      ],
       id: [type: :string, required: true],
       project_id: [type: :string, required: true],
       provider: [type: ExternalStorageResponseProvider, required: true],

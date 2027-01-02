@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.RunStreamEvent.ItemThreadRunIncomplete do
   Occurs when a
   [run](https://developers.openai.com/api/docs/assistants/migration) ends with
   status `incomplete`.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

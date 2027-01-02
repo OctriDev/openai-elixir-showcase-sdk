@@ -20,13 +20,13 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventInputAudioBufferCommitted
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"input_audio_buffer.committed" | String.t(),
+          type: :"input_audio_buffer.committed",
           previous_item_id: String.t() | nil,
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :item_id]
-  defstruct [:event_id, :type, :previous_item_id, :item_id]
+  @enforce_keys [:event_id, :item_id]
+  defstruct [:event_id, :previous_item_id, :item_id, type: :"input_audio_buffer.committed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +35,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventInputAudioBufferCommitted
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"input_audio_buffer.committed"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"input_audio_buffer.committed"]},
+        default: :"input_audio_buffer.committed",
+        required: true
+      ],
       previous_item_id: [type: {:nullable, :string}],
       item_id: [type: :string, required: true]
     ]

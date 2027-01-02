@@ -22,15 +22,15 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemMessageUser do
 
   @type t :: %__MODULE__{
           id: String.t() | nil,
-          object: :"realtime.item" | String.t() | nil,
+          object: :"realtime.item" | nil,
           type: :message,
           status: :completed | :incomplete | :in_progress | String.t() | nil,
-          role: :user | String.t(),
+          role: :user,
           content: [ContentItem.t()]
         }
 
-  @enforce_keys [:role, :content]
-  defstruct [:id, :object, :status, :role, :content, type: :message]
+  @enforce_keys [:content]
+  defstruct [:id, :status, :content, object: :"realtime.item", type: :message, role: :user]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,10 +39,10 @@ defmodule OctridevOpenai.Models.RealtimeConversationItemMessageUser do
   defp fields do
     [
       id: [type: :string],
-      object: [type: {:enum, :open, [:"realtime.item"]}],
+      object: [type: {:enum, :strict, [:"realtime.item"]}, default: :"realtime.item"],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
       status: [type: {:enum, :open, [:completed, :incomplete, :in_progress]}],
-      role: [type: {:enum, :open, [:user]}, required: true],
+      role: [type: {:enum, :strict, [:user]}, default: :user, required: true],
       content: [type: {:list, ContentItem}, required: true]
     ]
   end

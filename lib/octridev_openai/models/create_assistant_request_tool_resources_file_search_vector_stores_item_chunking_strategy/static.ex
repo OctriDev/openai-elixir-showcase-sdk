@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateAssistantRequestToolResourcesFileSearchVectorStoresItemChunkingStrategy.Static do
   @moduledoc """
-  The static object of the API.
-
   ## Fields
 
     * `:max_chunk_size_tokens` - The maximum number of tokens in each chunk. The default value is `800`.

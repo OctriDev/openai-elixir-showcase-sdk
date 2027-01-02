@@ -26,12 +26,20 @@ defmodule OctridevOpenai.Models.RealtimeTranslationServerEventSessionOutputAudio
           delta: String.t(),
           sample_rate: integer() | nil,
           channels: integer() | nil,
-          format: :pcm16 | String.t() | nil,
+          format: :pcm16 | nil,
           elapsed_ms: integer() | nil
         }
 
   @enforce_keys [:event_id, :delta]
-  defstruct [:event_id, :delta, :sample_rate, :channels, :format, :elapsed_ms, type: :"session.output_audio.delta"]
+  defstruct [
+    :event_id,
+    :delta,
+    :sample_rate,
+    :channels,
+    :elapsed_ms,
+    type: :"session.output_audio.delta",
+    format: :pcm16
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -48,7 +56,7 @@ defmodule OctridevOpenai.Models.RealtimeTranslationServerEventSessionOutputAudio
       delta: [type: :string, required: true],
       sample_rate: [type: :integer],
       channels: [type: :integer],
-      format: [type: {:enum, :open, [:pcm16]}],
+      format: [type: {:enum, :strict, [:pcm16]}, default: :pcm16],
       elapsed_ms: [type: {:nullable, :integer}]
     ]
   end

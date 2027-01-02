@@ -7,6 +7,7 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
 
   ## Fields
 
+    * `:completion_window`
     * `:api_source` - When grouped by `api_source`, `agents_api` identifies attributed Agents
       API activity and `unlabeled` includes all records without published
       source attribution, including historical and unknown origins. Unlabeled
@@ -19,8 +20,9 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
     * `:input_cached_tokens` - The aggregated number of cached input tokens used across text, audio,
       and image inputs. For customers subscribed to Scale Tier, this includes
       Scale Tier tokens.
-    * `:input_cache_write_tokens` - The aggregated number of input tokens written to the cache with a
-      30-minute retention period.
+    * `:input_cache_write_tokens` - The aggregated number of input tokens written to the cache across
+      30-minute and 12-hour retention periods.
+    * `:input_cache_write_30m_tokens`
     * `:input_cache_write_12h_tokens` - The aggregated number of input tokens written to the cache with a
       12-hour retention period.
     * `:input_uncached_tokens` - The aggregated number of uncached input tokens used across text, audio,
@@ -48,13 +50,16 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.ReportedCompletionWindow
 
   @type t :: %__MODULE__{
+          completion_window: ReportedCompletionWindow.t() | nil,
           api_source: :agents_api | :unlabeled | String.t() | nil,
           object: :"organization.usage.completions.result",
           input_tokens: integer(),
           input_cached_tokens: integer() | nil,
           input_cache_write_tokens: integer() | nil,
+          input_cache_write_30m_tokens: integer() | nil,
           input_cache_write_12h_tokens: integer() | nil,
           input_uncached_tokens: integer() | nil,
           output_tokens: integer(),
@@ -80,10 +85,12 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
   @enforce_keys [:input_tokens, :output_tokens, :num_model_requests]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :completion_window,
     :api_source,
     :input_tokens,
     :input_cached_tokens,
     :input_cache_write_tokens,
+    :input_cache_write_30m_tokens,
     :input_cache_write_12h_tokens,
     :input_uncached_tokens,
     :output_tokens,
@@ -113,6 +120,7 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
 
   defp fields do
     [
+      completion_window: [type: {:nullable, ReportedCompletionWindow}],
       api_source: [type: {:nullable, {:enum, :open, [:agents_api, :unlabeled]}}],
       object: [
         type: {:enum, :strict, [:"organization.usage.completions.result"]},
@@ -122,6 +130,7 @@ defmodule OctridevOpenai.Models.UsageCompletionsResult do
       input_tokens: [type: :integer, required: true],
       input_cached_tokens: [type: :integer],
       input_cache_write_tokens: [type: :integer],
+      input_cache_write_30m_tokens: [type: {:nullable, :integer}],
       input_cache_write_12h_tokens: [type: :integer],
       input_uncached_tokens: [type: :integer],
       output_tokens: [type: :integer, required: true],

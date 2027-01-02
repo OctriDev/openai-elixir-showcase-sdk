@@ -11,9 +11,9 @@ defmodule OctridevOpenai.Models.CreateTranscriptionResponseJson do
     * `:text` - The transcribed text.
     * `:languages` - The languages detected in the audio. Returned by `gpt-transcribe`. An
       empty array indicates that no language could be reliably detected.
-    * `:logprobs` - The log probabilities of the tokens in the transcription. Only returned
-      with the models `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` if
-      `logprobs` is added to the `include` array.
+    * `:logprobs` - Token log probabilities for the transcription. Returned when `include`
+      contains `logprobs` with `response_format=json` on `gpt-transcribe` or a
+      supported legacy transcription model.
     * `:usage`
   """
 

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UserMessageItemParam do
   @moduledoc """
-  The user message item param object of the API.
-
   ## Fields
 
     * `:id`
@@ -20,13 +18,13 @@ defmodule OctridevOpenai.Models.UserMessageItemParam do
   @type t :: %__MODULE__{
           id: String.t() | nil,
           type: :message,
-          role: :user | String.t(),
+          role: :user,
           content: [UserMessageItemParamContentItem.t()] | String.t() | term(),
           status: String.t() | nil
         }
 
-  @enforce_keys [:role, :content]
-  defstruct [:id, :role, :content, :status, type: :message]
+  @enforce_keys [:content]
+  defstruct [:id, :content, :status, type: :message, role: :user]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +34,7 @@ defmodule OctridevOpenai.Models.UserMessageItemParam do
     [
       id: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
-      role: [type: {:enum, :open, [:user]}, required: true],
+      role: [type: {:enum, :strict, [:user]}, default: :user, required: true],
       content: [
         type:
           {:union, [{:list, UserMessageItemParamContentItem}, {:constrained, :string, [max_length: 10_485_760]}], []},

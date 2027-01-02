@@ -3,14 +3,16 @@
 
 defmodule OctridevOpenai.Models.BetaCompactResponseMethodPublicBody do
   @moduledoc """
-  The beta compact response method public body object of the API.
-
   ## Fields
 
     * `:model`
     * `:input`
     * `:previous_response_id`
     * `:instructions`
+    * `:safety_identifier`
+    * `:tools` - A list of tools that the model may call while generating the response.
+    * `:reasoning`
+    * `:image`
     * `:prompt_cache_key`
     * `:prompt_cache_retention`
     * `:prompt_cache_options`
@@ -20,18 +22,25 @@ defmodule OctridevOpenai.Models.BetaCompactResponseMethodPublicBody do
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
-    BetaInputItem,
+    BetaImageOptionsParam,
+    BetaInputParamRequest,
     BetaModelIdsCompaction,
     BetaPromptCacheOptionsParam,
     BetaPromptCacheRetentionEnum,
-    BetaServiceTierEnum
+    BetaReasoning,
+    BetaServiceTierEnum,
+    BetaTool
   }
 
   @type t :: %__MODULE__{
           model: BetaModelIdsCompaction.t() | nil,
-          input: String.t() | [BetaInputItem.t()] | term() | nil | :not_given,
+          input: BetaInputParamRequest.t() | nil | :not_given,
           previous_response_id: String.t() | nil | :not_given,
           instructions: String.t() | nil | :not_given,
+          safety_identifier: String.t() | nil | :not_given,
+          tools: [BetaTool.t()] | nil | :not_given,
+          reasoning: BetaReasoning.t() | nil | :not_given,
+          image: BetaImageOptionsParam.t() | nil,
           prompt_cache_key: String.t() | nil | :not_given,
           prompt_cache_retention: BetaPromptCacheRetentionEnum.t() | nil | :not_given,
           prompt_cache_options: BetaPromptCacheOptionsParam.t() | nil | :not_given,
@@ -41,9 +50,13 @@ defmodule OctridevOpenai.Models.BetaCompactResponseMethodPublicBody do
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           required(:model) => BetaModelIdsCompaction.t() | nil,
-          optional(:input) => String.t() | [BetaInputItem.t()] | nil,
+          optional(:input) => BetaInputParamRequest.t() | nil,
           optional(:previous_response_id) => String.t() | nil,
           optional(:instructions) => String.t() | nil,
+          optional(:safety_identifier) => String.t() | nil,
+          optional(:tools) => [BetaTool.t()] | nil,
+          optional(:reasoning) => BetaReasoning.t() | BetaReasoning.params() | nil,
+          optional(:image) => BetaImageOptionsParam.t() | BetaImageOptionsParam.params(),
           optional(:prompt_cache_key) => String.t() | nil,
           optional(:prompt_cache_retention) => BetaPromptCacheRetentionEnum.t() | nil,
           optional(:prompt_cache_options) =>
@@ -54,9 +67,13 @@ defmodule OctridevOpenai.Models.BetaCompactResponseMethodPublicBody do
   @enforce_keys [:model]
   defstruct [
     :model,
+    :image,
     input: :not_given,
     previous_response_id: :not_given,
     instructions: :not_given,
+    safety_identifier: :not_given,
+    tools: :not_given,
+    reasoning: :not_given,
     prompt_cache_key: :not_given,
     prompt_cache_retention: :not_given,
     prompt_cache_options: :not_given,
@@ -70,17 +87,13 @@ defmodule OctridevOpenai.Models.BetaCompactResponseMethodPublicBody do
   defp fields do
     [
       model: [type: {:nullable, BetaModelIdsCompaction}, required: true],
-      input: [
-        type:
-          {:nullable,
-           {:union,
-            [
-              {:constrained, :string, [max_length: 10_485_760]},
-              {:constrained, {:list, BetaInputItem}, [max_items: 131_072]}
-            ], []}}
-      ],
+      input: [type: {:nullable, BetaInputParamRequest}],
       previous_response_id: [type: {:nullable, :string}],
       instructions: [type: {:nullable, :string}],
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
+      tools: [type: {:nullable, {:list, BetaTool}}],
+      reasoning: [type: {:nullable, BetaReasoning}],
+      image: [type: BetaImageOptionsParam],
       prompt_cache_key: [type: {:nullable, :string}, max_length: 64],
       prompt_cache_retention: [type: {:nullable, BetaPromptCacheRetentionEnum}],
       prompt_cache_options: [type: {:nullable, BetaPromptCacheOptionsParam}],

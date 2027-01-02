@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaMultiAgentCallItemParam do
   @moduledoc """
-  The beta multi agent call item param object of the API.
-
   ## Fields
 
     * `:agent`

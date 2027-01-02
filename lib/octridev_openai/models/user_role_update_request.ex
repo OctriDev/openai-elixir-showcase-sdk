@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UserRoleUpdateRequest do
   @moduledoc """
-  The user role update request object of the API.
-
   ## Fields
 
     * `:role` - `owner` or `reader`

@@ -3,28 +3,19 @@
 
 defmodule OctridevOpenai.Models.FunctionAndCustomToolCallOutput do
   @moduledoc """
-  The function and custom tool call output object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
+  A value that fits none of these is returned as the API sent it, so a match
+  needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{InputFileContent, InputImageContent, InputTextContent}
+  alias OctridevOpenai.Models.{InputFileContent, InputImageContent, InputTextContent, ToolAudioContent}
 
-  @type t :: InputTextContent.t() | InputImageContent.t() | InputFileContent.t() | map()
+  @type t :: InputTextContent.t() | InputImageContent.t() | InputFileContent.t() | ToolAudioContent.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [InputTextContent, InputImageContent, InputFileContent],
-     [
-       tag: "type",
-       mapping: %{
-         "input_text" => InputTextContent,
-         "input_image" => InputImageContent,
-         "input_file" => InputFileContent
-       },
-       open: true
-     ]}
+    {:union, [InputTextContent, InputImageContent, InputFileContent, ToolAudioContent],
+     [tag: "type", mapping: %{"input_audio" => ToolAudioContent}]}
   end
 end

@@ -15,6 +15,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentOutputCommandExecutionOutputDel
     * `:item_id` - The ID of the command execution item.
     * `:output_index` - The index of the item in the turn output.
     * `:delta` - The output text that was appended.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -27,6 +28,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentOutputCommandExecutionOutputDel
           item_id: String.t(),
           output_index: integer(),
           delta: String.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -39,6 +41,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentOutputCommandExecutionOutputDel
     :item_id,
     :output_index,
     :delta,
+    :obfuscation,
     type: :"agent.output.command_execution_output.delta",
     additional_properties: %{}
   ]
@@ -59,7 +62,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentOutputCommandExecutionOutputDel
       turn_id: [type: {:nullable, :string}, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
-      delta: [type: :string, required: true]
+      delta: [type: :string, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

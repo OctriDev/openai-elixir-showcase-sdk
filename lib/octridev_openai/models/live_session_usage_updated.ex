@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.Models.LiveSessionUsageUpdated do
   @moduledoc """
-  Reports cumulative Live audio usage and, when available, the most recent
+  Reports cumulative Live usage and, when available, the most recent
   context-window usage. Delegated Responses token usage is reported separately
   in response.event events.
 
@@ -13,7 +13,7 @@ defmodule OctridevOpenai.Models.LiveSessionUsageUpdated do
     * `:client_event_id` - The event_id of the client command associated with this server event,
       when supplied.
     * `:type` - The event type, always `session.usage.updated`.
-    * `:usage` - The cumulative Live audio usage so far.
+    * `:usage` - The cumulative Live usage so far.
     * `:context_window` - The latest measured Live context-window usage. Omitted when the context
       limit is unknown.
   """

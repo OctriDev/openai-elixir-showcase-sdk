@@ -15,7 +15,7 @@ defmodule OctridevOpenai.Models.RealtimeServerEventConversationItemInputAudioTra
     * `:content_index` - The index of the content part in the item's content array.
     * `:delta` - The text delta.
     * `:logprobs` - The log probabilities of the transcription. These can be enabled by
-      configurating the session with `"include":
+      configuring the session with `"include":
       ["item.input_audio_transcription.logprobs"]`. Each entry in the array
       corresponds a log probability of which token would be selected for this
       chunk of transcription. This can help to identify if it was possible

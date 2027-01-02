@@ -15,13 +15,13 @@ defmodule OctridevOpenai.Models.BetaResponseSteerFailedEvent.Error do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :invalid_request_error | String.t(),
+          type: :invalid_request_error,
           code: String.t(),
           message: String.t()
         }
 
-  @enforce_keys [:type, :code, :message]
-  defstruct [:type, :code, :message]
+  @enforce_keys [:code, :message]
+  defstruct [:code, :message, type: :invalid_request_error]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -29,7 +29,7 @@ defmodule OctridevOpenai.Models.BetaResponseSteerFailedEvent.Error do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:invalid_request_error]}, required: true],
+      type: [type: {:enum, :strict, [:invalid_request_error]}, default: :invalid_request_error, required: true],
       code: [type: :string, required: true],
       message: [type: :string, required: true]
     ]

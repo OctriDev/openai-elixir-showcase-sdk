@@ -34,8 +34,9 @@ defmodule OctridevOpenai.Chat do
         ]
 
   @doc """
-  List stored Chat Completions. Only Chat Completions that have been stored with
-  the `store` parameter set to `true` will be returned.
+  List chat completions stored with `store: true` or by default through your
+  project's [API call logging
+  setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 
   ## Options
 
@@ -94,10 +95,10 @@ defmodule OctridevOpenai.Chat do
   end
 
   @doc """
-  Creates a model response for a chat conversation. Supply `model` and at least
-  one item in `messages`; set `stream` to receive server-sent events instead of
-  a single response object. The response contains completion choices and usage
-  information when available.
+  Creates a model response from a chat conversation. Provide `model` and at
+  least one message in `messages`; use `stream` to receive server-sent events
+  instead of a single response object. The response contains a chat completion
+  object or, when streaming, chat completion chunks.
 
   **Starting a new project?** We recommend trying
   [Responses](https://developers.openai.com/api/reference/resources/responses)
@@ -130,8 +131,8 @@ defmodule OctridevOpenai.Chat do
 
       {:ok, chat_completion} =
         OctridevOpenai.Chat.create_completion(client, %{
-          messages: [%{"content" => "content", "role" => "developer"}],
-          model: "gpt-6-astra"
+          model: "gpt-6.2-sol",
+          messages: [%{"role" => "user", "content" => "Say hello in one sentence."}]
         })
   """
   @spec create_completion(
@@ -168,10 +169,10 @@ defmodule OctridevOpenai.Chat do
   end
 
   @doc """
-  Creates a model response for a chat conversation. Supply `model` and at least
-  one item in `messages`; set `stream` to receive server-sent events instead of
-  a single response object. The response contains completion choices and usage
-  information when available.
+  Creates a model response from a chat conversation. Provide `model` and at
+  least one message in `messages`; use `stream` to receive server-sent events
+  instead of a single response object. The response contains a chat completion
+  object or, when streaming, chat completion chunks.
 
   **Starting a new project?** We recommend trying
   [Responses](https://developers.openai.com/api/reference/resources/responses)
@@ -204,8 +205,8 @@ defmodule OctridevOpenai.Chat do
 
       client
       |> OctridevOpenai.Chat.create_completion_stream!(%{
-        messages: [%{"content" => "content", "role" => "developer"}],
-        model: "gpt-6-astra"
+        model: "gpt-6.2-sol",
+        messages: [%{"role" => "user", "content" => "Say hello in one sentence."}]
       })
       |> Enum.each(&IO.inspect/1)
   """
@@ -233,8 +234,9 @@ defmodule OctridevOpenai.Chat do
   end
 
   @doc """
-  Get a stored chat completion. Only Chat Completions that have been created
-  with the `store` parameter set to `true` will be returned.
+  Get a chat completion stored with `store: true` or by default through your
+  project's [API call logging
+  setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 
   ## Arguments
 
@@ -264,14 +266,13 @@ defmodule OctridevOpenai.Chat do
   end
 
   @doc """
-  Updates the metadata on a stored chat completion. The completion must have
-  been created with `store` set to `true`, and metadata is the only supported
-  modification. Use this operation to attach or replace structured key-value
-  metadata on the completion.
+  Updates the metadata on a stored chat completion; metadata is the only field
+  you can modify. Provide `metadata` in the request body, using key-value
+  strings or `null` to clear it. The response contains the chat completion
+  object with its updated metadata.
 
-  Modify a stored chat completion. Only Chat Completions that have been created
-  with the `store` parameter set to `true` can be modified. Currently, the only
-  supported modification is to update the `metadata` field.
+  Update the `metadata` field of a stored chat completion. This is the only
+  field you can modify.
 
   ## Arguments
 
@@ -314,8 +315,11 @@ defmodule OctridevOpenai.Chat do
   end
 
   @doc """
-  Delete a stored chat completion. Only Chat Completions that have been created
-  with the `store` parameter set to `true` can be deleted.
+  Deletes a stored chat completion. Use `completion_id` to identify the
+  completion to remove. The response confirms whether it was deleted and
+  includes its identifier.
+
+  Delete a stored chat completion.
 
   ## Arguments
 
@@ -354,8 +358,12 @@ defmodule OctridevOpenai.Chat do
         ]
 
   @doc """
-  Get the messages in a stored chat completion. Only Chat Completions that have
-  been created with the `store` parameter set to `true` will be returned.
+  Retrieves messages from a stored chat completion. Use `after` to continue from
+  a message ID and `limit` to control the number of messages returned; select
+  `order` to choose timestamp sorting. The response includes the messages and
+  pagination identifiers.
+
+  Get the messages in a stored chat completion.
 
   ## Arguments
 

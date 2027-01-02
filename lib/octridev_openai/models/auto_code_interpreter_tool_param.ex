@@ -18,7 +18,7 @@ defmodule OctridevOpenai.Models.AutoCodeInterpreterToolParam do
   alias OctridevOpenai.Models.{AutoCodeInterpreterToolParamNetworkPolicy, ContainerMemoryLimit}
 
   @type t :: %__MODULE__{
-          type: :auto | String.t(),
+          type: :auto,
           file_ids: [String.t()] | nil,
           memory_limit: ContainerMemoryLimit.t() | nil | :not_given,
           network_policy: AutoCodeInterpreterToolParamNetworkPolicy.t() | nil,
@@ -27,15 +27,14 @@ defmodule OctridevOpenai.Models.AutoCodeInterpreterToolParam do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          required(:type) => :auto | String.t(),
+          optional(:type) => :auto,
           optional(:file_ids) => [String.t()],
           optional(:memory_limit) => ContainerMemoryLimit.t() | nil,
           optional(:network_policy) => AutoCodeInterpreterToolParamNetworkPolicy.t()
         }
 
-  @enforce_keys [:type]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :file_ids, :network_policy, memory_limit: :not_given, additional_properties: %{}]
+  defstruct [:file_ids, :network_policy, type: :auto, memory_limit: :not_given, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -43,7 +42,7 @@ defmodule OctridevOpenai.Models.AutoCodeInterpreterToolParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:auto]}, required: true],
+      type: [type: {:enum, :strict, [:auto]}, default: :auto, required: true],
       file_ids: [type: {:list, :string}, max_items: 50],
       memory_limit: [type: {:nullable, ContainerMemoryLimit}],
       network_policy: [type: AutoCodeInterpreterToolParamNetworkPolicy]

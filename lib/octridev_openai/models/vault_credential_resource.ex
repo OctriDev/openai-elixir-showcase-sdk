@@ -23,7 +23,7 @@ defmodule OctridevOpenai.Models.VaultCredentialResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"vault.credential" | String.t(),
+          object: :"vault.credential",
           vault_id: String.t(),
           name: String.t(),
           auth: VaultCredentialAuthResource.t(),
@@ -33,9 +33,19 @@ defmodule OctridevOpenai.Models.VaultCredentialResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :vault_id, :name, :auth, :metadata, :created_at, :updated_at]
+  @enforce_keys [:id, :vault_id, :name, :auth, :metadata, :created_at, :updated_at]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :vault_id, :name, :auth, :metadata, :created_at, :updated_at, additional_properties: %{}]
+  defstruct [
+    :id,
+    :vault_id,
+    :name,
+    :auth,
+    :metadata,
+    :created_at,
+    :updated_at,
+    object: :"vault.credential",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -44,7 +54,7 @@ defmodule OctridevOpenai.Models.VaultCredentialResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"vault.credential"]}, required: true],
+      object: [type: {:enum, :strict, [:"vault.credential"]}, default: :"vault.credential", required: true],
       vault_id: [type: :string, required: true],
       name: [type: :string, required: true],
       auth: [type: VaultCredentialAuthResource, required: true],

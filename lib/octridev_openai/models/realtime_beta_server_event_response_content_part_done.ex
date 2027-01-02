@@ -22,7 +22,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseContentPartDone d
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"response.content_part.done" | String.t(),
+          type: :"response.content_part.done",
           response_id: String.t(),
           item_id: String.t(),
           output_index: integer(),
@@ -30,8 +30,16 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseContentPartDone d
           part: Part.t()
         }
 
-  @enforce_keys [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :part]
-  defstruct [:event_id, :type, :response_id, :item_id, :output_index, :content_index, :part]
+  @enforce_keys [:event_id, :response_id, :item_id, :output_index, :content_index, :part]
+  defstruct [
+    :event_id,
+    :response_id,
+    :item_id,
+    :output_index,
+    :content_index,
+    :part,
+    type: :"response.content_part.done"
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +48,11 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventResponseContentPartDone d
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"response.content_part.done"]}, required: true],
+      type: [
+        type: {:enum, :strict, [:"response.content_part.done"]},
+        default: :"response.content_part.done",
+        required: true
+      ],
       response_id: [type: :string, required: true],
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true],

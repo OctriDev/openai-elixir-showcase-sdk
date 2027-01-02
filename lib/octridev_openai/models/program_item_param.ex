@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProgramItemParam do
   @moduledoc """
-  The program item param object of the API.
-
   ## Fields
 
     * `:id` - The unique ID of this program item.

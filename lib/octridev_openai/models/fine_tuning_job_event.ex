@@ -20,7 +20,7 @@ defmodule OctridevOpenai.Models.FineTuningJobEvent do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"fine_tuning.job.event" | String.t(),
+          object: :"fine_tuning.job.event",
           id: String.t(),
           created_at: integer(),
           level: :info | :warn | :error | String.t(),
@@ -30,9 +30,18 @@ defmodule OctridevOpenai.Models.FineTuningJobEvent do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :created_at, :level, :message]
+  @enforce_keys [:id, :created_at, :level, :message]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :created_at, :level, :message, :type, :data, additional_properties: %{}]
+  defstruct [
+    :id,
+    :created_at,
+    :level,
+    :message,
+    :type,
+    :data,
+    object: :"fine_tuning.job.event",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,7 +49,7 @@ defmodule OctridevOpenai.Models.FineTuningJobEvent do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"fine_tuning.job.event"]}, required: true],
+      object: [type: {:enum, :strict, [:"fine_tuning.job.event"]}, default: :"fine_tuning.job.event", required: true],
       id: [type: :string, required: true],
       created_at: [type: :integer, required: true],
       level: [type: {:enum, :open, [:info, :warn, :error]}, required: true],

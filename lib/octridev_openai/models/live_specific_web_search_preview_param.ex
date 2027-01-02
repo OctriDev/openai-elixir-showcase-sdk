@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveSpecificWebSearchPreviewParam do
   @moduledoc """
-  The live specific web search preview param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `web_search_preview`.

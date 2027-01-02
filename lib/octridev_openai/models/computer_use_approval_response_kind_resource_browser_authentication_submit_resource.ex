@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource do
   @moduledoc """
-  The computer use approval response kind resource browser authentication submit resource object of the API.
-
   ## Fields
 
     * `:type`
@@ -15,15 +13,15 @@ defmodule OctridevOpenai.Models.ComputerUseApprovalResponseKindResourceBrowserAu
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :browser_authentication | String.t(),
+          type: :browser_authentication,
           action: :submit,
           selected_option: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :selected_option]
+  @enforce_keys [:selected_option]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :selected_option, action: :submit, additional_properties: %{}]
+  defstruct [:selected_option, type: :browser_authentication, action: :submit, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +29,7 @@ defmodule OctridevOpenai.Models.ComputerUseApprovalResponseKindResourceBrowserAu
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:browser_authentication]}, required: true],
+      type: [type: {:enum, :strict, [:browser_authentication]}, default: :browser_authentication, required: true],
       action: [type: {:enum, :strict, [:submit]}, default: :submit, required: true],
       selected_option: [type: {:nullable, :string}, required: true]
     ]

@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.LiveCallAcceptRequest do
-  @moduledoc """
-  Accept an incoming SIP call with Live startup configuration.
-
-  ## Fields
-
-    * `:session` - Model and startup configuration for the Live session that answers the
-      incoming SIP call.
-  """
+  @moduledoc "Accept an incoming SIP call with Live startup configuration."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.LiveCallAcceptSession

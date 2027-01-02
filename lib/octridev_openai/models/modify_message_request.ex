@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ModifyMessageRequest do
-  @moduledoc """
-  The modify message request object of the API.
-
-  ## Fields
-
-    * `:metadata`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

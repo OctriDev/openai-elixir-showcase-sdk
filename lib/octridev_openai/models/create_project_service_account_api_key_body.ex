@@ -10,24 +10,28 @@ defmodule OctridevOpenai.Models.CreateProjectServiceAccountApiKeyBody do
     * `:name` - API key name.
     * `:scopes` - API key scopes.
     * `:expires_in_seconds`
+    * `:spend_limit`
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.CreateSpendLimitParams
 
   @type t :: %__MODULE__{
           name: String.t() | nil,
           scopes: [String.t()] | nil,
-          expires_in_seconds: integer() | nil | :not_given
+          expires_in_seconds: integer() | nil | :not_given,
+          spend_limit: CreateSpendLimitParams.t() | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:name) => String.t(),
           optional(:scopes) => [String.t()],
-          optional(:expires_in_seconds) => integer() | nil
+          optional(:expires_in_seconds) => integer() | nil,
+          optional(:spend_limit) => CreateSpendLimitParams.t() | CreateSpendLimitParams.params() | nil
         }
 
-  defstruct [:name, :scopes, expires_in_seconds: :not_given]
+  defstruct [:name, :scopes, expires_in_seconds: :not_given, spend_limit: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +41,8 @@ defmodule OctridevOpenai.Models.CreateProjectServiceAccountApiKeyBody do
     [
       name: [type: :string],
       scopes: [type: {:list, :string}],
-      expires_in_seconds: [type: {:nullable, :integer}, min: 1, max: 31_536_000]
+      expires_in_seconds: [type: {:nullable, :integer}, min: 1, max: 31_536_000],
+      spend_limit: [type: {:nullable, CreateSpendLimitParams}]
     ]
   end
 

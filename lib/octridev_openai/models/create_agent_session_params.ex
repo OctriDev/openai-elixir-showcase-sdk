@@ -7,68 +7,104 @@ defmodule OctridevOpenai.Models.CreateAgentSessionParams do
 
   ## Fields
 
+    * `:environment` - An execution environment or template for this session. Omit to use the
+      agent's default environment. When overriding that default inline with
+      the same type, omitted or null fields keep their saved values. Each
+      supplied value replaces the whole field. Supply at most one of
+      `environment` and `agent.default_environment`.
+    * `:events` - Initial events may contain a set_outcome command, a message, or both in
+      that order. Supply a message in either input or events, never both.
+    * `:expires_after` - Inactivity timeout. Send null to disable expiration. If session
+      expiration is unavailable, omit this field. Even null is rejected.
+    * `:review` - Action review mode. Omit to use none.
     * `:spend_control` - Optional spending limit in USD cents. Omission or null creates an
       unlimited session.
     * `:metadata` - Up to 16 string key-value pairs, with keys up to 64 and values up to 512
       characters. Omission or null defaults to an empty map.
-    * `:agent` - Agent configuration. With `agent_id`, supplied fields override the saved
-      agent for this session. Without `agent_id`, `model` is required.
-    * `:agent_id` - The ID of a saved reusable agent. Omit `agent` to use its configuration
-      unchanged.
-    * `:environment` - An inline execution environment or a reference to an environment
-      template.
+    * `:agent` - Pass an inline agent with a model, overrides alongside `agent_id`, or an
+      edited agent returned by GET. Changes apply only to this session.
+    * `:agent_id` - The ID of an agent saved in your project or published by OpenAI. Omit
+      `agent` to use its settings unchanged.
     * `:vault_ids` - The IDs of vaults made available to the session.
     * `:input` - Initial input to submit when the session is created. A string is
       shorthand for a single user message. Required when `environment.type` is
       `none`, or when `stream` is `true` for an environment that is not
       `self_hosted`; optional for self-hosted and non-streaming execution
       environments.
+    * `:access_programs` - Cyber access program for all turns in this session. Omit to use the
+      model default.
+    * `:prompt_cache_options` - Default prompt cache lifetime for turns in this session. Omit to use the
+      model default.
     * `:stream` - Whether to stream session events as server-sent events. Defaults to
       `false`.
+    * `:stream_options` - Options for the event stream. Only allowed when `stream` is `true`.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AccessProgramsParam2,
+    BetaSessionAgentParam,
     CreateSessionInputParam,
     EnvironmentParam,
-    SessionAgentConfigParam,
-    SessionSpendControlParam
+    PromptCacheOptionsParam2,
+    SessionBudgetControlParams,
+    SessionExpirationParam,
+    SessionInputParam,
+    SessionReviewParam,
+    SessionStreamOptionsParam
   }
 
   @type t :: %__MODULE__{
-          spend_control: SessionSpendControlParam.t() | nil | :not_given,
+          environment: EnvironmentParam.t() | nil,
+          events: [SessionInputParam.t()] | nil | :not_given,
+          expires_after: SessionExpirationParam.t() | nil | :not_given,
+          review: SessionReviewParam.t() | nil,
+          spend_control: SessionBudgetControlParams.t() | nil | :not_given,
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given,
-          agent: SessionAgentConfigParam.t() | nil,
+          agent: BetaSessionAgentParam.t() | nil,
           agent_id: String.t() | nil,
-          environment: EnvironmentParam.t(),
           vault_ids: [String.t()] | nil | :not_given,
           input: CreateSessionInputParam.t() | nil | :not_given,
-          stream: boolean() | nil
+          access_programs: AccessProgramsParam2.t() | nil,
+          prompt_cache_options: PromptCacheOptionsParam2.t() | nil | :not_given,
+          stream: boolean() | nil,
+          stream_options: SessionStreamOptionsParam.t() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:spend_control) => SessionSpendControlParam.t() | SessionSpendControlParam.params() | nil,
+          optional(:environment) => EnvironmentParam.t(),
+          optional(:events) => [SessionInputParam.t()] | nil,
+          optional(:expires_after) => SessionExpirationParam.t() | SessionExpirationParam.params() | nil,
+          optional(:review) => SessionReviewParam.t(),
+          optional(:spend_control) => SessionBudgetControlParams.t() | SessionBudgetControlParams.params() | nil,
           optional(:metadata) => %{optional(String.t() | atom()) => String.t()} | nil,
-          optional(:agent) => SessionAgentConfigParam.t() | SessionAgentConfigParam.params(),
+          optional(:agent) => BetaSessionAgentParam.t() | BetaSessionAgentParam.params(),
           optional(:agent_id) => String.t(),
-          required(:environment) => EnvironmentParam.t(),
           optional(:vault_ids) => [String.t()] | nil,
           optional(:input) => CreateSessionInputParam.t() | nil,
-          optional(:stream) => boolean()
+          optional(:access_programs) => AccessProgramsParam2.t() | AccessProgramsParam2.params(),
+          optional(:prompt_cache_options) => PromptCacheOptionsParam2.t() | PromptCacheOptionsParam2.params() | nil,
+          optional(:stream) => boolean(),
+          optional(:stream_options) => SessionStreamOptionsParam.t() | SessionStreamOptionsParam.params()
         }
 
-  @enforce_keys [:environment]
   defstruct [
+    :environment,
+    :review,
     :agent,
     :agent_id,
-    :environment,
+    :access_programs,
     :stream,
+    :stream_options,
+    events: :not_given,
+    expires_after: :not_given,
     spend_control: :not_given,
     metadata: :not_given,
     vault_ids: :not_given,
-    input: :not_given
+    input: :not_given,
+    prompt_cache_options: :not_given
   ]
 
   @doc false
@@ -77,14 +113,20 @@ defmodule OctridevOpenai.Models.CreateAgentSessionParams do
 
   defp fields do
     [
-      spend_control: [type: {:nullable, SessionSpendControlParam}],
+      environment: [type: EnvironmentParam],
+      events: [type: {:nullable, {:list, SessionInputParam}}, max_items: 16_384],
+      expires_after: [type: {:nullable, SessionExpirationParam}],
+      review: [type: SessionReviewParam],
+      spend_control: [type: {:nullable, SessionBudgetControlParams}],
       metadata: [type: {:nullable, {:map, {:constrained, :string, [max_length: 512]}}}],
-      agent: [type: SessionAgentConfigParam],
+      agent: [type: BetaSessionAgentParam],
       agent_id: [type: :string, max_length: 64],
-      environment: [type: EnvironmentParam, required: true],
       vault_ids: [type: {:nullable, {:list, {:constrained, :string, [max_length: 1_048_576]}}}, max_items: 16_384],
       input: [type: {:nullable, CreateSessionInputParam}],
-      stream: [type: :boolean]
+      access_programs: [type: AccessProgramsParam2],
+      prompt_cache_options: [type: {:nullable, PromptCacheOptionsParam2}],
+      stream: [type: :boolean],
+      stream_options: [type: SessionStreamOptionsParam]
     ]
   end
 

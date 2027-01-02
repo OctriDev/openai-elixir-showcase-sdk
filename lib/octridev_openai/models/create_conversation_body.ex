@@ -3,30 +3,31 @@
 
 defmodule OctridevOpenai.Models.CreateConversationBody do
   @moduledoc """
-  The create conversation body object of the API.
-
   ## Fields
 
     * `:metadata`
+    * `:safety_identifier`
     * `:items` - Initial items to include in the conversation context. You may add up to
       20 items at a time.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.InputItem
+  alias OctridevOpenai.Models.ConversationInputItem
 
   @type t :: %__MODULE__{
           metadata: %{optional(String.t()) => String.t()} | nil | :not_given,
-          items: [InputItem.t()] | nil | :not_given
+          safety_identifier: String.t() | nil | :not_given,
+          items: [ConversationInputItem.t()] | nil | :not_given
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           optional(:metadata) => %{optional(String.t() | atom()) => String.t()} | nil,
-          optional(:items) => [InputItem.t()] | nil
+          optional(:safety_identifier) => String.t() | nil,
+          optional(:items) => [ConversationInputItem.t()] | nil
         }
 
-  defstruct metadata: :not_given, items: :not_given
+  defstruct metadata: :not_given, safety_identifier: :not_given, items: :not_given
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -35,7 +36,8 @@ defmodule OctridevOpenai.Models.CreateConversationBody do
   defp fields do
     [
       metadata: [type: {:nullable, {:map, :string}}],
-      items: [type: {:nullable, {:list, InputItem}}, max_items: 20]
+      safety_identifier: [type: {:nullable, :string}, max_length: 128],
+      items: [type: {:nullable, {:list, ConversationInputItem}}, max_items: 20]
     ]
   end
 

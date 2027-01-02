@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaModelResponseProperties do
   @moduledoc """
-  The beta model response properties object of the API.
-
   ## Fields
 
     * `:metadata`

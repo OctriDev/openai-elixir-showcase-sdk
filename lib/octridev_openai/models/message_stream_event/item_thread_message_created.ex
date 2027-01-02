@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.MessageStreamEvent.ItemThreadMessageCreated do
   Occurs when a
   [message](https://developers.openai.com/api/docs/assistants/migration) is
   created.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.C2PAProvenanceResult do
   @moduledoc """
-  The c2 paprovenance result object of the API.
-
   ## Fields
 
     * `:type` - The provenance signal type. Always `c2pa`.

@@ -41,7 +41,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
       output tokens, or `inf` for the maximum available tokens for a given
       model. Defaults to `inf`.
     * `:truncation`
-    * `:prompt`
+    * `:prompt` - Deprecated.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -60,7 +60,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
   @type t :: %__MODULE__{
           type: :realtime,
           id: String.t(),
-          object: :"realtime.session" | String.t(),
+          object: :"realtime.session",
           expires_at: integer() | nil,
           output_modalities: [:text | :audio | String.t()] | nil,
           model: String.t() | nil,
@@ -71,17 +71,16 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
           tools: [RealtimeSessionCreateResponseGAToolsItem.t()] | nil,
           tool_choice: RealtimeSessionCreateResponseGAToolChoice.t() | nil,
           reasoning: RealtimeReasoning.t() | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_output_tokens: integer() | :inf | term() | nil,
           truncation: RealtimeTruncation.t() | nil,
           prompt: Prompt.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object]
+  @enforce_keys [:id]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :expires_at,
     :output_modalities,
     :model,
@@ -96,6 +95,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
     :truncation,
     :prompt,
     type: :realtime,
+    object: :"realtime.session",
     additional_properties: %{}
   ]
 
@@ -107,7 +107,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
     [
       type: [type: {:enum, :strict, [:realtime]}, default: :realtime, required: true],
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"realtime.session"]}, required: true],
+      object: [type: {:enum, :strict, [:"realtime.session"]}, default: :"realtime.session", required: true],
       expires_at: [type: :integer],
       output_modalities: [type: {:list, {:enum, :open, [:text, :audio]}}],
       model: [type: :string],
@@ -118,7 +118,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponseGA do
       tools: [type: {:list, RealtimeSessionCreateResponseGAToolsItem}],
       tool_choice: [type: RealtimeSessionCreateResponseGAToolChoice],
       reasoning: [type: RealtimeReasoning],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}],
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}],
       truncation: [type: RealtimeTruncation],
       prompt: [type: {:nullable, Prompt}]
     ]

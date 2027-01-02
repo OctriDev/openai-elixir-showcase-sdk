@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ScoreProbabilityResource do
-  @moduledoc """
-  The score probability resource object of the API.
-
-  ## Fields
-
-    * `:value`
-    * `:label`
-    * `:probability`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

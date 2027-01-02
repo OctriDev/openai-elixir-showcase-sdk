@@ -3,35 +3,37 @@
 
 defmodule OctridevOpenai.Models.BetaInputMessageResource do
   @moduledoc """
-  The beta input message resource object of the API.
+  A message input to the model with a role indicating instruction following
+  hierarchy. Instructions given with the `developer` or `system` role take
+  precedence over instructions given with the `user` role.
 
   ## Fields
 
+    * `:id` - The unique ID of the message input.
     * `:agent` - The agent that produced this item.
     * `:type` - The type of the message input. Always set to `message`.
     * `:role` - The role of the message input. One of `user`, `system`, or `developer`.
     * `:status` - The status of item. One of `in_progress`, `completed`, or `incomplete`.
       Populated when items are returned via API.
     * `:content`
-    * `:id` - The unique ID of the message input.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaAgentTag, BetaInputContent}
+  alias OctridevOpenai.Models.{BetaAgentTag, BetaReturnedInputContent}
 
   @type t :: %__MODULE__{
+          id: String.t(),
           agent: BetaAgentTag.t() | nil,
           type: :message,
           role: :user | :system | :developer | String.t(),
           status: :in_progress | :completed | :incomplete | String.t() | nil,
-          content: [BetaInputContent.t()],
-          id: String.t(),
+          content: [BetaReturnedInputContent.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:role, :content, :id]
+  @enforce_keys [:id, :role, :content]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:agent, :role, :status, :content, :id, type: :message, additional_properties: %{}]
+  defstruct [:id, :agent, :role, :status, :content, type: :message, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -39,12 +41,12 @@ defmodule OctridevOpenai.Models.BetaInputMessageResource do
 
   defp fields do
     [
+      id: [type: :string, required: true],
       agent: [type: {:nullable, BetaAgentTag}],
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
       role: [type: {:enum, :open, [:user, :system, :developer]}, required: true],
       status: [type: {:enum, :open, [:in_progress, :completed, :incomplete]}],
-      content: [type: {:list, BetaInputContent}, required: true],
-      id: [type: :string, required: true]
+      content: [type: {:list, BetaReturnedInputContent}, required: true]
     ]
   end
 

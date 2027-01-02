@@ -12,9 +12,10 @@ defmodule OctridevOpenai.Embeddings do
   alias OctridevOpenai.Models.{CreateEmbeddingRequest, CreateEmbeddingResponse, ErrorResponse}
 
   @doc """
-  Creates embedding vectors for the supplied text or token input. Provide
-  `model` and `input`, and use `encoding_format` or `dimensions` to control the
-  returned vectors when the selected model supports those options.
+  Creates an embedding vector representing input text or token IDs. Supply
+  `model` and `input`, and optionally set the output dimensions, encoding
+  format, or end-user identifier. The response includes the generated embeddings
+  and token usage.
 
   Creates an embedding vector representing the input text.
 

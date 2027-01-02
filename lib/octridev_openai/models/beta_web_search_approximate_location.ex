@@ -17,7 +17,7 @@ defmodule OctridevOpenai.Models.BetaWebSearchApproximateLocation do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :approximate | String.t() | nil,
+          type: :approximate | nil,
           country: String.t() | nil | :not_given,
           region: String.t() | nil | :not_given,
           city: String.t() | nil | :not_given,
@@ -27,7 +27,7 @@ defmodule OctridevOpenai.Models.BetaWebSearchApproximateLocation do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => :approximate | String.t(),
+          optional(:type) => :approximate,
           optional(:country) => String.t() | nil,
           optional(:region) => String.t() | nil,
           optional(:city) => String.t() | nil,
@@ -35,14 +35,12 @@ defmodule OctridevOpenai.Models.BetaWebSearchApproximateLocation do
         }
 
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [
-    :type,
-    country: :not_given,
-    region: :not_given,
-    city: :not_given,
-    timezone: :not_given,
-    additional_properties: %{}
-  ]
+  defstruct type: :approximate,
+            country: :not_given,
+            region: :not_given,
+            city: :not_given,
+            timezone: :not_given,
+            additional_properties: %{}
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -50,7 +48,7 @@ defmodule OctridevOpenai.Models.BetaWebSearchApproximateLocation do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:approximate]}],
+      type: [type: {:enum, :strict, [:approximate]}, default: :approximate],
       country: [type: {:nullable, :string}],
       region: [type: {:nullable, :string}],
       city: [type: {:nullable, :string}],

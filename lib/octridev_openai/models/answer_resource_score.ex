@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AnswerResourceScore do
   @moduledoc """
-  The answer resource score object of the API.
-
   ## Fields
 
     * `:type` - The type of the object. Always `score`.

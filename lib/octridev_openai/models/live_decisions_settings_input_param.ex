@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionsSettingsInputParam do
   @moduledoc """
-  The live decisions settings input param object of the API.
-
   ## Fields
 
     * `:questions` - Native Decision API questions evaluated together, in order.

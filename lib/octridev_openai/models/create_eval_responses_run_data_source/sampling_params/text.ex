@@ -9,10 +9,6 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource.SamplingParams.
     outputs](https://developers.openai.com/api/docs/guides/text)
   - [Structured
     Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-
-  ## Fields
-
-    * `:format`
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -21,11 +17,6 @@ defmodule OctridevOpenai.Models.CreateEvalResponsesRunDataSource.SamplingParams.
   @type t :: %__MODULE__{
           format: TextResponseFormatConfiguration.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
-        }
-
-  @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
-  @type params :: %{
-          optional(:format) => TextResponseFormatConfiguration.t()
         }
 
   @derive {Inspect, optional: [:additional_properties]}

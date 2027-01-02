@@ -23,14 +23,14 @@ defmodule OctridevOpenai.Models.WebhookLiveTransportIncoming.Data do
   alias OctridevOpenai.Models.WebhookLiveTransportIncoming.Data.SipHeadersItem
 
   @type t :: %__MODULE__{
-          type: :sip | String.t(),
+          type: :sip,
           session_id: String.t(),
           sip_media_security: String.t() | nil,
           sip_headers: [SipHeadersItem.t()]
         }
 
-  @enforce_keys [:type, :session_id, :sip_headers]
-  defstruct [:type, :session_id, :sip_media_security, :sip_headers]
+  @enforce_keys [:session_id, :sip_headers]
+  defstruct [:session_id, :sip_media_security, :sip_headers, type: :sip]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +38,7 @@ defmodule OctridevOpenai.Models.WebhookLiveTransportIncoming.Data do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:sip]}, required: true],
+      type: [type: {:enum, :strict, [:sip]}, default: :sip, required: true],
       session_id: [type: :string, required: true],
       sip_media_security: [type: :string],
       sip_headers: [type: {:list, SipHeadersItem}, required: true]

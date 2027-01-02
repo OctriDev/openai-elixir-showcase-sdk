@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.AuditLog.CertificatesActivated do
-  @moduledoc """
-  The details for events with this `type`.
-
-  ## Fields
-
-    * `:certificates`
-  """
+  @moduledoc "The details for events with this `type`."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.AuditLog.CertificatesActivated.CertificatesItem

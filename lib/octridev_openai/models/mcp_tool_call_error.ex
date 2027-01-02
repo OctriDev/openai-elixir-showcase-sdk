@@ -2,11 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.MCPToolCallError do
-  @moduledoc """
-  The mcptool call error object of the API.
-
-  A variant this release does not know is returned as the map the API sent.
-  """
+  @moduledoc "A variant this release does not know is returned as the map the API sent."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{HTTPError, MCPProtocolError, MCPToolExecutionError}

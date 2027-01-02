@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.TranscriptTextDoneEvent.LogprobsItem do
   @moduledoc """
-  The logprobs item object of the API.
-
   ## Fields
 
     * `:token` - The token that was used to generate the log probability.

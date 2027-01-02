@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionsSettingsUpdateParam do
   @moduledoc """
-  The live decisions settings update param object of the API.
-
   ## Fields
 
     * `:model`
@@ -12,11 +10,11 @@ defmodule OctridevOpenai.Models.LiveDecisionsSettingsUpdateParam do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.QuestionParam
+  alias OctridevOpenai.Models.LiveDecisionQuestion
 
   @type t :: %__MODULE__{
           model: String.t() | nil,
-          questions: [QuestionParam.t()] | nil
+          questions: [LiveDecisionQuestion.t()] | nil
         }
 
   defstruct [:model, :questions]
@@ -28,7 +26,7 @@ defmodule OctridevOpenai.Models.LiveDecisionsSettingsUpdateParam do
   defp fields do
     [
       model: [type: :string, min_length: 1],
-      questions: [type: {:list, QuestionParam}, min_items: 1, max_items: 64]
+      questions: [type: {:list, LiveDecisionQuestion}, min_items: 1, max_items: 64]
     ]
   end
 

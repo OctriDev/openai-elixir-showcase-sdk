@@ -3,16 +3,13 @@
 
 defmodule OctridevOpenai.Models.CreateFileRequest do
   @moduledoc """
-  The create file request object of the API.
-
   ## Fields
 
     * `:file` - The File object (not file name) to be uploaded.
-    * `:purpose` - The intended purpose of the uploaded file. One of: - `assistants`: Used
-      in the Assistants API - `batch`: Used in the Batch API - `fine-tune`:
-      Used for fine-tuning - `vision`: Images used for vision fine-tuning -
-      `user_data`: Flexible file type for any purpose - `evals`: Used for eval
-      data sets
+    * `:purpose` - The intended purpose of the uploaded file. Use `user_data` for [file
+      inputs](https://developers.openai.com/api/docs/guides/file-inputs) and
+      `batch` for [Batch
+      API](https://developers.openai.com/api/docs/guides/batch) input files.
     * `:expires_after`
   """
 

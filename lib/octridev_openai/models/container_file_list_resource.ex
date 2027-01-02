@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ContainerFileListResource do
   @moduledoc """
-  The container file list resource object of the API.
-
   ## Fields
 
     * `:object` - The type of object returned, must be 'list'.

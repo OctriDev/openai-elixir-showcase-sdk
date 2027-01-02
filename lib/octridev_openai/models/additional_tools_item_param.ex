@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.AdditionalToolsItemParam do
   @moduledoc """
-  The additional tools item param object of the API.
-
   ## Fields
 
     * `:id`
@@ -15,13 +13,13 @@ defmodule OctridevOpenai.Models.AdditionalToolsItemParam do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.Tool
+  alias OctridevOpenai.Models.ReplayTool
 
   @type t :: %__MODULE__{
           id: String.t() | nil | :not_given,
           type: :additional_tools,
-          role: :developer | String.t(),
-          tools: [Tool.t()],
+          role: :developer,
+          tools: [ReplayTool.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -29,13 +27,13 @@ defmodule OctridevOpenai.Models.AdditionalToolsItemParam do
   @type params :: %{
           optional(:id) => String.t() | nil,
           optional(:type) => :additional_tools,
-          required(:role) => :developer | String.t(),
-          required(:tools) => [Tool.t()]
+          optional(:role) => :developer,
+          required(:tools) => [ReplayTool.t()]
         }
 
-  @enforce_keys [:role, :tools]
+  @enforce_keys [:tools]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:role, :tools, id: :not_given, type: :additional_tools, additional_properties: %{}]
+  defstruct [:tools, id: :not_given, type: :additional_tools, role: :developer, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -45,8 +43,8 @@ defmodule OctridevOpenai.Models.AdditionalToolsItemParam do
     [
       id: [type: {:nullable, :string}],
       type: [type: {:enum, :strict, [:additional_tools]}, default: :additional_tools, required: true],
-      role: [type: {:enum, :open, [:developer]}, required: true],
-      tools: [type: {:list, Tool}, required: true]
+      role: [type: {:enum, :strict, [:developer]}, default: :developer, required: true],
+      tools: [type: {:list, ReplayTool}, required: true]
     ]
   end
 

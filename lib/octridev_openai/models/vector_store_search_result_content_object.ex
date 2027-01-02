@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreSearchResultContentObject do
   @moduledoc """
-  The vector store search result content object object of the API.
-
   ## Fields
 
     * `:type` - The type of content.

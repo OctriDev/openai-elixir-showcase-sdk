@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RunStepDeltaObject.Delta do
-  @moduledoc """
-  The delta containing the fields that have changed on the run step.
-
-  ## Fields
-
-    * `:step_details`
-  """
+  @moduledoc "The delta containing the fields that have changed on the run step."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RunStepDeltaObjectDeltaStepDetails

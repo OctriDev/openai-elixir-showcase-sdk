@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateTranslationResponseVerboseJson do
   @moduledoc """
-  The create translation response verbose json object of the API.
-
   ## Fields
 
     * `:language` - The language of the output translation (always `english`).

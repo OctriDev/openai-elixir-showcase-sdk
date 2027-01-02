@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModifyAssistantRequest do
   @moduledoc """
-  The modify assistant request object of the API.
-
   ## Fields
 
     * `:model` - ID of the model to use. You can use the [List

@@ -36,13 +36,13 @@ defmodule OctridevOpenai.Models.CreateChatCompletionResponse do
           metadata: %{optional(String.t()) => String.t()} | nil,
           service_tier: ServiceTier.t() | nil,
           system_fingerprint: String.t() | nil,
-          object: :"chat.completion" | String.t(),
+          object: :"chat.completion",
           usage: CompletionUsage.t() | nil,
           moderation: ChatCompletionModeration.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :choices, :created, :model, :object]
+  @enforce_keys [:id, :choices, :created, :model]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
@@ -52,9 +52,9 @@ defmodule OctridevOpenai.Models.CreateChatCompletionResponse do
     :metadata,
     :service_tier,
     :system_fingerprint,
-    :object,
     :usage,
     :moderation,
+    object: :"chat.completion",
     additional_properties: %{}
   ]
 
@@ -71,7 +71,7 @@ defmodule OctridevOpenai.Models.CreateChatCompletionResponse do
       metadata: [type: {:nullable, {:map, :string}}],
       service_tier: [type: {:nullable, ServiceTier}],
       system_fingerprint: [type: :string],
-      object: [type: {:enum, :open, [:"chat.completion"]}, required: true],
+      object: [type: {:enum, :strict, [:"chat.completion"]}, default: :"chat.completion", required: true],
       usage: [type: CompletionUsage],
       moderation: [type: {:nullable, ChatCompletionModeration}]
     ]

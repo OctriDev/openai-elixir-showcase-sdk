@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.PublicRotateSecretBody do
   @moduledoc """
-  The public rotate secret body object of the API.
-
   ## Fields
 
     * `:keep_old_secret_active_for_24_hours` - Whether to keep the previous signing secret valid for 24 hours after

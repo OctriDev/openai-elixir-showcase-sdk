@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.SubmitToolOutputsRunRequest do
   @moduledoc """
-  The submit tool outputs run request object of the API.
-
   ## Fields
 
     * `:tool_outputs` - A list of tools for which the outputs are being submitted.

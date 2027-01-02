@@ -10,19 +10,22 @@ defmodule OctridevOpenai.Models.BetaResponseUsage.InputTokensDetails do
     * `:cached_tokens` - The number of tokens that were retrieved from the cache. [More on prompt
       caching](https://developers.openai.com/api/docs/guides/prompt-caching).
     * `:cache_write_tokens` - The number of input tokens that were written to the cache.
+    * `:cache_write_tokens_details`
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.BetaCacheWriteTokensDetails
 
   @type t :: %__MODULE__{
           cached_tokens: integer(),
           cache_write_tokens: integer(),
+          cache_write_tokens_details: BetaCacheWriteTokensDetails.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:cached_tokens, :cache_write_tokens]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:cached_tokens, :cache_write_tokens, additional_properties: %{}]
+  defstruct [:cached_tokens, :cache_write_tokens, :cache_write_tokens_details, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -31,7 +34,8 @@ defmodule OctridevOpenai.Models.BetaResponseUsage.InputTokensDetails do
   defp fields do
     [
       cached_tokens: [type: :integer, required: true],
-      cache_write_tokens: [type: :integer, required: true]
+      cache_write_tokens: [type: :integer, required: true],
+      cache_write_tokens_details: [type: BetaCacheWriteTokensDetails]
     ]
   end
 

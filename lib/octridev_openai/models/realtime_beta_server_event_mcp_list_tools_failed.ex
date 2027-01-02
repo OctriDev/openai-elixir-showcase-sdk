@@ -16,12 +16,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventMCPListToolsFailed do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :"mcp_list_tools.failed" | String.t(),
+          type: :"mcp_list_tools.failed",
           item_id: String.t()
         }
 
-  @enforce_keys [:event_id, :type, :item_id]
-  defstruct [:event_id, :type, :item_id]
+  @enforce_keys [:event_id, :item_id]
+  defstruct [:event_id, :item_id, type: :"mcp_list_tools.failed"]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -30,7 +30,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventMCPListToolsFailed do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:"mcp_list_tools.failed"]}, required: true],
+      type: [type: {:enum, :strict, [:"mcp_list_tools.failed"]}, default: :"mcp_list_tools.failed", required: true],
       item_id: [type: :string, required: true]
     ]
   end

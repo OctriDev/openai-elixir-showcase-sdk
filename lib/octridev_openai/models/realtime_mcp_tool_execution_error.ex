@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeMCPToolExecutionError do
-  @moduledoc """
-  Realtime MCP tool execution error
-
-  ## Fields
-
-    * `:type`
-    * `:message`
-  """
+  @moduledoc "Realtime MCP tool execution error"
 
   alias OctridevOpenai.Internal.Codec
 

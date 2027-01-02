@@ -3,7 +3,7 @@
 
 defmodule OctridevOpenai.APIError do
   @moduledoc """
-  The API ended a stream with an `error` event.
+  The API ended a stream with an error.
 
       %OctridevOpenai.APIError{code: code}
 

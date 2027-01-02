@@ -4,7 +4,7 @@
 defmodule OctridevOpenai.Models.RealtimeReasoningEffort do
   @moduledoc """
   Constrains effort on reasoning for reasoning-capable Realtime models such as
-  `gpt-realtime-2`.
+  `gpt-realtime-2.1`.
 
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.

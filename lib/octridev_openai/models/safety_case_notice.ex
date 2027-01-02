@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.SafetyCaseNotice do
-  @moduledoc """
-  The safety case notice object of the API.
-
-  ## Fields
-
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.SafetyCaseNoticeType
 

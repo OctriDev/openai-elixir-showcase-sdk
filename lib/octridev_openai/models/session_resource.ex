@@ -7,41 +7,58 @@ defmodule OctridevOpenai.Models.SessionResource do
 
   ## Fields
 
-    * `:spend_control` - Configured spending limit and best-effort consumption, in USD cents.
-      Unlimited sessions omit this object.
+    * `:outcome` - The outcome configured by input events, if any.
+    * `:access_programs` - Access programs explicitly selected for this session. Omitted when the
+      session uses the model default.
+    * `:prompt_cache_options` - Default prompt cache lifetime for turns in this session, when
+      configured.
+    * `:review` - Review applied to eligible actions in this session. Omission means none.
+    * `:spend_control` - Spending limit and best-effort consumption, in USD cents. The limit is
+      null for an unlimited session. Consumption is null when unavailable.
     * `:metadata` - Custom string key-value pairs attached to the session.
     * `:id` - The ID of the session.
     * `:object` - The object type. Always `agent.session`.
     * `:created_at` - The Unix timestamp, in seconds, when the session was created.
     * `:last_active_at` - The Unix timestamp, in seconds, when the session was last active.
+    * `:expires_after` - Inactivity timeout, or null if the session does not expire.
     * `:status` - The current status of the session.
     * `:required_actions` - Actions that must be completed before the session can continue.
     * `:error` - The error that caused the session to fail, if any.
     * `:agent` - The agent running in the session.
     * `:environment` - The execution environment for the session.
     * `:vault_ids` - The IDs of vaults made available to the session.
-    * `:usage` - Best-effort token usage for the session, or null if unknown. Recorded
-      usage may change.
+    * `:usage` - Best-effort token usage for the session, including its subagents, or
+      null if unknown. Recorded usage may change.
   """
 
   alias OctridevOpenai.Internal.Codec
 
   alias OctridevOpenai.Models.{
+    AccessProgramsResource,
     EnvironmentResource,
+    PromptCacheOptionsResource,
     SessionAgentResource,
+    SessionBudgetControlResource,
+    SessionExpirationResource,
+    SessionOutcomeResource,
     SessionRequiredActionResource,
-    SessionSpendControlResource,
+    SessionReviewResource,
     SessionStatusResource,
     TokenUsageResource
   }
 
   @type t :: %__MODULE__{
-          spend_control: SessionSpendControlResource.t() | nil,
+          outcome: SessionOutcomeResource.t() | nil,
+          access_programs: AccessProgramsResource.t() | nil,
+          prompt_cache_options: PromptCacheOptionsResource.t() | nil,
+          review: SessionReviewResource.t() | nil,
+          spend_control: SessionBudgetControlResource.t(),
           metadata: %{optional(String.t()) => String.t()},
           id: String.t(),
-          object: :"agent.session" | String.t(),
+          object: :"agent.session",
           created_at: integer(),
           last_active_at: integer(),
+          expires_after: SessionExpirationResource.t() | nil,
           status: SessionStatusResource.t(),
           required_actions: [SessionRequiredActionResource.t()],
           error: String.t() | nil,
@@ -53,9 +70,9 @@ defmodule OctridevOpenai.Models.SessionResource do
         }
 
   @enforce_keys [
+    :spend_control,
     :metadata,
     :id,
-    :object,
     :created_at,
     :last_active_at,
     :status,
@@ -68,12 +85,16 @@ defmodule OctridevOpenai.Models.SessionResource do
   ]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
+    :outcome,
+    :access_programs,
+    :prompt_cache_options,
+    :review,
     :spend_control,
     :metadata,
     :id,
-    :object,
     :created_at,
     :last_active_at,
+    :expires_after,
     :status,
     :required_actions,
     :error,
@@ -81,6 +102,7 @@ defmodule OctridevOpenai.Models.SessionResource do
     :environment,
     :vault_ids,
     :usage,
+    object: :"agent.session",
     additional_properties: %{}
   ]
 
@@ -90,12 +112,17 @@ defmodule OctridevOpenai.Models.SessionResource do
 
   defp fields do
     [
-      spend_control: [type: SessionSpendControlResource],
+      outcome: [type: {:nullable, SessionOutcomeResource}],
+      access_programs: [type: AccessProgramsResource],
+      prompt_cache_options: [type: {:nullable, PromptCacheOptionsResource}],
+      review: [type: SessionReviewResource],
+      spend_control: [type: SessionBudgetControlResource, required: true],
       metadata: [type: {:map, :string}, required: true],
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.session"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.session"]}, default: :"agent.session", required: true],
       created_at: [type: :integer, required: true],
       last_active_at: [type: :integer, required: true],
+      expires_after: [type: {:nullable, SessionExpirationResource}],
       status: [type: SessionStatusResource, required: true],
       required_actions: [type: {:list, SessionRequiredActionResource}, required: true, max_items: 2000],
       error: [type: {:nullable, :string}, required: true],

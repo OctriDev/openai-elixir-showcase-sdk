@@ -17,6 +17,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryPart
     * `:summary_index` - The index of the summary part.
     * `:part` - The completed summary part.
     * `:status` - Present as `incomplete` when summary generation was interrupted.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -31,7 +32,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryPart
           output_index: integer(),
           summary_index: integer(),
           part: SummaryTextResource.t(),
-          status: :incomplete | String.t() | nil,
+          status: :incomplete | nil,
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -46,6 +48,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryPart
     :summary_index,
     :part,
     :status,
+    :obfuscation,
     type: :"agent.session.turn.reasoning_summary_part.done",
     additional_properties: %{}
   ]
@@ -68,7 +71,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnReasoningSummaryPart
       output_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
       summary_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
       part: [type: SummaryTextResource, required: true],
-      status: [type: {:nullable, {:enum, :open, [:incomplete]}}, required: true]
+      status: [type: {:nullable, {:enum, :strict, [:incomplete]}}, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

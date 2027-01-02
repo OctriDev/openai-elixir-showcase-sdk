@@ -15,34 +15,39 @@ defmodule OctridevOpenai.Models.Project do
     * `:status` - `active` or `archived`
     * `:external_key_id` - The external key associated with the project.
     * `:residency` - The residency configuration for the project.
+    * `:access_programs` - The project's saved access settings. For the default project and
+      projects where the organization manages Daybreak access, `cyber` is
+      read-only and returns `organization_managed`.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.PublicProjectResidency
+  alias OctridevOpenai.Models.{PublicProjectAccessPrograms, PublicProjectResidency}
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"organization.project" | String.t(),
+          object: :"organization.project",
           name: String.t() | nil,
           created_at: integer(),
           archived_at: integer() | nil,
           status: String.t() | nil,
           external_key_id: String.t() | nil,
           residency: PublicProjectResidency.t() | nil,
+          access_programs: PublicProjectAccessPrograms.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at]
+  @enforce_keys [:id, :created_at]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :name,
     :created_at,
     :archived_at,
     :status,
     :external_key_id,
     :residency,
+    :access_programs,
+    object: :"organization.project",
     additional_properties: %{}
   ]
 
@@ -53,13 +58,14 @@ defmodule OctridevOpenai.Models.Project do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"organization.project"]}, required: true],
+      object: [type: {:enum, :strict, [:"organization.project"]}, default: :"organization.project", required: true],
       name: [type: {:nullable, :string}],
       created_at: [type: :integer, required: true],
       archived_at: [type: {:nullable, :integer}],
       status: [type: {:nullable, :string}],
       external_key_id: [type: {:nullable, :string}],
-      residency: [type: PublicProjectResidency]
+      residency: [type: PublicProjectResidency],
+      access_programs: [type: PublicProjectAccessPrograms]
     ]
   end
 

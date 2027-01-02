@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams.ToolsItem do
   @moduledoc """
-  The tools item object of the API.
-
   ## Fields
 
     * `:type` - The type of the tool, i.e. `function`.
@@ -18,13 +16,13 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams.ToolsItem do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :function | String.t() | nil,
+          type: :function | nil,
           name: String.t() | nil,
           description: String.t() | nil,
           parameters: map() | nil
         }
 
-  defstruct [:type, :name, :description, :parameters]
+  defstruct [:name, :description, :parameters, type: :function]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +30,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaResponseCreateParams.ToolsItem do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:function]}],
+      type: [type: {:enum, :strict, [:function]}, default: :function],
       name: [type: :string],
       description: [type: :string],
       parameters: [type: {:map, :any}]

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UpdateVectorStoreRequest do
   @moduledoc """
-  The update vector store request object of the API.
-
   ## Fields
 
     * `:name` - The name of the vector store.

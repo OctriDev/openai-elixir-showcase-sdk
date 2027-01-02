@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DeleteFineTuningCheckpointPermissionResponse do
   @moduledoc """
-  The delete fine tuning checkpoint permission response object of the API.
-
   ## Fields
 
     * `:id` - The ID of the fine-tuned model checkpoint permission that was deleted.
@@ -17,14 +15,14 @@ defmodule OctridevOpenai.Models.DeleteFineTuningCheckpointPermissionResponse do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"checkpoint.permission" | String.t(),
+          object: :"checkpoint.permission",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"checkpoint.permission", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +31,7 @@ defmodule OctridevOpenai.Models.DeleteFineTuningCheckpointPermissionResponse do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"checkpoint.permission"]}, required: true],
+      object: [type: {:enum, :strict, [:"checkpoint.permission"]}, default: :"checkpoint.permission", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

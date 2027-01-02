@@ -3,30 +3,29 @@
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA.Audio.Input.NoiseReduction do
   @moduledoc """
-  Configuration for input audio noise reduction. This can be set to `null` to
-  turn off. Noise reduction filters audio added to the input audio buffer before
-  it is sent to VAD and the model. Filtering the audio can improve VAD and turn
-  detection accuracy (reducing false positives) and model performance by
-  improving perception of the input audio.
-
-  ## Fields
-
-    * `:type`
+  When you supply a `noise_reduction` object, you must set `type` to
+  `near_field` or `far_field`. Set `noise_reduction` to `null` to turn off input
+  audio noise reduction. Noise reduction filters audio added to the input audio
+  buffer before it is sent to VAD and the model. Filtering the audio can improve
+  VAD and turn detection accuracy (reducing false positives) and model
+  performance by improving perception of the input audio.
   """
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.NoiseReductionType
 
   @type t :: %__MODULE__{
-          type: NoiseReductionType.t() | nil
+          type: NoiseReductionType.t() | nil,
+          strength: number() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
-          optional(:type) => NoiseReductionType.t()
+          optional(:type) => NoiseReductionType.t(),
+          optional(:strength) => number()
         }
 
-  defstruct [:type]
+  defstruct [:type, :strength]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +33,8 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateRequestGA.Audio.Input.Noise
 
   defp fields do
     [
-      type: [type: NoiseReductionType]
+      type: [type: NoiseReductionType],
+      strength: [type: :number, min: 0, max: 1]
     ]
   end
 

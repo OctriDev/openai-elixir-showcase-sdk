@@ -2,31 +2,20 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionsUsageBucket do
-  @moduledoc """
-  The decisions usage bucket object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:start_time`
-    * `:end_time`
-    * `:results`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.DecisionsUsageResult
 
   @type t :: %__MODULE__{
-          object: :bucket | String.t(),
+          object: :bucket,
           start_time: integer(),
           end_time: integer(),
           results: [DecisionsUsageResult.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :start_time, :end_time, :results]
+  @enforce_keys [:start_time, :end_time, :results]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :start_time, :end_time, :results, additional_properties: %{}]
+  defstruct [:start_time, :end_time, :results, object: :bucket, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +23,7 @@ defmodule OctridevOpenai.Models.DecisionsUsageBucket do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:bucket]}, required: true],
+      object: [type: {:enum, :strict, [:bucket]}, default: :bucket, required: true],
       start_time: [type: :integer, required: true],
       end_time: [type: :integer, required: true],
       results: [type: {:list, DecisionsUsageResult}, required: true]

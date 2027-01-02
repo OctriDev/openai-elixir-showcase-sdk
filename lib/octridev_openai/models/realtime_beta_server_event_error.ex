@@ -19,12 +19,12 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventError do
 
   @type t :: %__MODULE__{
           event_id: String.t(),
-          type: :error | String.t(),
+          type: :error,
           error: Models.RealtimeBetaServerEventError.Error.t()
         }
 
-  @enforce_keys [:event_id, :type, :error]
-  defstruct [:event_id, :type, :error]
+  @enforce_keys [:event_id, :error]
+  defstruct [:event_id, :error, type: :error]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +33,7 @@ defmodule OctridevOpenai.Models.RealtimeBetaServerEventError do
   defp fields do
     [
       event_id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:error]}, required: true],
+      type: [type: {:enum, :strict, [:error]}, default: :error, required: true],
       error: [type: Models.RealtimeBetaServerEventError.Error, required: true]
     ]
   end

@@ -15,6 +15,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnContentPartDone do
     * `:output_index` - The index of the item in the turn output.
     * `:content_index` - The index of the content part in the message.
     * `:part` - The completed content part.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -29,6 +30,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnContentPartDone do
           output_index: integer(),
           content_index: integer(),
           part: OutputTextResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -42,6 +44,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnContentPartDone do
     :output_index,
     :content_index,
     :part,
+    :obfuscation,
     type: :"agent.session.turn.content_part.done",
     additional_properties: %{}
   ]
@@ -63,7 +66,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnContentPartDone do
       item_id: [type: :string, required: true],
       output_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
       content_index: [type: :integer, required: true, min: 0, max: 4_294_967_295],
-      part: [type: OutputTextResource, required: true]
+      part: [type: OutputTextResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

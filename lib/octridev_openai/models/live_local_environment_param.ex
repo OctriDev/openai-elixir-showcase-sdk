@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveLocalEnvironmentParam do
   @moduledoc """
-  The live local environment param object of the API.
-
   ## Fields
 
     * `:type` - Use a local computer environment.

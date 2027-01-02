@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.User.Projects.DataItem do
-  @moduledoc """
-  The data item object of the API.
-
-  ## Fields
-
-    * `:id`
-    * `:name`
-    * `:role`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

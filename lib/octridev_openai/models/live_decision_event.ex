@@ -26,8 +26,7 @@ defmodule OctridevOpenai.Models.LiveDecisionEvent do
           event_id: String.t(),
           delegation_id: String.t() | nil,
           trigger_id: String.t() | nil,
-          source_event_type:
-            :"session.input_transcript.delta" | String.t() | :"session.output_transcript.delta" | term() | nil,
+          source_event_type: :"session.input_transcript.delta" | :"session.output_transcript.delta" | term() | nil,
           source_event_id: String.t() | nil,
           event: LiveDecisionCompleted.t()
         }
@@ -57,8 +56,10 @@ defmodule OctridevOpenai.Models.LiveDecisionEvent do
         type:
           {:nullable,
            {:union,
-            [{:enum, :open, [:"session.input_transcript.delta"]}, {:enum, :open, [:"session.output_transcript.delta"]}],
-            []}},
+            [
+              {:enum, :strict, [:"session.input_transcript.delta"]},
+              {:enum, :strict, [:"session.output_transcript.delta"]}
+            ], []}},
         required: true
       ],
       source_event_id: [type: {:nullable, :string}, required: true],

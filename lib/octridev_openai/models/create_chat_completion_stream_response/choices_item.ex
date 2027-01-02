@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateChatCompletionStreamResponse.ChoicesItem do
   @moduledoc """
-  The choices item object of the API.
-
   ## Fields
 
     * `:delta`

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CreateChatCompletionRequest do
   @moduledoc """
-  The create chat completion request object of the API.
-
   ## Fields
 
     * `:metadata`
@@ -31,11 +29,13 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest do
       [text](https://developers.openai.com/api/docs/guides/text),
       [images](https://developers.openai.com/api/docs/guides/images-vision),
       and [audio](https://developers.openai.com/api/docs/guides/audio).
-    * `:model` - Model ID used to generate the response, like `gpt-6-astra` or `o3`.
-      OpenAI offers a wide range of models with different capabilities,
-      performance characteristics, and price points. Refer to the [model
+    * `:model` - Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
+      offers a wide range of models with different capabilities, performance
+      characteristics, and price points. Refer to the [model
       guide](https://developers.openai.com/api/docs/models) to browse and
-      compare available models.
+      compare available models. For [audio input or
+      output](https://developers.openai.com/api/docs/guides/audio), use
+      `gpt-audio-1.5` with Chat Completions.
     * `:service_tier`
     * `:modalities`
     * `:verbosity`
@@ -63,11 +63,16 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest do
     * `:audio` - Parameters for audio output. Required when audio output is requested
       with `modalities: ["audio"]`. [Learn
       more](https://developers.openai.com/api/docs/guides/audio).
-    * `:store` - Whether or not to store the output of this chat completion request for
-      use in our [model
-      distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model)
-      or [evals](https://developers.openai.com/api/docs/guides/evals)
-      products. Supports text and image inputs. Note: image inputs over 8MB
+    * `:store` - Whether to store this chat completion for later retrieval, [model
+      distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model),
+      or [evals](https://developers.openai.com/api/docs/guides/evals). If you
+      omit `store`, the API uses your project's [API call logging
+      setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
+      New organizations start with **Enabled per call**, so omitting `store`
+      has the same effect as setting it to `false`. If logging is enabled by
+      default for your project, omitting `store` has the same effect as
+      setting it to `true`. Set `store` to `false` to opt out for this
+      request. Supports text and image inputs. Note: image inputs over 8MB
       will be dropped.
     * `:moderation`
     * `:stream` - If set to true, the model response data will be streamed to the client
@@ -94,12 +99,15 @@ defmodule OctridevOpenai.Models.CreateChatCompletionRequest do
       [tokens](https://platform.openai.com/tokenizer) that can be generated in
       the chat completion. This value can be used to control
       [costs](https://openai.com/api/pricing/) for text generated via API.
-      This value is now deprecated in favor of `max_completion_tokens`, and is
-      not compatible with [o-series
-      models](https://developers.openai.com/api/docs/guides/reasoning).
+      `max_tokens` is deprecated. [O-series
+      models](https://developers.openai.com/api/docs/guides/reasoning) and
+      some other reasoning models reject it. To set a limit, remove
+      `max_tokens` and set `max_completion_tokens` to a positive integer. The
+      limit includes both visible output and reasoning tokens.
     * `:n` - How many chat completion choices to generate for each input message.
-      Note that you will be charged based on the number of generated tokens
-      across all of the choices. Keep `n` as `1` to minimize costs.
+      Omit `n` to generate one choice. Newer models reject an explicit `n`,
+      even `n=1`. When requesting multiple choices, you are billed for
+      generated tokens across all choices.
     * `:prediction` - Configuration for a [Predicted
       Output](https://developers.openai.com/api/docs/guides/predicted-outputs),
       which can greatly improve response times when large parts of the model

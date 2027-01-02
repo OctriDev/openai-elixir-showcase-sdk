@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.CodeInterpreterFileOutput.FilesItem do
   @moduledoc """
-  The files item object of the API.
-
   ## Fields
 
     * `:mime_type` - The MIME type of the file.

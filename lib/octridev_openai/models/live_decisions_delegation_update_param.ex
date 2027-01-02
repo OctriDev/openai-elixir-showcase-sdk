@@ -3,10 +3,15 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionsDelegationUpdateParam do
   @moduledoc """
-  The live decisions delegation update param object of the API.
-
   ## Fields
 
+    * `:acknowledgement_delay_ms` - Milliseconds to wait before requesting an automatic spoken
+      acknowledgement for a delegation. The model may still speak before this
+      delay. Any commentary or thinking appended to the session cancels all
+      pending acknowledgements, including those for other delegations.
+      Defaults to 400 for Decisions sessions and 0 (request immediately) for
+      other sessions. Omission in a session update preserves the current
+      value. Updates apply to subsequent delegations.
     * `:type`
     * `:decisions`
   """
@@ -15,11 +20,12 @@ defmodule OctridevOpenai.Models.LiveDecisionsDelegationUpdateParam do
   alias OctridevOpenai.Models.LiveDecisionsSettingsUpdateParam
 
   @type t :: %__MODULE__{
+          acknowledgement_delay_ms: integer() | nil,
           type: :decisions,
           decisions: LiveDecisionsSettingsUpdateParam.t() | nil
         }
 
-  defstruct [:decisions, type: :decisions]
+  defstruct [:acknowledgement_delay_ms, :decisions, type: :decisions]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -27,6 +33,7 @@ defmodule OctridevOpenai.Models.LiveDecisionsDelegationUpdateParam do
 
   defp fields do
     [
+      acknowledgement_delay_ms: [type: :integer, min: 0, max: 800],
       type: [type: {:enum, :strict, [:decisions]}, default: :decisions, required: true],
       decisions: [type: LiveDecisionsSettingsUpdateParam]
     ]

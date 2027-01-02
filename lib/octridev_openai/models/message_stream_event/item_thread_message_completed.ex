@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.MessageStreamEvent.ItemThreadMessageCompleted do
   Occurs when a
   [message](https://developers.openai.com/api/docs/assistants/migration) is
   completed.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

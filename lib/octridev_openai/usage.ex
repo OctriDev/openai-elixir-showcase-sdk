@@ -16,6 +16,9 @@ defmodule OctridevOpenai.Usage do
     ErrorResponse,
     PermissionErrorResponse,
     PublicDecisionsUsageResponseResource,
+    PublicOrganizationCostBucketModel,
+    PublicOrganizationCostsResource,
+    PublicUsageApiSource,
     UsageResponse,
     UsageTimeBucket
   }
@@ -27,17 +30,28 @@ defmodule OctridevOpenai.Usage do
           project_ids: [String.t()],
           api_key_ids: [String.t()],
           line_items: [String.t()],
-          group_by: [:project_id | :user_id | :line_item | :api_key_id | :api_source | String.t()],
+          group_by: [
+            :project_id
+            | :user_id
+            | :line_item
+            | :api_key_id
+            | :model_family
+            | :api_source
+            | :completion_window
+            | String.t()
+          ],
+          model_families: String.t() | [String.t()],
+          api_source: PublicUsageApiSource.t(),
           limit: integer(),
           page: String.t(),
           request_options: Client.request_options()
         ]
 
   @doc """
-  Retrieves cost data for the organization over a specified time range. Set
-  `start_time` and optionally use project, API key, line item, or grouping
-  filters to narrow the results; use the returned cursor to fetch additional
-  pages.
+  Lists organization costs in time buckets for a requested Unix-time range. Use
+  `start_time` and optionally `end_time` to set the range, then use the
+  available filters and grouping fields to scope or break down the costs. Pass
+  the response's `next_page` value as `page` to retrieve the next page.
 
   Get costs details for the organization.
 
@@ -53,15 +67,38 @@ defmodule OctridevOpenai.Usage do
     * `:project_ids` - Return only costs for these projects.
     * `:api_key_ids` - Return only costs for these API keys.
     * `:line_items` - Return only costs for these exact line item names. Each value must match
-      the complete `line_item` value, for example `gpt-6-astra, input_tokens`.
+      the complete `line_item` value, for example `gpt-6.3-astra,
+      input_tokens`.
     * `:group_by` - Group the costs by the specified fields. Supported fields include
-      `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`.
-      Support for combining `user_id` with `project_id` grouping or the
-      `project_ids` filter depends on the organization and requested time
-      range. Unsupported combinations return HTTP 400. When grouped by
-      `api_source`, results use `agents_api` for attributed Agents API
-      activity and `unlabeled` for all other activity. Without source
-      grouping, `api_source` is null.
+      `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`,
+      `api_source`, and `completion_window`. Support for combining `user_id`
+      with `project_id` grouping or the `project_ids` filter depends on the
+      organization and requested time range. Unsupported combinations return
+      HTTP 400. When grouped by `api_source`, results use `agents_api` for
+      attributed Agents API activity and `unlabeled` for all other activity.
+      Without source grouping, `api_source` is null. When grouped by
+      `model_family`, results include the billing reporting-family label.
+      Charges without a mapping remain in the null family group so totals
+      still reconcile. Without family grouping, `model_family` is null,
+      including when a family filter is used. Family names may be added over
+      time; clients should accept names they do not recognize. When grouped by
+      `completion_window`, results use `2h`, `8h`, or `unlabeled` when no
+      known or applicable window is available. Without window grouping,
+      `completion_window` is null. Unlabeled does not imply Standard traffic.
+      The field may be omitted when completion-window reporting is
+      unavailable. Batch's 24h window and legacy Flex scheduling are not
+      included. Existing line item names and exact-name filters are unchanged.
+      Keep the same grouping and filters when following `next_page`.
+    * `:model_families` - Filter by exact billing reporting-family names. Pass one name or repeat
+      model_families[] for multiple names; any listed name may match, and
+      other filters still apply. Unknown nonempty names match no records. Omit
+      for all families. Empty strings, empty arrays, and empty array entries
+      are invalid. Wildcards, aliases, and a selector for the null family are
+      not supported.
+    * `:api_source` - Filter by product attribution. agents_api selects activity attributed to
+      Agents; unlabeled selects all other activity this endpoint reports,
+      including missing or unknown attribution. Unlabeled does not necessarily
+      mean Direct API usage. Omit to include all eligible sources.
     * `:limit` - A limit on the number of buckets to be returned. Limit can range between
       1 and 180, and the default is 7.
     * `:page` - A cursor for use in pagination. Corresponding to the `next_page` field
@@ -69,9 +106,11 @@ defmodule OctridevOpenai.Usage do
 
   ## Example
 
-      {:ok, usage} = OctridevOpenai.Usage.costs(client, 1)
+      {:ok, public_organization_costs_resource} =
+        OctridevOpenai.Usage.costs(client, 1_797_465_600)
   """
-  @spec costs(Client.t(), integer(), costs_options()) :: {:ok, UsageResponse.t()} | {:error, Error.t()}
+  @spec costs(Client.t(), integer(), costs_options()) ::
+          {:ok, PublicOrganizationCostsResource.t()} | {:error, Error.t()}
   def costs(%Client{} = client, start_time, opts \\ []) do
     opts =
       Client.validate!(opts, [
@@ -81,6 +120,8 @@ defmodule OctridevOpenai.Usage do
         :api_key_ids,
         :line_items,
         :group_by,
+        :model_families,
+        :api_source,
         :limit,
         :page,
         :request_options
@@ -98,15 +139,27 @@ defmodule OctridevOpenai.Usage do
     |> Operation.query("api_key_ids", opts[:api_key_ids], type: {:list, :string})
     |> Operation.query("line_items", opts[:line_items], type: {:list, :string})
     |> Operation.query("group_by", opts[:group_by],
-      type: {:list, {:enum, :open, [:project_id, :user_id, :line_item, :api_key_id, :api_source]}}
+      type:
+        {:list,
+         {:enum, :open,
+          [:project_id, :user_id, :line_item, :api_key_id, :model_family, :api_source, :completion_window]}}
     )
+    |> Operation.query("model_families", opts[:model_families],
+      type:
+        {:union,
+         [
+           {:constrained, :string, [min_length: 1]},
+           {:constrained, {:list, {:constrained, :string, [min_length: 1]}}, [min_items: 1]}
+         ], []}
+    )
+    |> Operation.query("api_source", opts[:api_source], type: PublicUsageApiSource)
     |> Operation.query("limit", opts[:limit], type: :integer)
     |> Operation.query("page", opts[:page], type: :string)
-    |> Operation.run(client, {:json, UsageResponse}, opts[:request_options])
+    |> Operation.run(client, {:json, PublicOrganizationCostsResource}, opts[:request_options])
   end
 
   @doc "Same as `costs/3`, but returns the result or raises the error."
-  @spec costs!(Client.t(), integer(), costs_options()) :: UsageResponse.t()
+  @spec costs!(Client.t(), integer(), costs_options()) :: PublicOrganizationCostsResource.t()
   def costs!(%Client{} = client, start_time, opts \\ []) do
     client |> costs(start_time, opts) |> Error.unwrap!()
   end
@@ -118,10 +171,10 @@ defmodule OctridevOpenai.Usage do
   ## Example
 
       client
-      |> OctridevOpenai.Usage.costs_stream!(1)
+      |> OctridevOpenai.Usage.costs_stream!(1_797_465_600)
       |> Enum.take(100)
   """
-  @spec costs_stream!(Client.t(), integer(), costs_options()) :: PageStream.t(UsageTimeBucket.t())
+  @spec costs_stream!(Client.t(), integer(), costs_options()) :: PageStream.t(PublicOrganizationCostBucketModel.t())
   def costs_stream!(%Client{} = client, start_time, opts \\ []) do
     PageStream.new(&costs(client, start_time, &1), opts,
       items: [:data],
@@ -430,7 +483,18 @@ defmodule OctridevOpenai.Usage do
           api_key_ids: [String.t()],
           models: [String.t()],
           batch: boolean(),
-          group_by: [:project_id | :user_id | :api_key_id | :model | :batch | :service_tier | :api_source | String.t()],
+          api_source: PublicUsageApiSource.t(),
+          group_by: [
+            :project_id
+            | :user_id
+            | :api_key_id
+            | :model
+            | :batch
+            | :service_tier
+            | :api_source
+            | :completion_window
+            | String.t()
+          ],
           limit: integer(),
           page: String.t(),
           request_options: Client.request_options()
@@ -454,12 +518,23 @@ defmodule OctridevOpenai.Usage do
     * `:models` - Return only usage for these models.
     * `:batch` - If `true`, return batch jobs only. If `false`, return non-batch jobs
       only. By default, return both.
-    * `:group_by` - Group the usage data by the specified fields. Support fields include
+    * `:api_source` - Filter by product attribution. agents_api selects activity attributed to
+      Agents; unlabeled selects all other activity this endpoint reports,
+      including missing or unknown attribution. Unlabeled does not necessarily
+      mean Direct API usage. Omit to include all eligible sources.
+    * `:group_by` - Group the usage data by the specified fields. Supported fields include
       `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`,
-      `api_source` or any combination of them. When grouped by `api_source`,
-      results use `agents_api` for attributed Agents API activity and
-      `unlabeled` for all other activity. Without source grouping,
-      `api_source` is null.
+      `api_source`, `completion_window` or any combination of them. When
+      grouped by `api_source`, results use `agents_api` for attributed Agents
+      API activity and `unlabeled` for all other activity. Without source
+      grouping, `api_source` is null. When grouped by `completion_window`,
+      results use `2h`, `8h`, or `unlabeled` when no known or applicable
+      window is available. Without window grouping, `completion_window` is
+      null. Unlabeled does not imply Standard traffic. The field may be
+      omitted when completion-window reporting is unavailable. Completion
+      window is separate from `service_tier`; Batch's 24h window and legacy
+      Flex scheduling are not included. Keep the same grouping and filters
+      when following `next_page`.
     * `:limit` - Specifies the number of buckets to return. - `bucket_width=1d`: default:
       7, max: 31 - `bucket_width=1h`: default: 24, max: 168 -
       `bucket_width=1m`: default: 60, max: 1440
@@ -481,6 +556,7 @@ defmodule OctridevOpenai.Usage do
         :api_key_ids,
         :models,
         :batch,
+        :api_source,
         :group_by,
         :limit,
         :page,
@@ -500,8 +576,12 @@ defmodule OctridevOpenai.Usage do
     |> Operation.query("api_key_ids", opts[:api_key_ids], type: {:list, :string})
     |> Operation.query("models", opts[:models], type: {:list, :string})
     |> Operation.query("batch", opts[:batch], type: :boolean)
+    |> Operation.query("api_source", opts[:api_source], type: PublicUsageApiSource)
     |> Operation.query("group_by", opts[:group_by],
-      type: {:list, {:enum, :open, [:project_id, :user_id, :api_key_id, :model, :batch, :service_tier, :api_source]}}
+      type:
+        {:list,
+         {:enum, :open,
+          [:project_id, :user_id, :api_key_id, :model, :batch, :service_tier, :api_source, :completion_window]}}
     )
     |> Operation.query("limit", opts[:limit], type: :integer)
     |> Operation.query("page", opts[:page], type: :string)
@@ -758,10 +838,10 @@ defmodule OctridevOpenai.Usage do
         ]
 
   @doc """
-  Lists image usage for the organization in time buckets. Use `start_time` to
-  set the inclusive start of the range, and filter by sources, image sizes,
-  projects, users, API keys, or models as needed. Use the `next_page` value to
-  retrieve the next page of results.
+  Lists image usage for an organization in time buckets. Use `start_time` and
+  `end_time` to set the query range, and apply source, size, project, user, API
+  key, or model filters as needed. Use the `next_page` value to retrieve another
+  page when `has_more` is true.
 
   Get images usage details for the organization.
 

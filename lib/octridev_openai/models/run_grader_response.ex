@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RunGraderResponse do
-  @moduledoc """
-  The run grader response object of the API.
-
-  ## Fields
-
-    * `:reward`
-    * `:metadata`
-    * `:sub_rewards`
-    * `:model_grader_token_usage_per_model`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.RunGraderResponse.Metadata
 

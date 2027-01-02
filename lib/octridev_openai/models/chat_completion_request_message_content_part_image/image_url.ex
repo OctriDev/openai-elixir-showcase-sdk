@@ -3,11 +3,10 @@
 
 defmodule OctridevOpenai.Models.ChatCompletionRequestMessageContentPartImage.ImageUrl do
   @moduledoc """
-  The image url object of the API.
-
   ## Fields
 
-    * `:url` - Either a URL of the image or the base64 encoded image data.
+    * `:url` - A fully qualified image URL or a Base64 data URL with the image's media
+      type. For a PNG, prefix the Base64 data with `data:image/png;base64,`.
     * `:detail` - Specifies the detail level of the image. Learn more in the [Vision
       guide](https://developers.openai.com/api/docs/guides/images-vision#choose-an-image-detail-level).
   """

@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.PublicCreateEndpointBody do
   @moduledoc """
-  The public create endpoint body object of the API.
-
   ## Fields
 
     * `:name` - A human-readable name for the webhook endpoint.

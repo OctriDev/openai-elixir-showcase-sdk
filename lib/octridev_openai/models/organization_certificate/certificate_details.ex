@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.OrganizationCertificate.CertificateDetails do
   @moduledoc """
-  The certificate details object of the API.
-
   ## Fields
 
     * `:valid_at` - The Unix timestamp (in seconds) of when the certificate becomes valid.

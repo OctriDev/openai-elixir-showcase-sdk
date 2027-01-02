@@ -19,15 +19,15 @@ defmodule OctridevOpenai.Models.Model do
   @type t :: %__MODULE__{
           id: String.t(),
           created: integer(),
-          object: :model | String.t(),
+          object: :model,
           owned_by: String.t(),
           shutdown_date: Date.t() | String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :created, :object, :owned_by]
+  @enforce_keys [:id, :created, :owned_by]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :created, :object, :owned_by, :shutdown_date, additional_properties: %{}]
+  defstruct [:id, :created, :owned_by, :shutdown_date, object: :model, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -37,7 +37,7 @@ defmodule OctridevOpenai.Models.Model do
     [
       id: [type: :string, required: true],
       created: [type: :integer, required: true],
-      object: [type: {:enum, :open, [:model]}, required: true],
+      object: [type: {:enum, :strict, [:model]}, default: :model, required: true],
       owned_by: [type: :string, required: true],
       shutdown_date: [type: {:nullable, :date}]
     ]

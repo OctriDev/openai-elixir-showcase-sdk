@@ -17,9 +17,9 @@ defmodule OctridevOpenai.DataRetention do
   }
 
   @doc """
-  Retrieves the organization's data retention controls. Use this endpoint to
-  inspect the configured retention type, such as zero data retention or modified
-  abuse monitoring.
+  Retrieves the data retention controls configured for the organization. Use
+  this operation to inspect the organization's current retention setting when
+  reviewing its data handling configuration.
 
   Retrieves organization data retention controls.
 
@@ -48,9 +48,9 @@ defmodule OctridevOpenai.DataRetention do
   end
 
   @doc """
-  Updates the organization's data retention controls. Set `retention_type` to
-  one of the supported retention modes; the requested setting or transition must
-  be valid for the organization.
+  Updates the data retention controls configured for the organization. Supply
+  `retention_type` to set the desired retention mode from the supported options.
+  The response returns the updated organization data retention setting.
 
   Updates organization data retention controls.
 
@@ -95,9 +95,9 @@ defmodule OctridevOpenai.DataRetention do
   end
 
   @doc """
-  Retrieves the data retention controls configured for a project. Use this
-  operation to inspect the project's current retention type before changing its
-  settings.
+  Retrieves the data retention controls configured for a project. Use
+  `project_id` to identify the project whose setting you want to inspect. The
+  response includes the configured retention type.
 
   Retrieves project data retention controls.
 
@@ -129,8 +129,9 @@ defmodule OctridevOpenai.DataRetention do
   end
 
   @doc """
-  Updates the data retention controls for a project. Set `retention_type` to one
-  of the supported retention settings to configure the project.
+  Updates the data retention controls for a project. Set `retention_type` to the
+  desired retention setting; the value must be one of the supported types. The
+  response returns the project's configured retention type.
 
   Updates project data retention controls.
 

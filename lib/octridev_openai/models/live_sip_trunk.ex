@@ -16,6 +16,7 @@ defmodule OctridevOpenai.Models.LiveSIPTrunk do
       addresses are rejected.
     * `:auth`
     * `:caller_number` - Caller phone number in E.164 format to use in the SIP From header.
+    * `:audio_codec_preferences`
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -24,18 +25,20 @@ defmodule OctridevOpenai.Models.LiveSIPTrunk do
   @type t :: %__MODULE__{
           provider_url: String.t(),
           auth: LiveSIPTrunkAuth.t(),
-          caller_number: String.t()
+          caller_number: String.t(),
+          audio_codec_preferences: [String.t()] | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
           required(:provider_url) => String.t(),
           required(:auth) => LiveSIPTrunkAuth.t() | LiveSIPTrunkAuth.params(),
-          required(:caller_number) => String.t()
+          required(:caller_number) => String.t(),
+          optional(:audio_codec_preferences) => [String.t()]
         }
 
   @enforce_keys [:provider_url, :auth, :caller_number]
-  defstruct [:provider_url, :auth, :caller_number]
+  defstruct [:provider_url, :auth, :caller_number, :audio_codec_preferences]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -45,7 +48,14 @@ defmodule OctridevOpenai.Models.LiveSIPTrunk do
     [
       provider_url: [type: :string, required: true],
       auth: [type: LiveSIPTrunkAuth, required: true],
-      caller_number: [type: :string, required: true, pattern: ~r/^\+[1-9][0-9]{1,14}\z/u]
+      caller_number: [type: :string, required: true, pattern: ~r/^\+[1-9][0-9]{1,14}\z/u],
+      audio_codec_preferences: [
+        type:
+          {:list,
+           {:constrained, :string,
+            [pattern: ~r/^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])\z/u]}},
+        min_items: 1
+      ]
     ]
   end
 

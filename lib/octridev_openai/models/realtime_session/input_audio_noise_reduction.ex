@@ -8,10 +8,6 @@ defmodule OctridevOpenai.Models.RealtimeSession.InputAudioNoiseReduction do
   it is sent to VAD and the model. Filtering the audio can improve VAD and turn
   detection accuracy (reducing false positives) and model performance by
   improving perception of the input audio.
-
-  ## Fields
-
-    * `:type`
   """
 
   alias OctridevOpenai.Internal.Codec

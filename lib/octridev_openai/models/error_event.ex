@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.ErrorEvent do
   Occurs when an
   [error](https://developers.openai.com/api/docs/guides/error-codes#api-errors)
   occurs. This can happen due to an internal server error or a timeout.
-
-  ## Fields
-
-    * `:event`
-    * `:data`
   """
 
   alias OctridevOpenai.Internal.Codec

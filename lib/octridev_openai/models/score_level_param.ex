@@ -2,15 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ScoreLevelParam do
-  @moduledoc """
-  The score level param object of the API.
-
-  ## Fields
-
-    * `:label`
-    * `:description`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

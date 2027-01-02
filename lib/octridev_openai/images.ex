@@ -22,10 +22,11 @@ defmodule OctridevOpenai.Images do
   @type create_edit_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates an edited image from one or more source images and a text prompt. Send
-  multipart form data with uploaded image files, or JSON with image references;
-  use `mask` to limit edits to designated areas. You can choose the output
-  format, size, and quality, and optionally stream partial image results.
+  Creates an edited or extended image from source images and a prompt using a
+  GPT Image model. Supply `prompt` and provide `images`, or continue a stored
+  edit with `previous_request_id`; you can send the request as JSON or multipart
+  form data. Use `output_format`, `mask`, or `markup` to control the result and
+  the edit area.
 
   Creates an edited or extended image given one or more source images and a
   prompt. This endpoint supports GPT Image models.
@@ -44,7 +45,7 @@ defmodule OctridevOpenai.Images do
 
       {:ok, images} =
         OctridevOpenai.Images.create_edit(client, %{
-          model: "gpt-image-1.5",
+          model: "gpt-image-2.6-flare",
           prompt: "Add a watercolor effect to this image",
           images: [%{image_url: "https://example.com/source-image.png"}],
           size: "1024x1024",
@@ -75,7 +76,7 @@ defmodule OctridevOpenai.Images do
     )
     |> Operation.body_variant(params, opts[:content_type], [required: true, omit: {"stream", true}], [
       {"application/json", :json, :structured, EditImageBodyJsonParam, []},
-      {"multipart/form-data", :multipart, :structured, CreateImageEditRequest, [files: ["image", "mask"]]}
+      {"multipart/form-data", :multipart, :structured, CreateImageEditRequest, [files: ["image", "mask", "markup"]]}
     ])
     |> Operation.run(client, {:json, ImagesResponse}, opts[:request_options])
   end
@@ -97,10 +98,11 @@ defmodule OctridevOpenai.Images do
   @type create_edit_stream_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates an edited image from one or more source images and a text prompt. Send
-  multipart form data with uploaded image files, or JSON with image references;
-  use `mask` to limit edits to designated areas. You can choose the output
-  format, size, and quality, and optionally stream partial image results.
+  Creates an edited or extended image from source images and a prompt using a
+  GPT Image model. Supply `prompt` and provide `images`, or continue a stored
+  edit with `previous_request_id`; you can send the request as JSON or multipart
+  form data. Use `output_format`, `mask`, or `markup` to control the result and
+  the edit area.
 
   Creates an edited or extended image given one or more source images and a
   prompt. This endpoint supports GPT Image models.
@@ -119,7 +121,7 @@ defmodule OctridevOpenai.Images do
 
       client
       |> OctridevOpenai.Images.create_edit_stream!(%{
-        model: "gpt-image-1.5",
+        model: "gpt-image-2.6-flare",
         prompt: "Add a watercolor effect to this image",
         images: [%{image_url: "https://example.com/source-image.png"}],
         size: "1024x1024",
@@ -151,16 +153,16 @@ defmodule OctridevOpenai.Images do
     )
     |> Operation.body_variant(Operation.select(params, "stream", true), opts[:content_type], [required: true], [
       {"application/json", :json, :structured, EditImageBodyJsonParam, []},
-      {"multipart/form-data", :multipart, :structured, CreateImageEditRequest, [files: ["image", "mask"]]}
+      {"multipart/form-data", :multipart, :structured, CreateImageEditRequest, [files: ["image", "mask", "markup"]]}
     ])
     |> Operation.stream(client, {:sse, {:json, ImageEditStreamEvent}}, opts[:request_options])
   end
 
   @doc """
-  Creates one or more images from a text prompt using the specified image model.
-  Provide `model` and `prompt`; `n` defaults to 1, and you can enable streaming
-  with `stream`. Use `size`, `quality`, and `output_format` to control the
-  generated images.
+  Creates an image from a text prompt using a GPT Image model. Supply `model`
+  and `prompt`, then use options such as `size`, `quality`, and `output_format`
+  to shape the generated image. Set `partial_images` to receive partial results
+  in a streaming response.
 
   Creates an image given a prompt using a GPT Image model. [Learn
   more](https://developers.openai.com/api/docs/guides/images-vision).
@@ -174,8 +176,8 @@ defmodule OctridevOpenai.Images do
 
       {:ok, images} =
         OctridevOpenai.Images.create(client, %{
-          prompt: "A cute baby sea otter",
-          model: "gpt-image-2.5-flare"
+          model: "gpt-image-2.6-flare",
+          prompt: "A cute baby sea otter"
         })
   """
   @spec create(Client.t(), CreateImageRequest.t() | CreateImageRequest.params(), Client.call_options()) ::
@@ -206,10 +208,10 @@ defmodule OctridevOpenai.Images do
   end
 
   @doc """
-  Creates one or more images from a text prompt using the specified image model.
-  Provide `model` and `prompt`; `n` defaults to 1, and you can enable streaming
-  with `stream`. Use `size`, `quality`, and `output_format` to control the
-  generated images.
+  Creates an image from a text prompt using a GPT Image model. Supply `model`
+  and `prompt`, then use options such as `size`, `quality`, and `output_format`
+  to shape the generated image. Set `partial_images` to receive partial results
+  in a streaming response.
 
   Creates an image given a prompt using a GPT Image model. [Learn
   more](https://developers.openai.com/api/docs/guides/images-vision).
@@ -223,8 +225,8 @@ defmodule OctridevOpenai.Images do
 
       client
       |> OctridevOpenai.Images.create_stream!(%{
-        prompt: "A cute baby sea otter",
-        model: "gpt-image-2.5-flare"
+        model: "gpt-image-2.6-flare",
+        prompt: "A cute baby sea otter"
       })
       |> Enum.each(&IO.inspect/1)
   """
@@ -249,15 +251,16 @@ defmodule OctridevOpenai.Images do
   end
 
   @doc """
-  Creates image variations based on an uploaded image using the legacy image
-  variations contract. This operation is retired and no longer available; use
-  the image edits endpoint with a GPT Image model and a prompt to create a
-  variation. The legacy request schema requires a square PNG image smaller than
-  4 MB.
+  Creates image variations from an uploaded source image using the legacy
+  image-variations operation. This operation is closing down and will be removed
+  on May 12, 2026. Use POST /images/edits with `gpt-image-2.6-flare`, a source
+  image, and a prompt to create a variation instead.
 
-  This endpoint is retired and no longer available. Use the image edits endpoint
-  with a GPT Image model and a prompt to create a variation of an image. The
-  request and response schemas below describe the legacy contract.
+  Image variations retired on May 12, 2026. Requests return HTTP 410. Use [image
+  edits](https://developers.openai.com/api/reference/resources/images/methods/edit)
+  with `gpt-image-2.6-flare`, a source image and a prompt describing the
+  variation. Decode `data[0].b64_json` to save the image. The schemas below
+  describe the historical contract.
 
   ## Arguments
 
@@ -268,7 +271,7 @@ defmodule OctridevOpenai.Images do
 
       {:ok, images} =
         OctridevOpenai.Images.create_variation(client, %{
-          image: OctridevOpenai.Upload.from_path("report.pdf")
+          image: OctridevOpenai.Upload.from_path("image.png")
         })
   """
   @deprecated "The API marks this operation as deprecated"

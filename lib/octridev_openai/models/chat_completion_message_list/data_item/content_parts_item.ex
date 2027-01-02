@@ -2,18 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ChatCompletionMessageList.DataItem.ContentPartsItem do
-  @moduledoc """
-  The content parts item object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:text`
-    * `:image_url`
-    * `:input_audio`
-    * `:file`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models
   alias OctridevOpenai.Models.ChatCompletionMessageList.DataItem.ContentPartsItem.{ImageUrl, InputAudio}

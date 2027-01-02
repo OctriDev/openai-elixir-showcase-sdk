@@ -2,16 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.AwsExternalStorageProviderParams do
-  @moduledoc """
-  The aws external storage provider params object of the API.
-
-  ## Fields
-
-    * `:type`
-    * `:bucket`
-    * `:role_arn`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

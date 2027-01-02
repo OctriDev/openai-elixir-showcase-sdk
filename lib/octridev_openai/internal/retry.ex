@@ -6,13 +6,17 @@ defmodule OctridevOpenai.Internal.Retry do
 
   # Decides whether a failed attempt is repeated, and after how long.
 
-  alias OctridevOpenai.{Client, HTTP, NetworkError, TimeoutError}
+  alias OctridevOpenai.{Client, HTTP, HTTPError, NetworkError, TimeoutError}
   alias OctridevOpenai.Internal.Operation
 
   @idempotent_methods [:get, :head, :put, :delete, :options]
 
   # The server says it did not process these, so any method may be repeated.
   @unprocessed_statuses [429, 503]
+
+  # The longest wait, in milliseconds, a server may ask for, unless the client
+  # itself waits longer. A server that asks for more gets no early repeat.
+  @longest_wait 60_000
 
   @spec next(HTTP.result(), HTTP.Request.t(), Operation.t(), Client.retry(), pos_integer()) ::
           {:retry, non_neg_integer()} | :stop
@@ -21,9 +25,9 @@ defmodule OctridevOpenai.Internal.Retry do
   # What is left of a body that can be read once would arrive cut short, and look complete.
   def next(_result, %HTTP.Request{repeatable: false}, _operation, _settings, _attempt), do: :stop
 
-  def next({:ok, %HTTP.Response{status: status} = response}, request, _operation, settings, attempt) do
-    if status in settings.statuses and (request.method in @idempotent_methods or status in @unprocessed_statuses) do
-      {:retry, delay(settings, attempt, retry_after(response))}
+  def next({:ok, %HTTP.Response{status: status} = response}, request, operation, settings, attempt) do
+    if status in settings.statuses and (status in @unprocessed_statuses or repeatable?(request, operation)) do
+      after_answer(settings, attempt, HTTPError.retry_after(response))
     else
       :stop
     end
@@ -34,10 +38,9 @@ defmodule OctridevOpenai.Internal.Retry do
       when into != nil and not is_list(into) and not is_struct(into, File.Stream),
       do: :stop
 
-  # A request that got no answer may still have been carried out.
   def next({:error, %error{}}, request, operation, settings, attempt) when error in [NetworkError, TimeoutError] do
-    if request.method in @idempotent_methods or deduplicated?(request, operation) do
-      {:retry, delay(settings, attempt, nil)}
+    if repeatable?(request, operation) do
+      {:retry, backoff(settings, attempt)}
     else
       :stop
     end
@@ -45,40 +48,26 @@ defmodule OctridevOpenai.Internal.Retry do
 
   def next({:error, _exception}, _request, _operation, _settings, _attempt), do: :stop
 
+  # A request that got no answer, or that of a failed gateway, may still have
+  # been carried out.
+  defp repeatable?(request, operation) do
+    request.method in @idempotent_methods or deduplicated?(request, operation)
+  end
+
   defp deduplicated?(request, operation) do
     operation.deduplicated_by != nil and List.keymember?(request.headers, operation.deduplicated_by, 0)
   end
 
-  defp delay(settings, _attempt, seconds) when is_number(seconds) do
-    min(round(seconds * 1000), settings.max_backoff)
+  defp after_answer(settings, attempt, seconds) when seconds in [nil, 0], do: {:retry, backoff(settings, attempt)}
+
+  defp after_answer(settings, _attempt, seconds) do
+    wait = round(seconds * 1000)
+    if wait <= max(@longest_wait, settings.max_backoff), do: {:retry, wait}, else: :stop
   end
 
   # Jitter keeps clients that failed together from coming back together.
-  defp delay(settings, attempt, nil) do
+  defp backoff(settings, attempt) do
     ceiling = min(settings.backoff * Integer.pow(2, attempt - 1), settings.max_backoff)
     div(ceiling, 2) + :rand.uniform(div(ceiling, 2) + 1) - 1
-  end
-
-  defp retry_after(response) do
-    with value when is_binary(value) <- HTTP.Response.header(response, "retry-after") do
-      case Float.parse(value) do
-        {seconds, ""} when seconds >= 0 -> seconds
-        _date -> seconds_until(value)
-      end
-    end
-  end
-
-  defp seconds_until(value) do
-    case :httpd_util.convert_request_date(String.to_charlist(value)) do
-      :bad_date ->
-        nil
-
-      date ->
-        date
-        |> NaiveDateTime.from_erl!()
-        |> DateTime.from_naive!("Etc/UTC")
-        |> DateTime.diff(DateTime.utc_now())
-        |> max(0)
-    end
   end
 end

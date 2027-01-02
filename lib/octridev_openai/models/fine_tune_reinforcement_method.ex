@@ -2,14 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.FineTuneReinforcementMethod do
-  @moduledoc """
-  Configuration for the reinforcement fine-tuning method.
-
-  ## Fields
-
-    * `:grader`
-    * `:hyperparameters`
-  """
+  @moduledoc "Configuration for the reinforcement fine-tuning method."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.{FineTuneReinforcementHyperparameters, FineTuneReinforcementMethodGrader}

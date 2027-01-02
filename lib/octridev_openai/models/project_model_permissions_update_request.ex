@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectModelPermissionsUpdateRequest do
   @moduledoc """
-  The project model permissions update request object of the API.
-
   ## Fields
 
     * `:mode` - The model permissions mode to apply.

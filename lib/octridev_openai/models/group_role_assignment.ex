@@ -16,15 +16,15 @@ defmodule OctridevOpenai.Models.GroupRoleAssignment do
   alias OctridevOpenai.Models.{Group, Role}
 
   @type t :: %__MODULE__{
-          object: :"group.role" | String.t(),
+          object: :"group.role",
           group: Group.t(),
           role: Role.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :group, :role]
+  @enforce_keys [:group, :role]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :group, :role, additional_properties: %{}]
+  defstruct [:group, :role, object: :"group.role", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.GroupRoleAssignment do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"group.role"]}, required: true],
+      object: [type: {:enum, :strict, [:"group.role"]}, default: :"group.role", required: true],
       group: [type: Group, required: true],
       role: [type: Role, required: true]
     ]

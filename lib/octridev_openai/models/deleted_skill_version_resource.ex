@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.DeletedSkillVersionResource do
   @moduledoc """
-  The deleted skill version resource object of the API.
-
   ## Fields
 
     * `:object`
@@ -16,16 +14,16 @@ defmodule OctridevOpenai.Models.DeletedSkillVersionResource do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          object: :"skill.version.deleted" | String.t(),
+          object: :"skill.version.deleted",
           deleted: boolean(),
           id: String.t(),
           version: String.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :deleted, :id, :version]
+  @enforce_keys [:deleted, :id, :version]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :deleted, :id, :version, additional_properties: %{}]
+  defstruct [:deleted, :id, :version, object: :"skill.version.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +31,7 @@ defmodule OctridevOpenai.Models.DeletedSkillVersionResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"skill.version.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"skill.version.deleted"]}, default: :"skill.version.deleted", required: true],
       deleted: [type: :boolean, required: true],
       id: [type: :string, required: true],
       version: [type: :string, required: true]

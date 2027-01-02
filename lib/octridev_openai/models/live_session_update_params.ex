@@ -16,11 +16,11 @@ defmodule OctridevOpenai.Models.LiveSessionUpdateParams do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{LiveDecisionTriggerInputParam2, LiveSessionUpdateParamsDelegation}
+  alias OctridevOpenai.Models.{LiveDecisionTriggerInputParam, LiveSessionUpdateParamsDelegation}
 
   @type t :: %__MODULE__{
           delegation: LiveSessionUpdateParamsDelegation.t() | nil,
-          triggers: [LiveDecisionTriggerInputParam2.t()] | nil
+          triggers: [LiveDecisionTriggerInputParam.t()] | nil
         }
 
   defstruct [:delegation, :triggers]
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.LiveSessionUpdateParams do
   defp fields do
     [
       delegation: [type: {:nullable, LiveSessionUpdateParamsDelegation}],
-      triggers: [type: {:list, LiveDecisionTriggerInputParam2}, max_items: 2]
+      triggers: [type: {:list, LiveDecisionTriggerInputParam}, max_items: 2]
     ]
   end
 

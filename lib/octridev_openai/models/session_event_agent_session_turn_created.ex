@@ -12,6 +12,7 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCreated do
     * `:session_id` - The ID of the session associated with the event.
     * `:turn_id` - The ID of the turn associated with the event.
     * `:turn` - The turn at the time it was created.
+    * `:obfuscation` - Random alphanumeric padding. Present when stream obfuscation is enabled.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -23,12 +24,21 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCreated do
           session_id: String.t(),
           turn_id: String.t(),
           turn: TurnResource.t(),
+          obfuscation: String.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
   @enforce_keys [:event_id, :session_id, :turn_id, :turn]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:event_id, :session_id, :turn_id, :turn, type: :"agent.session.turn.created", additional_properties: %{}]
+  defstruct [
+    :event_id,
+    :session_id,
+    :turn_id,
+    :turn,
+    :obfuscation,
+    type: :"agent.session.turn.created",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -44,7 +54,8 @@ defmodule OctridevOpenai.Models.SessionEventAgentSessionTurnCreated do
       event_id: [type: :string, required: true],
       session_id: [type: :string, required: true],
       turn_id: [type: :string, required: true],
-      turn: [type: TurnResource, required: true]
+      turn: [type: TurnResource, required: true],
+      obfuscation: [type: :string]
     ]
   end
 

@@ -5,12 +5,6 @@ defmodule OctridevOpenai.Models.LiveDecisionItemDeleteParam do
   @moduledoc """
   Delete an input item from future decisions without starting an evaluation or
   changing Live voice context.
-
-  ## Fields
-
-    * `:event_id`
-    * `:type`
-    * `:item_id`
   """
 
   alias OctridevOpenai.Internal.Codec

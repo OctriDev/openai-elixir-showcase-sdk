@@ -16,15 +16,15 @@ defmodule OctridevOpenai.Models.ResponseOutputText do
   alias OctridevOpenai.Models.ResponseOutputTextAnnotationsItem
 
   @type t :: %__MODULE__{
-          type: :output_text | String.t(),
+          type: :output_text,
           text: String.t(),
           annotations: [ResponseOutputTextAnnotationsItem.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:type, :text, :annotations]
+  @enforce_keys [:text, :annotations]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:type, :text, :annotations, additional_properties: %{}]
+  defstruct [:text, :annotations, type: :output_text, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.ResponseOutputText do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:output_text]}, required: true],
+      type: [type: {:enum, :strict, [:output_text]}, default: :output_text, required: true],
       text: [type: :string, required: true],
       annotations: [type: {:list, ResponseOutputTextAnnotationsItem}, required: true]
     ]

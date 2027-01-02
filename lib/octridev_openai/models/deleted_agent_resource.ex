@@ -16,14 +16,14 @@ defmodule OctridevOpenai.Models.DeletedAgentResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"agent.deleted" | String.t(),
+          object: :"agent.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"agent.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.DeletedAgentResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.deleted"]}, default: :"agent.deleted", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

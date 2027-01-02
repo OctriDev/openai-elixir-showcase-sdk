@@ -2,14 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ToggleCertificatesRequest do
-  @moduledoc """
-  The toggle certificates request object of the API.
-
-  ## Fields
-
-    * `:certificate_ids`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

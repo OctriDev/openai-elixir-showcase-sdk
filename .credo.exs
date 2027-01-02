@@ -11,6 +11,8 @@
         disabled: [
           # `mix format` wraps every line that can be. The rest are long names of the API.
           {Credo.Check.Readability.MaxLineLength, []},
+          # A model the API does not describe has nothing to say beyond its name.
+          {Credo.Check.Readability.ModuleDoc, []},
           # The API names its operations, and `is_admin` can be one.
           {Credo.Check.Readability.PredicateFunctionNames, []},
           # The API decides how many arguments a call needs, and how many fields its models have.

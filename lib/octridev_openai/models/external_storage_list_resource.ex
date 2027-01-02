@@ -2,23 +2,11 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.ExternalStorageListResource do
-  @moduledoc """
-  The external storage list resource object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:data`
-    * `:first_id`
-    * `:last_id`
-    * `:has_more`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.ExternalStorageResponse
 
   @type t :: %__MODULE__{
-          object: :list | String.t(),
+          object: :list,
           data: [ExternalStorageResponse.t()],
           first_id: String.t() | nil,
           last_id: String.t() | nil,
@@ -26,9 +14,9 @@ defmodule OctridevOpenai.Models.ExternalStorageListResource do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :data, :first_id, :last_id, :has_more]
+  @enforce_keys [:data, :first_id, :last_id, :has_more]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :data, :first_id, :last_id, :has_more, additional_properties: %{}]
+  defstruct [:data, :first_id, :last_id, :has_more, object: :list, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -36,7 +24,7 @@ defmodule OctridevOpenai.Models.ExternalStorageListResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:list]}, required: true],
+      object: [type: {:enum, :strict, [:list]}, default: :list, required: true],
       data: [type: {:list, ExternalStorageResponse}, required: true],
       first_id: [type: {:nullable, :string}, required: true],
       last_id: [type: {:nullable, :string}, required: true],

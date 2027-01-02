@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaSpecificProgrammaticToolCallingParam do
   @moduledoc """
-  The beta specific programmatic tool calling param object of the API.
-
   ## Fields
 
     * `:type` - The tool to call. Always `programmatic_tool_calling`.

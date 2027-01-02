@@ -14,12 +14,12 @@ defmodule OctridevOpenai.Models.CodeInterpreterTextOutput do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :logs | String.t(),
+          type: :logs,
           logs: String.t()
         }
 
-  @enforce_keys [:type, :logs]
-  defstruct [:type, :logs]
+  @enforce_keys [:logs]
+  defstruct [:logs, type: :logs]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -27,7 +27,7 @@ defmodule OctridevOpenai.Models.CodeInterpreterTextOutput do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:logs]}, required: true],
+      type: [type: {:enum, :strict, [:logs]}, default: :logs, required: true],
       logs: [type: :string, required: true]
     ]
   end

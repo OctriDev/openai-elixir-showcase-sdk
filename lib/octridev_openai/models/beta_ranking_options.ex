@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaRankingOptions do
   @moduledoc """
-  The beta ranking options object of the API.
-
   ## Fields
 
     * `:ranker` - The ranker to use for the file search.

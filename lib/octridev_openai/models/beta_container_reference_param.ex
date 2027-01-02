@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.BetaContainerReferenceParam do
   @moduledoc """
-  The beta container reference param object of the API.
-
   ## Fields
 
     * `:type` - References a container created with the /v1/containers endpoint

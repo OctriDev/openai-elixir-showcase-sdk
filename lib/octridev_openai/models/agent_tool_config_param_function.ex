@@ -13,6 +13,8 @@ defmodule OctridevOpenai.Models.AgentToolConfigParamFunction do
     * `:parameters` - A JSON Schema object describing the function's arguments.
     * `:defer_loading` - Whether this function is deferred and discovered through tool search.
       Defaults to `false`.
+    * `:async` - Whether the agent continues without waiting for the function result.
+      Defaults to `false`.
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -22,7 +24,8 @@ defmodule OctridevOpenai.Models.AgentToolConfigParamFunction do
           name: String.t(),
           description: String.t(),
           parameters: map(),
-          defer_loading: boolean() | nil
+          defer_loading: boolean() | nil,
+          async: boolean() | nil
         }
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
@@ -31,11 +34,12 @@ defmodule OctridevOpenai.Models.AgentToolConfigParamFunction do
           required(:name) => String.t(),
           required(:description) => String.t(),
           required(:parameters) => map(),
-          optional(:defer_loading) => boolean()
+          optional(:defer_loading) => boolean(),
+          optional(:async) => boolean()
         }
 
   @enforce_keys [:name, :description, :parameters]
-  defstruct [:name, :description, :parameters, :defer_loading, type: :function]
+  defstruct [:name, :description, :parameters, :defer_loading, :async, type: :function]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -47,7 +51,8 @@ defmodule OctridevOpenai.Models.AgentToolConfigParamFunction do
       name: [type: :string, required: true, max_length: 1_048_576],
       description: [type: :string, required: true, max_length: 1_048_576],
       parameters: [type: {:map, :any}, required: true],
-      defer_loading: [type: :boolean]
+      defer_loading: [type: :boolean],
+      async: [type: :boolean]
     ]
   end
 

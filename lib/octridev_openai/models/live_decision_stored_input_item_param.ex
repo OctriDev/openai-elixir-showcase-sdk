@@ -3,49 +3,48 @@
 
 defmodule OctridevOpenai.Models.LiveDecisionStoredInputItemParam do
   @moduledoc """
-  The live decision stored input item param object of the API.
-
-  ## Fields
-
-    * `:id` - The ID of the stored Decision input item.
-    * `:type`
-    * `:role` - The message role. Always `user`.
-    * `:content`
+  A value that fits none of these is returned as the API sent it, so a match
+  needs a clause for the rest.
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.LiveDecisionStoredInputItemParamContentItem
 
-  @type t :: %__MODULE__{
-          id: String.t(),
-          type: :message | String.t() | nil,
-          role: :user | String.t(),
-          content: String.t() | [LiveDecisionStoredInputItemParamContentItem.t()] | term()
-        }
+  alias OctridevOpenai.Models.{
+    LiveDecisionStoredCustomToolCallOutputParam,
+    LiveDecisionStoredCustomToolCallParam,
+    LiveDecisionStoredFunctionCallOutputParam,
+    LiveDecisionStoredFunctionCallParam
+  }
 
-  @enforce_keys [:id, :role, :content]
-  defstruct [:id, :type, :role, :content]
+  alias OctridevOpenai.Models.LiveDecisionStoredInputItemParam.ItemMessage
+
+  @type t ::
+          ItemMessage.t()
+          | LiveDecisionStoredFunctionCallParam.t()
+          | LiveDecisionStoredFunctionCallOutputParam.t()
+          | LiveDecisionStoredCustomToolCallParam.t()
+          | LiveDecisionStoredCustomToolCallOutputParam.t()
+          | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
-  def __codec__, do: {:object, fields()}
-
-  defp fields do
-    [
-      id: [type: :string, required: true],
-      type: [type: {:enum, :open, [:message]}],
-      role: [type: {:enum, :open, [:user]}, required: true],
-      content: [
-        type:
-          {:union,
-           [{:constrained, :string, [max_length: 10_485_760]}, {:list, LiveDecisionStoredInputItemParamContentItem}],
-           []},
-        required: true
-      ]
-    ]
-  end
-
-  defimpl Jason.Encoder do
-    def encode(model, options), do: model |> Codec.document() |> Jason.Encode.map(options)
+  def __codec__ do
+    {:union,
+     [
+       ItemMessage,
+       LiveDecisionStoredFunctionCallParam,
+       LiveDecisionStoredFunctionCallOutputParam,
+       LiveDecisionStoredCustomToolCallParam,
+       LiveDecisionStoredCustomToolCallOutputParam
+     ],
+     [
+       tag: "type",
+       mapping: %{
+         "function_call" => LiveDecisionStoredFunctionCallParam,
+         "function_call_output" => LiveDecisionStoredFunctionCallOutputParam,
+         "custom_tool_call" => LiveDecisionStoredCustomToolCallParam,
+         "custom_tool_call_output" => LiveDecisionStoredCustomToolCallOutputParam
+       }
+     ]}
   end
 end

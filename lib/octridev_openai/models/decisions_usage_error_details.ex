@@ -2,17 +2,6 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.DecisionsUsageErrorDetails do
-  @moduledoc """
-  The decisions usage error details object of the API.
-
-  ## Fields
-
-    * `:code`
-    * `:message`
-    * `:param`
-    * `:type`
-  """
-
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{

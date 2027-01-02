@@ -58,7 +58,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponse do
           turn_detection: TurnDetection.t() | nil,
           tools: [RealtimeFunctionTool.t()] | nil,
           tool_choice: String.t() | nil,
-          max_output_tokens: integer() | :inf | String.t() | term() | nil,
+          max_output_tokens: integer() | :inf | term() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
@@ -98,7 +98,7 @@ defmodule OctridevOpenai.Models.RealtimeSessionCreateResponse do
       turn_detection: [type: {:nullable, TurnDetection}],
       tools: [type: {:list, RealtimeFunctionTool}],
       tool_choice: [type: :string],
-      max_output_tokens: [type: {:union, [:integer, {:enum, :open, [:inf]}], []}]
+      max_output_tokens: [type: {:union, [:integer, {:enum, :strict, [:inf]}], []}]
     ]
   end
 

@@ -10,13 +10,13 @@ defmodule OctridevOpenai.Models.BetaContent do
   """
 
   alias OctridevOpenai.Internal.Codec
-  alias OctridevOpenai.Models.{BetaInputContent, BetaOutputContent}
+  alias OctridevOpenai.Models.{BetaOutputContent, BetaReturnedInputContent}
 
-  @type t :: BetaInputContent.t() | BetaOutputContent.t() | term()
+  @type t :: BetaReturnedInputContent.t() | BetaOutputContent.t() | term()
 
   @doc false
   @spec __codec__() :: Codec.type()
   def __codec__ do
-    {:union, [BetaInputContent, BetaOutputContent], []}
+    {:union, [BetaReturnedInputContent, BetaOutputContent], []}
   end
 end

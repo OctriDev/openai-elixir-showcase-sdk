@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VectorStoreSearchResultItem do
   @moduledoc """
-  The vector store search result item object of the API.
-
   ## Fields
 
     * `:file_id` - The ID of the vector store file.

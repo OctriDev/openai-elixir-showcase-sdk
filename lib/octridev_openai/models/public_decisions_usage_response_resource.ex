@@ -2,31 +2,20 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.PublicDecisionsUsageResponseResource do
-  @moduledoc """
-  The public decisions usage response resource object of the API.
-
-  ## Fields
-
-    * `:object`
-    * `:has_more`
-    * `:next_page`
-    * `:data`
-  """
-
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.DecisionsUsageBucket
 
   @type t :: %__MODULE__{
-          object: :page | String.t(),
+          object: :page,
           has_more: boolean(),
           next_page: String.t() | nil,
           data: [DecisionsUsageBucket.t()],
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :has_more, :next_page, :data]
+  @enforce_keys [:has_more, :next_page, :data]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :has_more, :next_page, :data, additional_properties: %{}]
+  defstruct [:has_more, :next_page, :data, object: :page, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +23,7 @@ defmodule OctridevOpenai.Models.PublicDecisionsUsageResponseResource do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:page]}, required: true],
+      object: [type: {:enum, :strict, [:page]}, default: :page, required: true],
       has_more: [type: :boolean, required: true],
       next_page: [type: {:nullable, :string}, required: true],
       data: [type: {:list, DecisionsUsageBucket}, required: true]

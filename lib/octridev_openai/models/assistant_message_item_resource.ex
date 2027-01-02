@@ -23,16 +23,16 @@ defmodule OctridevOpenai.Models.AssistantMessageItemResource do
           type: :message,
           id: String.t(),
           turn_id: String.t(),
-          role: :assistant | String.t(),
+          role: :assistant,
           status: OutputItemStatusResource.t(),
           content: [OutputTextResource.t()],
           phase: MessagePhaseResource.t() | nil,
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :turn_id, :role, :status, :content, :phase]
+  @enforce_keys [:id, :turn_id, :status, :content, :phase]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :turn_id, :role, :status, :content, :phase, type: :message, additional_properties: %{}]
+  defstruct [:id, :turn_id, :status, :content, :phase, type: :message, role: :assistant, additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -43,7 +43,7 @@ defmodule OctridevOpenai.Models.AssistantMessageItemResource do
       type: [type: {:enum, :strict, [:message]}, default: :message, required: true],
       id: [type: :string, required: true],
       turn_id: [type: :string, required: true],
-      role: [type: {:enum, :open, [:assistant]}, required: true],
+      role: [type: {:enum, :strict, [:assistant]}, default: :assistant, required: true],
       status: [type: OutputItemStatusResource, required: true],
       content: [type: {:list, OutputTextResource}, required: true, max_items: 2000],
       phase: [type: {:nullable, MessagePhaseResource}, required: true]

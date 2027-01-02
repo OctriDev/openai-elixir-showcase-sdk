@@ -3,10 +3,9 @@
 
 defmodule OctridevOpenai.Models.ProjectServiceAccountCreateRequest do
   @moduledoc """
-  The project service account create request object of the API.
-
   ## Fields
 
+    * `:spend_limit`
     * `:name` - The name of the service account being created.
     * `:create_service_account_only`
     * `:expires_in_seconds` - Number of seconds until the initial API key expires. If omitted or null,
@@ -17,8 +16,10 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateRequest do
   """
 
   alias OctridevOpenai.Internal.Codec
+  alias OctridevOpenai.Models.CreateSpendLimitParams
 
   @type t :: %__MODULE__{
+          spend_limit: CreateSpendLimitParams.t() | nil | :not_given,
           name: String.t(),
           create_service_account_only: boolean() | nil | :not_given,
           expires_in_seconds: integer() | nil | :not_given
@@ -26,13 +27,14 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateRequest do
 
   @typedoc "The same fields as a plain map, for a request. Leave out what is not given."
   @type params :: %{
+          optional(:spend_limit) => CreateSpendLimitParams.t() | CreateSpendLimitParams.params() | nil,
           required(:name) => String.t(),
           optional(:create_service_account_only) => boolean() | nil,
           optional(:expires_in_seconds) => integer() | nil
         }
 
   @enforce_keys [:name]
-  defstruct [:name, create_service_account_only: :not_given, expires_in_seconds: :not_given]
+  defstruct [:name, spend_limit: :not_given, create_service_account_only: :not_given, expires_in_seconds: :not_given]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -40,6 +42,7 @@ defmodule OctridevOpenai.Models.ProjectServiceAccountCreateRequest do
 
   defp fields do
     [
+      spend_limit: [type: {:nullable, CreateSpendLimitParams}],
       name: [type: :string, required: true],
       create_service_account_only: [type: {:nullable, :boolean}],
       expires_in_seconds: [type: {:nullable, :integer}, min: 1, max: 31_536_000]

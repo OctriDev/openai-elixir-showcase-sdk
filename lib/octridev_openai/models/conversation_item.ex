@@ -28,8 +28,6 @@ defmodule OctridevOpenai.Models.ConversationItem do
     FunctionToolCallOutputResource,
     FunctionToolCallResource,
     ImageGenToolCall,
-    LocalShellToolCall,
-    LocalShellToolCallOutput,
     MCPApprovalRequest,
     MCPApprovalResponseResource,
     MCPListTools,
@@ -62,8 +60,6 @@ defmodule OctridevOpenai.Models.ConversationItem do
           | ProgramOutput.t()
           | CompactionBody.t()
           | CodeInterpreterToolCall.t()
-          | LocalShellToolCall.t()
-          | LocalShellToolCallOutput.t()
           | FunctionShellCall.t()
           | FunctionShellCallOutput.t()
           | ApplyPatchToolCall.t()
@@ -98,8 +94,6 @@ defmodule OctridevOpenai.Models.ConversationItem do
        ProgramOutput,
        CompactionBody,
        CodeInterpreterToolCall,
-       LocalShellToolCall,
-       LocalShellToolCallOutput,
        FunctionShellCall,
        FunctionShellCallOutput,
        ApplyPatchToolCall,
@@ -131,8 +125,6 @@ defmodule OctridevOpenai.Models.ConversationItem do
          "program_output" => ProgramOutput,
          "compaction" => CompactionBody,
          "code_interpreter_call" => CodeInterpreterToolCall,
-         "local_shell_call" => LocalShellToolCall,
-         "local_shell_call_output" => LocalShellToolCallOutput,
          "shell_call" => FunctionShellCall,
          "shell_call_output" => FunctionShellCallOutput,
          "apply_patch_call" => ApplyPatchToolCall,

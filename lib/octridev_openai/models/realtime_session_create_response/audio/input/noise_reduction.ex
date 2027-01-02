@@ -2,13 +2,7 @@
 # This file is machine-generated from your OpenAPI spec.
 
 defmodule OctridevOpenai.Models.RealtimeSessionCreateResponse.Audio.Input.NoiseReduction do
-  @moduledoc """
-  Configuration for input audio noise reduction.
-
-  ## Fields
-
-    * `:type`
-  """
+  @moduledoc "Configuration for input audio noise reduction."
 
   alias OctridevOpenai.Internal.Codec
   alias OctridevOpenai.Models.NoiseReductionType

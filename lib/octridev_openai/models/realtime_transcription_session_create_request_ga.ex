@@ -12,7 +12,8 @@ defmodule OctridevOpenai.Models.RealtimeTranscriptionSessionCreateRequestGA do
     * `:audio` - Configuration for input and output audio.
     * `:include` - Additional fields to include in server outputs.
       `item.input_audio_transcription.logprobs`: Include logprobs for input
-      audio transcription.
+      audio transcription on supported models. Omit this option with
+      `gpt-live-transcribe`.
   """
 
   alias OctridevOpenai.Internal.Codec

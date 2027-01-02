@@ -4,41 +4,79 @@
 defmodule OctridevOpenai.ModelsAPI do
   @moduledoc "List and describe the various models available in the API."
 
-  alias OctridevOpenai.{Client, Error}
+  alias OctridevOpenai.{Client, Error, PageStream}
   alias OctridevOpenai.Internal.Operation
   alias OctridevOpenai.Models.{DeleteModelResponse, ErrorResponse, ListModelsResponse, Model, PermissionErrorResponse}
 
-  @doc """
-  Lists currently available models and basic information about each one,
-  including its owner and availability. Use the list to inspect model
-  identifiers and ownership before selecting a model for another request.
+  @typedoc "Options of `list/2`."
+  @type list_options :: [
+          limit: integer(),
+          order: :asc | :desc | String.t(),
+          after: String.t(),
+          request_options: Client.request_options()
+        ]
 
-  Lists the currently available models, and provides basic information about
-  each one such as the owner and availability.
+  @doc """
+  Lists the models available to your organization. Use `limit` to control the
+  number of results and `order` to sort by creation time; continue a listing
+  with the previous page's `last_id` in `after` when `has_more` is true.
+
+  Lists the models available to your organization.
+
+  ## Options
+
+    * `:limit` - Maximum number of models to return. Defaults to 10,000.
+    * `:order` - Sort by creation time. Use `desc` for newest first (the default) or
+      `asc` for oldest first. Exact ties are ordered by model ID in the same
+      direction. Keep the same order when continuing.
+    * `:after` - Pass the previous page's last_id to continue when has_more is true. Each
+      request uses the current catalog and permissions. If the model is no
+      longer visible, the request returns a 400 error. Omit after to restart
+      from the beginning.
 
   ## Example
 
       {:ok, models} = OctridevOpenai.ModelsAPI.list(client)
   """
-  @spec list(Client.t(), Client.call_options()) :: {:ok, ListModelsResponse.t()} | {:error, Error.t()}
+  @spec list(Client.t(), list_options()) :: {:ok, ListModelsResponse.t()} | {:error, Error.t()}
   def list(%Client{} = client, opts \\ []) do
-    opts = Client.validate!(opts, [:request_options])
+    opts = Client.validate!(opts, [:limit, :order, :after, :request_options])
 
     :get
-    |> Operation.new("/models", "listModels", error_types: %{403 => PermissionErrorResponse})
+    |> Operation.new("/models", "listModels", error_types: %{400 => ErrorResponse, 403 => PermissionErrorResponse})
+    |> Operation.query("limit", opts[:limit], type: :integer, min: 1, max: 10_000)
+    |> Operation.query("order", opts[:order], type: {:enum, :open, [:asc, :desc]})
+    |> Operation.query("after", opts[:after], type: :string, min_length: 1)
     |> Operation.run(client, {:json, ListModelsResponse}, opts[:request_options])
   end
 
   @doc "Same as `list/2`, but returns the result or raises the error."
-  @spec list!(Client.t(), Client.call_options()) :: ListModelsResponse.t()
+  @spec list!(Client.t(), list_options()) :: ListModelsResponse.t()
   def list!(%Client{} = client, opts \\ []) do
     client |> list(opts) |> Error.unwrap!()
   end
 
   @doc """
-  Retrieves information about a specific model, including its owner and
-  permissioning details. Use the model identifier to look up the model before
-  referencing it in other API requests.
+  The items of `list/2` across every page, fetched as they are read. Takes the
+  same arguments, and raises an error where that function returns one.
+
+  ## Example
+
+      client
+      |> OctridevOpenai.ModelsAPI.list_stream!()
+      |> Enum.take(100)
+  """
+  @spec list_stream!(Client.t(), list_options()) :: PageStream.t(Model.t())
+  def list_stream!(%Client{} = client, opts \\ []) do
+    PageStream.new(&list(client, &1), opts,
+      items: [:data],
+      next: {:cursor, :after, [path: [:last_id], has_more: [:has_more]]}
+    )
+  end
+
+  @doc """
+  Retrieves information about a model, including its owner and permissioning.
+  Use the `model` identifier to select the model whose details you need.
 
   Retrieves a model instance, providing basic information about the model such
   as the owner and permissioning.
@@ -49,7 +87,7 @@ defmodule OctridevOpenai.ModelsAPI do
 
   ## Example
 
-      {:ok, model} = OctridevOpenai.ModelsAPI.retrieve(client, "gpt-6-astra")
+      {:ok, model} = OctridevOpenai.ModelsAPI.retrieve(client, "gpt-6.3-astra")
   """
   @spec retrieve(Client.t(), String.t(), Client.call_options()) :: {:ok, Model.t()} | {:error, Error.t()}
   def retrieve(%Client{} = client, model, opts \\ []) do
@@ -70,9 +108,9 @@ defmodule OctridevOpenai.ModelsAPI do
   end
 
   @doc """
-  Deletes a fine-tuned model. The authenticated user must have the Owner role in
-  the organization and a credential that permits model deletion. Use `model` to
-  identify the fine-tuned model to remove.
+  Deletes a fine-tuned model. Use the `model` identifier for the model to
+  remove; deletion requires the Owner role in your organization and a credential
+  that permits deletion.
 
   Delete a fine-tuned model. You must have the Owner role in your organization
   to delete a model.
@@ -83,8 +121,7 @@ defmodule OctridevOpenai.ModelsAPI do
 
   ## Example
 
-      {:ok, model} =
-        OctridevOpenai.ModelsAPI.delete(client, "ft:gpt-4o-mini:acemeco:suffix:abc123")
+      {:ok, model} = OctridevOpenai.ModelsAPI.delete(client, "YOUR_FINE_TUNED_MODEL_ID")
   """
   @spec delete(Client.t(), String.t(), Client.call_options()) :: {:ok, DeleteModelResponse.t()} | {:error, Error.t()}
   def delete(%Client{} = client, model, opts \\ []) do

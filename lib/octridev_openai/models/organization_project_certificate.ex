@@ -19,7 +19,7 @@ defmodule OctridevOpenai.Models.OrganizationProjectCertificate do
   alias OctridevOpenai.Models.OrganizationProjectCertificate.CertificateDetails
 
   @type t :: %__MODULE__{
-          object: :"organization.project.certificate" | String.t(),
+          object: :"organization.project.certificate",
           id: String.t(),
           name: String.t() | nil,
           created_at: integer(),
@@ -28,9 +28,17 @@ defmodule OctridevOpenai.Models.OrganizationProjectCertificate do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :id, :name, :created_at, :certificate_details, :active]
+  @enforce_keys [:id, :name, :created_at, :certificate_details, :active]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :id, :name, :created_at, :certificate_details, :active, additional_properties: %{}]
+  defstruct [
+    :id,
+    :name,
+    :created_at,
+    :certificate_details,
+    :active,
+    object: :"organization.project.certificate",
+    additional_properties: %{}
+  ]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -38,7 +46,11 @@ defmodule OctridevOpenai.Models.OrganizationProjectCertificate do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"organization.project.certificate"]}, required: true],
+      object: [
+        type: {:enum, :strict, [:"organization.project.certificate"]},
+        default: :"organization.project.certificate",
+        required: true
+      ],
       id: [type: :string, required: true],
       name: [type: {:nullable, :string}, required: true],
       created_at: [type: :integer, required: true],

@@ -16,15 +16,15 @@ defmodule OctridevOpenai.Models.UserRoleAssignment do
   alias OctridevOpenai.Models.{Role, User}
 
   @type t :: %__MODULE__{
-          object: :"user.role" | String.t(),
+          object: :"user.role",
           user: User.t(),
           role: Role.t(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:object, :user, :role]
+  @enforce_keys [:user, :role]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:object, :user, :role, additional_properties: %{}]
+  defstruct [:user, :role, object: :"user.role", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +32,7 @@ defmodule OctridevOpenai.Models.UserRoleAssignment do
 
   defp fields do
     [
-      object: [type: {:enum, :open, [:"user.role"]}, required: true],
+      object: [type: {:enum, :strict, [:"user.role"]}, default: :"user.role", required: true],
       user: [type: User, required: true],
       role: [type: Role, required: true]
     ]

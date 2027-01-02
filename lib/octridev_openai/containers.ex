@@ -29,9 +29,10 @@ defmodule OctridevOpenai.Containers do
         ]
 
   @doc """
-  Lists containers available to the authenticated user. Filter the results by
-  `name` and use `after` to continue from a container ID returned in a previous
-  page. Results are ordered by creation time, descending by default.
+  Lists containers, with optional filtering by name and sorting by creation
+  time. Use `after` to continue from a container ID and `limit` to control the
+  page size. The response includes pagination cursors and indicates whether more
+  containers are available.
 
   List Containers
 
@@ -89,10 +90,10 @@ defmodule OctridevOpenai.Containers do
   end
 
   @doc """
-  Creates a container with the specified name and optional configuration. Use
-  `file_ids` to copy files into the container and configure expiration, memory,
-  network access, or skills as needed. The memory limit defaults to `1g` when
-  omitted.
+  Creates a container with the supplied name and optional configuration. Set
+  `memory_limit`, `expires_after`, `network_policy`, or attach files and skills
+  as needed. The response contains the new container's identifier, status, and
+  configuration.
 
   Create Container
 
@@ -125,9 +126,9 @@ defmodule OctridevOpenai.Containers do
   end
 
   @doc """
-  Retrieves a container by its unique identifier. Use this operation to inspect
-  the container's status and configuration, including its expiration, memory
-  limit, and network policy.
+  Retrieves a container by its identifier. Use `container_id` to select the
+  container whose details you need. The response includes its name, status,
+  timestamps, and configured settings.
 
   Retrieve Container
 
@@ -154,9 +155,9 @@ defmodule OctridevOpenai.Containers do
   end
 
   @doc """
-  Deletes a container by its unique identifier. Use this operation when the
-  container is no longer needed; the response confirms whether the container was
-  deleted.
+  Deletes a container by its identifier. Use `container_id` to select the
+  container to remove. The response confirms deletion and includes the container
+  ID.
 
   Delete Container
 
@@ -191,10 +192,9 @@ defmodule OctridevOpenai.Containers do
   @type create_file_options :: [content_type: String.t(), request_options: Client.request_options()]
 
   @doc """
-  Creates a file in a container from raw multipart file content or a file ID
-  supplied in a JSON request. Choose the request format based on whether you are
-  uploading file content or referencing a file, and use `container_id` to
-  identify the destination container.
+  Creates a file in a container using raw file content or a file ID. Send the
+  raw file as multipart form data, or send a JSON request with `file_id`. A
+  successful response returns the created container file object.
 
   Create a Container File
 
@@ -257,9 +257,9 @@ defmodule OctridevOpenai.Containers do
         ]
 
   @doc """
-  Lists files associated with a container. Use `after` to continue from a file
-  ID returned in a previous page, and `limit` and `order` to control the result
-  page. The container must exist and must not have expired.
+  Lists files stored in a container. Use `limit` to control the number of
+  results and `order` to sort by creation time. Use `after` with the ID of the
+  last file from the previous response to retrieve the next page.
 
   List Container files
 
@@ -320,8 +320,9 @@ defmodule OctridevOpenai.Containers do
   end
 
   @doc """
-  Retrieves a file's metadata from a container. Use `container_id` and `file_id`
-  to identify the container and file whose details you need.
+  Retrieves metadata for a file in a container. Use `container_id` and `file_id`
+  to identify the file. The response includes the file's size, path, source, and
+  creation timestamp.
 
   Retrieve Container File
 
@@ -352,7 +353,8 @@ defmodule OctridevOpenai.Containers do
 
   @doc """
   Deletes a file from a container. Use `container_id` and `file_id` to identify
-  the file to remove.
+  the container-file pair to remove. The response confirms whether the file was
+  deleted.
 
   Delete Container File
 
@@ -385,15 +387,16 @@ defmodule OctridevOpenai.Containers do
   @type retrieve_file_content_options :: [into: Collectable.t(), request_options: Client.request_options()]
 
   @doc """
-  Retrieves the raw content of a file in a container. Use `container_id` and
-  `file_id` to identify the file whose content you want to download.
+  Retrieves the raw content of a file stored in a container. Use `container_id`
+  and `file_id` to identify the file whose contents you need. The response
+  contains the file data as binary content.
 
   Retrieve Container File Content
 
   ## Options
 
     * `:into` - where to write the body as it arrives, any `Collectable` such as
-      `File.stream!("report.pdf")`. It is returned in place of the bytes,
+      `File.stream!("download.bin")`. It is returned in place of the bytes,
       which then never fill the memory
 
   ## Example
@@ -402,7 +405,7 @@ defmodule OctridevOpenai.Containers do
         OctridevOpenai.Containers.retrieve_file_content(client, "container-1", "file-1")
       {:ok, _file} =
         OctridevOpenai.Containers.retrieve_file_content(client, "container-1", "file-1",
-          into: File.stream!("report.pdf")
+          into: File.stream!("download.bin")
         )
   """
   @spec retrieve_file_content(Client.t(), String.t(), String.t(), retrieve_file_content_options()) ::

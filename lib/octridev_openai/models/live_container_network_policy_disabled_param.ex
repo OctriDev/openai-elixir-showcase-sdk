@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.LiveContainerNetworkPolicyDisabledParam do
   @moduledoc """
-  The live container network policy disabled param object of the API.
-
   ## Fields
 
     * `:type` - Disable outbound network access. Always `disabled`.

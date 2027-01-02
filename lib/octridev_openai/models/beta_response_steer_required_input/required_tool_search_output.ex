@@ -5,12 +5,6 @@ defmodule OctridevOpenai.Models.BetaResponseSteerRequiredInput.RequiredToolSearc
   @moduledoc """
   Supply `tools` using the tool search output input schema, retaining
   `execution: "client"`.
-
-  ## Fields
-
-    * `:type`
-    * `:call_id`
-    * `:execution`
   """
 
   alias OctridevOpenai.Internal.Codec
@@ -18,11 +12,11 @@ defmodule OctridevOpenai.Models.BetaResponseSteerRequiredInput.RequiredToolSearc
   @type t :: %__MODULE__{
           type: :tool_search_output,
           call_id: String.t(),
-          execution: :client | String.t()
+          execution: :client
         }
 
-  @enforce_keys [:call_id, :execution]
-  defstruct [:call_id, :execution, type: :tool_search_output]
+  @enforce_keys [:call_id]
+  defstruct [:call_id, type: :tool_search_output, execution: :client]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -32,7 +26,7 @@ defmodule OctridevOpenai.Models.BetaResponseSteerRequiredInput.RequiredToolSearc
     [
       type: [type: {:enum, :strict, [:tool_search_output]}, default: :tool_search_output, required: true],
       call_id: [type: :string, required: true],
-      execution: [type: {:enum, :open, [:client]}, required: true]
+      execution: [type: {:enum, :strict, [:client]}, default: :client, required: true]
     ]
   end
 

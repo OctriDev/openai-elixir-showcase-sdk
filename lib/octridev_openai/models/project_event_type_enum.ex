@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ProjectEventTypeEnum do
   @moduledoc """
-  The project event type enum values of the API.
-
   A value this release does not know is returned as the API sent it, so a match
   needs a clause for the rest.
   """
@@ -12,7 +10,9 @@ defmodule OctridevOpenai.Models.ProjectEventTypeEnum do
   alias OctridevOpenai.Internal.Codec
 
   @type t ::
-          :"batch.completed"
+          :"health.alert.triggered"
+          | :"health.alert.resolved"
+          | :"batch.completed"
           | :"batch.failed"
           | :"batch.expired"
           | :"batch.cancelled"
@@ -33,8 +33,10 @@ defmodule OctridevOpenai.Models.ProjectEventTypeEnum do
           | :"agent.environment.failed"
           | :"agent.environment.suspended"
           | :"agent.environment.expired"
+          | :"agent.fleet.finished"
           | :"agent.session.created"
           | :"agent.session.action_required"
+          | :"agent.session.async_action_requested"
           | :"agent.session.in_progress"
           | :"agent.session.idle"
           | :"agent.session.failed"
@@ -45,6 +47,8 @@ defmodule OctridevOpenai.Models.ProjectEventTypeEnum do
   @spec values() :: [t()]
   def values do
     [
+      :"health.alert.triggered",
+      :"health.alert.resolved",
       :"batch.completed",
       :"batch.failed",
       :"batch.expired",
@@ -66,8 +70,10 @@ defmodule OctridevOpenai.Models.ProjectEventTypeEnum do
       :"agent.environment.failed",
       :"agent.environment.suspended",
       :"agent.environment.expired",
+      :"agent.fleet.finished",
       :"agent.session.created",
       :"agent.session.action_required",
+      :"agent.session.async_action_requested",
       :"agent.session.in_progress",
       :"agent.session.idle",
       :"agent.session.failed",

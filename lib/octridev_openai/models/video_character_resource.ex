@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.VideoCharacterResource do
   @moduledoc """
-  The video character resource object of the API.
-
   ## Fields
 
     * `:id`

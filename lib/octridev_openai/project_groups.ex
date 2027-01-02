@@ -25,9 +25,10 @@ defmodule OctridevOpenai.ProjectGroups do
         ]
 
   @doc """
-  Lists the groups that have access to a project. Use `after` to continue from
-  the last group in a previous response, and set `limit` and `order` to control
-  the page size and sort order.
+  Lists the groups that have access to a project. Use `after` to fetch the next
+  page and `limit` to control the number of group memberships returned; set
+  `order` to choose the sort direction. Each result includes the group and
+  project identifiers and membership details.
 
   Lists the groups that have access to a project.
 
@@ -87,8 +88,9 @@ defmodule OctridevOpenai.ProjectGroups do
   end
 
   @doc """
-  Grants a group access to a project with a specified project role. Supply the
-  group ID and role identifier to create the group’s project membership.
+  Grants a group access to a project with a specified project role. Supply
+  `group_id` and `role` to identify the group and the role to grant. The
+  response includes the group’s project membership details.
 
   Grants a group access to a project.
 
@@ -142,9 +144,9 @@ defmodule OctridevOpenai.ProjectGroups do
   @type retrieve_options :: [group_type: :group | :tenant_group | String.t(), request_options: Client.request_options()]
 
   @doc """
-  Retrieves a group's membership details for a project. Use `project_id` and
-  `group_id` to identify the project and group, and `group_type` to select a
-  group type; it defaults to `group` when omitted.
+  Retrieves a group’s membership details for a project. Use `group_type` to
+  specify whether to retrieve a standard group or a tenant group; it defaults to
+  `group` when omitted.
 
   Retrieves a project's group.
 
@@ -184,9 +186,9 @@ defmodule OctridevOpenai.ProjectGroups do
   end
 
   @doc """
-  Removes a group's access to a project. Use `project_id` and `group_id` to
-  identify the project membership to revoke. The response confirms whether the
-  membership was removed.
+  Revokes a group’s access to a project. Use `project_id` and `group_id` to
+  identify the project membership to remove. The response confirms whether the
+  membership was deleted.
 
   Revokes a group's access to a project.
 

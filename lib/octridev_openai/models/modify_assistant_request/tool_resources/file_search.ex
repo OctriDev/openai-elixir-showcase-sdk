@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.ModifyAssistantRequest.ToolResources.FileSearch do
   @moduledoc """
-  The file search object of the API.
-
   ## Fields
 
     * `:vector_store_ids` - Overrides the [vector

@@ -6,11 +6,6 @@ defmodule OctridevOpenai.Models.ResponseSteerRequiredInput.RequiredMCPApprovalRe
   Supply `approve` using the MCP approval response input schema. An optional
   `reason` can be supplied when denying the request. The original approval
   request identifies the tool and server.
-
-  ## Fields
-
-    * `:type`
-    * `:approval_request_id`
   """
 
   alias OctridevOpenai.Internal.Codec

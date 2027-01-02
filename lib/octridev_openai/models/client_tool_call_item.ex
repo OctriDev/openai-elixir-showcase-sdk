@@ -24,7 +24,7 @@ defmodule OctridevOpenai.Models.ClientToolCallItem do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"chatkit.thread_item" | String.t(),
+          object: :"chatkit.thread_item",
           created_at: integer(),
           thread_id: String.t(),
           type: :"chatkit.client_tool_call",
@@ -36,11 +36,10 @@ defmodule OctridevOpenai.Models.ClientToolCallItem do
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :created_at, :thread_id, :status, :call_id, :name, :arguments, :output]
+  @enforce_keys [:id, :created_at, :thread_id, :status, :call_id, :name, :arguments, :output]
   @derive {Inspect, optional: [:additional_properties]}
   defstruct [
     :id,
-    :object,
     :created_at,
     :thread_id,
     :status,
@@ -48,6 +47,7 @@ defmodule OctridevOpenai.Models.ClientToolCallItem do
     :name,
     :arguments,
     :output,
+    object: :"chatkit.thread_item",
     type: :"chatkit.client_tool_call",
     additional_properties: %{}
   ]
@@ -59,7 +59,7 @@ defmodule OctridevOpenai.Models.ClientToolCallItem do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"chatkit.thread_item"]}, required: true],
+      object: [type: {:enum, :strict, [:"chatkit.thread_item"]}, default: :"chatkit.thread_item", required: true],
       created_at: [type: :integer, required: true],
       thread_id: [type: :string, required: true],
       type: [

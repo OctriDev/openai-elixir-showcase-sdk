@@ -3,8 +3,6 @@
 
 defmodule OctridevOpenai.Models.UrlCitationParam do
   @moduledoc """
-  The url citation param object of the API.
-
   ## Fields
 
     * `:type` - The citation type. Always `url_citation`.
@@ -17,15 +15,15 @@ defmodule OctridevOpenai.Models.UrlCitationParam do
   alias OctridevOpenai.Internal.Codec
 
   @type t :: %__MODULE__{
-          type: :url_citation | String.t(),
+          type: :url_citation,
           start_index: integer(),
           end_index: integer(),
           url: String.t(),
           title: String.t()
         }
 
-  @enforce_keys [:type, :start_index, :end_index, :url, :title]
-  defstruct [:type, :start_index, :end_index, :url, :title]
+  @enforce_keys [:start_index, :end_index, :url, :title]
+  defstruct [:start_index, :end_index, :url, :title, type: :url_citation]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -33,7 +31,7 @@ defmodule OctridevOpenai.Models.UrlCitationParam do
 
   defp fields do
     [
-      type: [type: {:enum, :open, [:url_citation]}, required: true],
+      type: [type: {:enum, :strict, [:url_citation]}, default: :url_citation, required: true],
       start_index: [type: :integer, required: true, min: 0],
       end_index: [type: :integer, required: true, min: 0],
       url: [type: :string, required: true, format: :uri],

@@ -18,14 +18,14 @@ defmodule OctridevOpenai.Models.DeletedSessionResource do
 
   @type t :: %__MODULE__{
           id: String.t(),
-          object: :"agent.session.deleted" | String.t(),
+          object: :"agent.session.deleted",
           deleted: boolean(),
           additional_properties: %{optional(String.t()) => term()}
         }
 
-  @enforce_keys [:id, :object, :deleted]
+  @enforce_keys [:id, :deleted]
   @derive {Inspect, optional: [:additional_properties]}
-  defstruct [:id, :object, :deleted, additional_properties: %{}]
+  defstruct [:id, :deleted, object: :"agent.session.deleted", additional_properties: %{}]
 
   @doc false
   @spec __codec__() :: Codec.type()
@@ -34,7 +34,7 @@ defmodule OctridevOpenai.Models.DeletedSessionResource do
   defp fields do
     [
       id: [type: :string, required: true],
-      object: [type: {:enum, :open, [:"agent.session.deleted"]}, required: true],
+      object: [type: {:enum, :strict, [:"agent.session.deleted"]}, default: :"agent.session.deleted", required: true],
       deleted: [type: :boolean, required: true]
     ]
   end

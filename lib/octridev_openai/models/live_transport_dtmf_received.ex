@@ -5,12 +5,6 @@ defmodule OctridevOpenai.Models.LiveTransportDTMFReceived do
   @moduledoc """
   A SIP DTMF keypress received from the caller. Delivered only to sideband
   observers.
-
-  ## Fields
-
-    * `:type`
-    * `:event_id`
-    * `:event`
   """
 
   alias OctridevOpenai.Internal.Codec
